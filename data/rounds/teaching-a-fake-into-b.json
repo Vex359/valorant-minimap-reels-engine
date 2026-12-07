@@ -439,6 +439,7 @@
       "kind": "kill",
       "actor": "a3",
       "victim": "d1",
+      "weapon": "vandal",
       "headshot": true,
       "shots": 2,
       "x": 0.205,

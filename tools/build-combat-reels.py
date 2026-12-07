@@ -18,9 +18,11 @@ from kokoro_onnx import Kokoro
 
 ROOT = Path(__file__).resolve().parent.parent
 AUDIO_DIR = ROOT / "public" / "audio"
+SFX_DIR = AUDIO_DIR / "sfx"
 ROUNDS_DIR = ROOT / "data" / "rounds"
 REELS_DIR = ROOT / "data" / "reels"
 AUDIO_DIR.mkdir(parents=True, exist_ok=True)
+SFX_DIR.mkdir(parents=True, exist_ok=True)
 ROUNDS_DIR.mkdir(parents=True, exist_ok=True)
 REELS_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -67,49 +69,48 @@ def mix_stereo(buf: np.ndarray, clip_st: np.ndarray, at_sec: float) -> None:
 
 
 # ==============================================================================
-# VIOLENT GUNFIRE & HARD TACTICAL COMBAT SFX (ZERO CHIMES / BELLS!)
+# REAL VALORANT WEAPON SAMPLES + HARD TACTICAL COMBAT SFX (ZERO CHIMES / BELLS!)
 # ==============================================================================
 
+def load_sfx_bank() -> dict[str, list[np.ndarray]]:
+    bank: dict[str, list[np.ndarray]] = {"vandal": [], "phantom": []}
+    for weapon in ("vandal", "phantom"):
+        for idx in (1, 2, 3):
+            p = SFX_DIR / f"{weapon}_tap_{idx}.wav"
+            sr, data = wavfile.read(p)
+            arr = data.astype(np.float64) / 32768.0
+            if arr.ndim == 1:
+                arr = np.stack([arr, arr], axis=1)
+            bank[weapon].append(arr)
+    return bank
+
+
+SFX_BANK = load_sfx_bank()
+
+
+def pan_stereo_clip(clip_st: np.ndarray, pan: float, gain: float) -> np.ndarray:
+    p = np.clip(pan, -0.80, 0.80)
+    # Convert stereo source to balanced stereo panned toward map X position
+    mono = clip_st.mean(axis=1)
+    side = (clip_st[:, 0] - clip_st[:, 1]) * 0.35
+    angle = (p + 1.0) * (np.pi / 4.0)
+    left = (mono * np.cos(angle) + side) * gain
+    right = (mono * np.sin(angle) - side) * gain
+    return np.stack([left, right], axis=1)
+
+
 def make_vandal_shot(rng: np.random.Generator, pan: float = 0.0, heavy: bool = True) -> np.ndarray:
-    dur = 0.24
-    n = int(dur * SR)
-    t = np.linspace(0, dur, n, endpoint=False)
-
-    # 1. Supersonic 2.5ms ballistic crack
-    crack_noise = butter_filter(rng.normal(0, 1, n), "bandpass", [2200, 9500], order=2)
-    crack_env = np.exp(-t * 520.0)
-    crack = np.tanh(crack_noise * crack_env * 6.5) * 0.95
-
-    # 2. Heavy chamber punch (185 Hz -> 52 Hz)
-    f_punch = 52.0 + 145.0 * np.exp(-t * 95.0)
-    punch_phase = 2 * np.pi * np.cumsum(f_punch) / SR
-    punch = np.sin(punch_phase) * np.exp(-t * 36.0) * (0.95 if heavy else 0.72)
-
-    # 3. Saturated mid-range gunpowder blast (280 - 2400 Hz)
-    blast_noise = butter_filter(rng.normal(0, 1, n), "bandpass", [260, 2600], order=2)
-    blast_env = np.exp(-t * 28.0) * np.minimum(1.0, t / 0.0012)
-    blast = np.tanh(blast_noise * blast_env * 4.2) * 0.82
-
-    # 4. Tight industrial corridor slap tail
-    tail_noise = butter_filter(rng.normal(0, 1, n), "bandpass", [500, 3200], order=2)
-    tail = tail_noise * np.exp(-t * 14.5) * 0.22
-
-    mono = np.tanh((crack + punch + blast + tail) * 1.35) * 0.56
-    return stereo_pan(mono, pan)
+    idx = int(rng.integers(0, len(SFX_BANK["vandal"])))
+    base = SFX_BANK["vandal"][idx]
+    gain = (0.64 if heavy else 0.54) * float(rng.uniform(0.93, 1.06))
+    return pan_stereo_clip(base, pan, gain)
 
 
 def make_phantom_shot(rng: np.random.Generator, pan: float = 0.0) -> np.ndarray:
-    dur = 0.16
-    n = int(dur * SR)
-    t = np.linspace(0, dur, n, endpoint=False)
-
-    bolt = butter_filter(rng.normal(0, 1, n), "bandpass", [2600, 8200], order=2) * np.exp(-t * 420.0)
-    thump_f = 62.0 + 150.0 * np.exp(-t * 120.0)
-    thump = np.sin(2 * np.pi * np.cumsum(thump_f) / SR) * np.exp(-t * 48.0)
-    body = butter_filter(rng.normal(0, 1, n), "bandpass", [320, 2100], order=2) * np.exp(-t * 38.0)
-
-    mono = np.tanh((bolt * 2.2 + thump * 0.9 + body * 1.8) * 1.3) * 0.44
-    return stereo_pan(mono, pan)
+    idx = int(rng.integers(0, len(SFX_BANK["phantom"])))
+    base = SFX_BANK["phantom"][idx]
+    gain = 0.56 * float(rng.uniform(0.93, 1.06))
+    return pan_stereo_clip(base, pan, gain)
 
 
 def make_headshot_crunch(rng: np.random.Generator, pan: float = 0.0) -> np.ndarray:
@@ -353,6 +354,11 @@ def render_combat_mix(
 
     remap = reel_data["timeRemap"]
     track_map = {tr["actor"]: tr for tr in round_data["tracks"]}
+    # Dynamic per-player rifle loadouts so firefights blend Vandal cracks & Phantom bursts!
+    default_loadouts = {
+        "a1": "vandal", "a2": "vandal", "a3": "phantom", "a4": "phantom", "a5": "phantom",
+        "d1": "vandal", "d2": "phantom", "d3": "phantom", "d4": "phantom", "d5": "vandal",
+    }
 
     # 3. Camera Whip-Zoom air-rip SFX on every fast zoom/pan
     for cam in reel_data["camera"][1:]:
@@ -373,8 +379,8 @@ def render_combat_mix(
 
         elif kind == "gunfire":
             count = ev.get("shots", 4)
-            weapon = ev.get("weapon", "phantom")
-            spacing = 0.082
+            weapon = ev.get("weapon") or default_loadouts.get(ev.get("actor", ""), "phantom")
+            spacing = 0.095 if weapon == "vandal" else 0.082
             for i in range(count):
                 shot_st = (
                     make_vandal_shot(rng, pan=pan, heavy=False)
@@ -386,14 +392,14 @@ def render_combat_mix(
         elif kind == "kill":
             headshot = ev.get("headshot", True)
             count = ev.get("shots", 1 if headshot else 3)
-            spacing = 0.075
-            shooter_team = track_map.get(ev["actor"], {}).get("team", "attacker")
+            weapon = ev.get("weapon") or default_loadouts.get(ev.get("actor", ""), "vandal")
+            spacing = 0.092 if weapon == "vandal" else 0.078
             for i in range(count):
                 offset = (i - (count - 1)) * spacing
                 is_last = i == count - 1
                 shot_st = (
                     make_vandal_shot(rng, pan=pan, heavy=is_last)
-                    if shooter_team == "defender" or is_last
+                    if weapon == "vandal"
                     else make_phantom_shot(rng, pan=pan)
                 )
                 mix_stereo(mix, shot_st, max(0.02, et + offset))
@@ -469,7 +475,7 @@ def build_pilot(kokoro: Kokoro) -> None:
             "actor": "d3", "team": "defender", "abilityIcon": "killjoy_turret",
             "x": 0.448, "y": 0.312, "color": "#3dd9b6"
         },
-        # Derke aggressive peek spray vs Less brutal Vandal one-tap!
+        # Derke (Vandal) aggressive peek spray vs Less brutal Vandal one-tap!
         {
             "id": "derke-opening-burst", "t": 14.8, "kind": "gunfire",
             "actor": "a1", "targetActor": "d1", "weapon": "vandal", "shots": 2,
@@ -477,7 +483,7 @@ def build_pilot(kokoro: Kokoro) -> None:
         },
         {
             "id": "less-kills-derke", "t": 15.8, "kind": "kill",
-            "actor": "d1", "victim": "a1", "headshot": True, "shots": 1,
+            "actor": "d1", "victim": "a1", "weapon": "vandal", "headshot": True, "shots": 1,
             "x": 0.722, "y": 0.515
         },
         {
@@ -500,45 +506,45 @@ def build_pilot(kokoro: Kokoro) -> None:
             "actor": "a5", "team": "attacker", "x": 0.848, "y": 0.308,
             "radius": 0.095, "color": "#f87171"
         },
-        # Furious 4v4 A-Site Breach Gunfight Exchanges & Trades!
+        # Furious 4v4 A-Site Breach Gunfight Exchanges & Trades (mixed Phantom + Vandal)!
         {
             "id": "breach-spray-alfajer", "t": 40.5, "kind": "gunfire",
-            "actor": "a3", "targetActor": "d2", "weapon": "vandal", "shots": 4,
+            "actor": "a3", "targetActor": "d2", "weapon": "phantom", "shots": 4,
             "x": 0.790, "y": 0.430
         },
         {
             "id": "breach-spray-less", "t": 41.4, "kind": "gunfire",
-            "actor": "d1", "targetActor": "a2", "weapon": "phantom", "shots": 3,
+            "actor": "d1", "targetActor": "a2", "weapon": "vandal", "shots": 3,
             "x": 0.835, "y": 0.335
         },
         {
             "id": "kill-less", "t": 42.8, "kind": "kill",
-            "actor": "a2", "victim": "d1", "headshot": True, "shots": 2,
+            "actor": "a2", "victim": "d1", "weapon": "vandal", "headshot": True, "shots": 2,
             "x": 0.835, "y": 0.332
         },
         {
             "id": "kill-boaster", "t": 44.8, "kind": "kill",
-            "actor": "d3", "victim": "a4", "headshot": False, "shots": 3,
+            "actor": "d3", "victim": "a4", "weapon": "phantom", "headshot": False, "shots": 3,
             "x": 0.910, "y": 0.335
         },
         {
             "id": "kill-tuyz", "t": 46.2, "kind": "kill",
-            "actor": "a3", "victim": "d2", "headshot": True, "shots": 2,
+            "actor": "a3", "victim": "d2", "weapon": "phantom", "headshot": True, "shots": 3,
             "x": 0.758, "y": 0.312
         },
         {
             "id": "kill-leo", "t": 48.2, "kind": "kill",
-            "actor": "d4", "victim": "a5", "headshot": False, "shots": 3,
+            "actor": "d4", "victim": "a5", "weapon": "phantom", "headshot": False, "shots": 3,
             "x": 0.922, "y": 0.358
         },
         {
             "id": "kill-saadhak", "t": 50.0, "kind": "kill",
-            "actor": "a2", "victim": "d3", "headshot": True, "shots": 2,
+            "actor": "a2", "victim": "d3", "weapon": "vandal", "headshot": True, "shots": 2,
             "x": 0.902, "y": 0.295
         },
         {
             "id": "kill-cauanzin", "t": 53.2, "kind": "kill",
-            "actor": "a3", "victim": "d4", "headshot": True, "shots": 2,
+            "actor": "a3", "victim": "d4", "weapon": "phantom", "headshot": True, "shots": 3,
             "x": 0.882, "y": 0.318
         },
         # Aspas suppression shot at A Screens before Chronicle/Alfajer disengage!
@@ -803,7 +809,7 @@ def build_teaching(kokoro: Kokoro) -> None:
         },
         {
             "id": "clear-solo-b", "t": 24.6, "kind": "kill",
-            "actor": "a3", "victim": "d1", "headshot": True, "shots": 2,
+            "actor": "a3", "victim": "d1", "weapon": "vandal", "headshot": True, "shots": 2,
             "x": 0.205, "y": 0.405
         },
         {

@@ -58,7 +58,9 @@ Expected `npm run calibrate` result: `Registration Status: PASS` (verification l
 │   │   ├── agents/              # Cached /v1/agents portraits + manifest.json
 │   │   ├── abilities/           # Cached ability icons + manifest.json
 │   │   └── maps/icebox/6.02/    # minimap.svg, blueprint.svg, manifest.json (verified Patch 6.02)
-│   └── audio/*.wav              # 48kHz stereo mastered VO + 140 BPM battle music + combat SFX
+│   └── audio/
+│       ├── sfx/                 # Real Valorant Standard Vandal & Phantom one-shot WAV bank
+│       └── *.wav                # 48kHz stereo mastered VO + 140 BPM battle music + combat SFX
 ├── src/
 │   ├── types/schema.ts          # Full TypeScript schema for RoundData & ReelEditData
 │   ├── engine/

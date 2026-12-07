@@ -3,12 +3,8 @@ node_modules/
 dist/
 build/
 
-# Rendered output videos & QA sheets
-renders/*.mp4
-renders/*.mov
-renders/*.webm
-renders/*.jpg
-renders/*.png
+# Rendered output videos, sample audio & QA sheets
+renders/*
 !renders/.gitkeep
 
 # Python caches & virtualenvs

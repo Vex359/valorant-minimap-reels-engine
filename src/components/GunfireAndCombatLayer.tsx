@@ -75,9 +75,9 @@ export function resolveCombatShots(
     const teamColor = team === 'attacker' ? attackerColor : defenderColor;
 
     if (ev.kind === 'kill') {
-      // If headshot one-tap (shots === 1), single lethal crack; otherwise rapid 3-round lethal burst ending on kill
+      // If headshot one-tap (shots === 1), single lethal crack; otherwise rapid lethal burst ending on kill
       const count = ev.shots ?? (ev.headshot ? 1 : 3);
-      const spacing = 0.075;
+      const spacing = ev.weapon === 'phantom' ? 0.078 : 0.092;
       for (let i = 0; i < count; i++) {
         const offset = (i - (count - 1)) * spacing;
         // Deterministic micro-spread on non-final rounds
@@ -96,7 +96,7 @@ export function resolveCombatShots(
       }
     } else {
       const count = ev.shots ?? 4;
-      const spacing = 0.082;
+      const spacing = ev.weapon === 'vandal' ? 0.095 : 0.082;
       for (let i = 0; i < count; i++) {
         const spread = ((i % 3) - 1) * 0.014;
         shots.push({
