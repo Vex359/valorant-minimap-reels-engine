@@ -1,14 +1,22 @@
 import React from 'react';
 import {Img, staticFile} from 'remotion';
+import registryJson from '../../public/assets/maps/registry.json';
 import {BlueprintOverlay} from '../types/schema';
 import {normToWorld, WORLD_HEIGHT, WORLD_WIDTH} from '../engine/coordinates';
 
 interface Props {
   mapId: string;
-  mapPatch: string;
   blend: number;
   overlays: (BlueprintOverlay & {progress: number; opacity: number})[];
 }
+
+type RegistryMapEntry = {
+  sites?: Record<string, [number, number]>;
+};
+
+const REGISTRY = registryJson as unknown as {
+  maps: Record<string, RegistryMapEntry>;
+};
 
 function interpolatePolyline(
   pts: [number, number][],
@@ -71,11 +79,11 @@ function buildSmoothSvgPath(pts: [number, number][]): string {
  */
 export const BlueprintLayer: React.FC<Props> = ({
   mapId,
-  mapPatch,
   blend,
   overlays,
 }) => {
   if (blend <= 0.005 && overlays.length === 0) return null;
+  const sites = REGISTRY.maps[mapId]?.sites ?? {};
 
   return (
     <g>
@@ -91,7 +99,7 @@ export const BlueprintLayer: React.FC<Props> = ({
           />
           <foreignObject x={0} y={0} width={WORLD_WIDTH} height={WORLD_HEIGHT}>
             <Img
-              src={staticFile(`assets/maps/${mapId}/${mapPatch}/blueprint.svg`)}
+              src={staticFile(`assets/maps/${mapId}/blueprint.png`)}
               style={{
                 width: '100%',
                 height: '100%',
@@ -99,6 +107,27 @@ export const BlueprintLayer: React.FC<Props> = ({
               }}
             />
           </foreignObject>
+          {Object.entries(sites).map(([siteName, [nx, ny]]) => {
+            const [wx, wy] = normToWorld(nx, ny);
+            return (
+              <text
+                key={siteName}
+                x={wx}
+                y={wy + 13}
+                textAnchor="middle"
+                fill="#f8fafc"
+                stroke="#060b10"
+                strokeWidth={4}
+                paintOrder="stroke"
+                fontFamily="Inter, Segoe UI, Arial, sans-serif"
+                fontWeight={800}
+                fontSize={38}
+                opacity={0.48}
+              >
+                {siteName}
+              </text>
+            );
+          })}
         </g>
       )}
 

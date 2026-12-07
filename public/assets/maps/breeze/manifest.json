@@ -1,0 +1,282 @@
+{
+  "mapId": "breeze",
+  "uuid": "2fb9a4fd-47b8-4e7d-a969-74b4046ebd53",
+  "displayName": "Breeze",
+  "tacticalDescription": "A/B Sites",
+  "mapUrl": "/Game/Maps/Foxtrot/Foxtrot",
+  "sourceUrl": "https://media.valorant-api.com/maps/2fb9a4fd-47b8-4e7d-a969-74b4046ebd53/displayicon.png",
+  "retrievalDate": "2026-12-07T16:08:27.326499+00:00",
+  "width": 2048,
+  "height": 2048,
+  "sourcePixelSize": 1024,
+  "rotCcwDeg": 0,
+  "activeBounds": [
+    0.03125,
+    0.03125,
+    0.96777,
+    0.9502
+  ],
+  "sites": {
+    "B": [
+      0.0696,
+      0.3816
+    ],
+    "A": [
+      0.9079,
+      0.4953
+    ]
+  },
+  "callouts": [
+    {
+      "superRegion": "Mid",
+      "region": "Hall",
+      "label": "Mid Hall",
+      "x": 0.6395,
+      "y": 0.5351,
+      "onPlayablePixel": false
+    },
+    {
+      "superRegion": "A",
+      "region": "Bridge",
+      "label": "A Bridge",
+      "x": 0.7119,
+      "y": 0.2451,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Defender Side",
+      "region": "Spawn",
+      "label": "Defender Side Spawn",
+      "x": 0.7119,
+      "y": 0.2101,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Defender Side",
+      "region": "Arches",
+      "label": "Defender Side Arches",
+      "x": 0.3741,
+      "y": 0.1751,
+      "onPlayablePixel": false
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Wood Doors",
+      "label": "Mid Wood Doors",
+      "x": 0.6436,
+      "y": 0.4953,
+      "onPlayablePixel": false
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Pillar",
+      "label": "Mid Pillar",
+      "x": 0.4984,
+      "y": 0.5408,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Top",
+      "label": "Mid Top",
+      "x": 0.5019,
+      "y": 0.4008,
+      "onPlayablePixel": false
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Nest",
+      "label": "Mid Nest",
+      "x": 0.4844,
+      "y": 0.2276,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Window",
+      "label": "B Window",
+      "x": 0.1729,
+      "y": 0.6773,
+      "onPlayablePixel": false
+    },
+    {
+      "superRegion": "B",
+      "region": "Main",
+      "label": "B Main",
+      "x": 0.1536,
+      "y": 0.5846,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Elbow",
+      "label": "B Elbow",
+      "x": 0.2621,
+      "y": 0.5058,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Site",
+      "label": "B Site",
+      "x": 0.0696,
+      "y": 0.3816,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Tunnel",
+      "label": "B Tunnel",
+      "x": 0.3636,
+      "y": 0.3816,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Ramp",
+      "label": "A Ramp",
+      "x": 0.6559,
+      "y": 0.3221,
+      "onPlayablePixel": false
+    },
+    {
+      "superRegion": "B",
+      "region": "Back",
+      "label": "B Back",
+      "x": 0.0679,
+      "y": 0.3046,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Wall",
+      "label": "B Wall",
+      "x": 0.2551,
+      "y": 0.2346,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Cannon",
+      "label": "Mid Cannon",
+      "x": 0.3356,
+      "y": 0.6301,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Bottom",
+      "label": "Mid Bottom",
+      "x": 0.4984,
+      "y": 0.7228,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Lobby",
+      "label": "A Lobby",
+      "x": 0.7031,
+      "y": 0.9206,
+      "onPlayablePixel": false
+    },
+    {
+      "superRegion": "A",
+      "region": "Shop",
+      "label": "A Shop",
+      "x": 0.7626,
+      "y": 0.6826,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Site",
+      "label": "A Site",
+      "x": 0.9079,
+      "y": 0.4953,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Pyramids",
+      "label": "A Pyramids",
+      "x": 0.8466,
+      "y": 0.4691,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Attacker Side",
+      "region": "Spawn",
+      "label": "Attacker Side Spawn",
+      "x": 0.4336,
+      "y": 0.8733,
+      "onPlayablePixel": true
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "lm_top_edge",
+      "name": "Topmost Playable Boundary Pixel",
+      "role": "calibration",
+      "baseNormalized": [
+        0.53125,
+        0.03125
+      ],
+      "observerPixel": [
+        544.0,
+        32.0
+      ]
+    },
+    {
+      "id": "lm_left_edge",
+      "name": "Leftmost Playable Boundary Pixel",
+      "role": "calibration",
+      "baseNormalized": [
+        0.03125,
+        0.29297
+      ],
+      "observerPixel": [
+        32.0,
+        300.0
+      ]
+    },
+    {
+      "id": "lm_bottom_edge",
+      "name": "Bottommost Playable Boundary Pixel",
+      "role": "calibration",
+      "baseNormalized": [
+        0.50488,
+        0.9502
+      ],
+      "observerPixel": [
+        517.0,
+        973.0
+      ]
+    },
+    {
+      "id": "lm_right_edge",
+      "name": "Rightmost Playable Boundary Pixel",
+      "role": "verification",
+      "baseNormalized": [
+        0.96777,
+        0.41992
+      ],
+      "observerPixel": [
+        991.0,
+        430.0
+      ]
+    },
+    {
+      "id": "lm_center_band",
+      "name": "Mid-Band Playable Verification Pixel",
+      "role": "verification",
+      "baseNormalized": [
+        0.58496,
+        0.49023
+      ],
+      "observerPixel": [
+        599.0,
+        502.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "mapId": "summit",
+  "uuid": "756da597-416b-c0f2-f47b-afbdf28670bc",
+  "displayName": "Summit",
+  "tacticalDescription": "A/B Sites",
+  "mapUrl": "/Game/Maps/Plummet/Plummet",
+  "sourceUrl": "https://media.valorant-api.com/maps/756da597-416b-c0f2-f47b-afbdf28670bc/displayicon.png",
+  "retrievalDate": "2026-12-07T16:08:27.326499+00:00",
+  "width": 2048,
+  "height": 2048,
+  "sourcePixelSize": 1024,
+  "rotCcwDeg": 0,
+  "activeBounds": [
+    0.03809,
+    0.0166,
+    0.99512,
+    0.98047
+  ],
+  "sites": {
+    "A": [
+      0.9174,
+      0.4033
+    ],
+    "B": [
+      0.1505,
+      0.3376
+    ]
+  },
+  "callouts": [
+    {
+      "superRegion": "Mid",
+      "region": "Bottom",
+      "label": "Mid Bottom",
+      "x": 0.4843,
+      "y": 0.4164,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Top",
+      "label": "Mid Top",
+      "x": 0.5368,
+      "y": 0.677,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Lobby",
+      "label": "A Lobby",
+      "x": 0.6943,
+      "y": 0.7408,
+      "onPlayablePixel": false
+    },
+    {
+      "superRegion": "A",
+      "region": "Main",
+      "label": "A Main",
+      "x": 0.6943,
+      "y": 0.5664,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Garden",
+      "label": "A Garden",
+      "x": 0.7918,
+      "y": 0.4033,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Site",
+      "label": "A Site",
+      "x": 0.9174,
+      "y": 0.4033,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Art",
+      "label": "A Art",
+      "x": 0.7918,
+      "y": 0.2645,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Cave",
+      "label": "A Cave",
+      "x": 0.9568,
+      "y": 0.2645,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Hall",
+      "label": "A Hall",
+      "x": 0.6924,
+      "y": 0.2645,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Link",
+      "label": "A Link",
+      "x": 0.6512,
+      "y": 0.3601,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Lobby",
+      "label": "B Lobby",
+      "x": 0.2893,
+      "y": 0.5945,
+      "onPlayablePixel": false
+    },
+    {
+      "superRegion": "Defender Side",
+      "region": "Spawn",
+      "label": "Defender Side Spawn",
+      "x": 0.5105,
+      "y": 0.0733,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Window",
+      "label": "Mid Window",
+      "x": 0.4843,
+      "y": 0.3264,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Gym",
+      "label": "B Gym",
+      "x": 0.2799,
+      "y": 0.1895,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Trophy",
+      "label": "B Trophy",
+      "x": 0.323,
+      "y": 0.2983,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Tower",
+      "label": "B Tower",
+      "x": 0.1562,
+      "y": 0.2158,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Drop",
+      "label": "B Drop",
+      "x": 0.053,
+      "y": 0.2401,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Site",
+      "label": "B Site",
+      "x": 0.1505,
+      "y": 0.3376,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Link",
+      "label": "B Link",
+      "x": 0.3305,
+      "y": 0.4164,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Fountain",
+      "label": "Mid Fountain",
+      "x": 0.5105,
+      "y": 0.5533,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Bend",
+      "label": "Mid Bend",
+      "x": 0.6362,
+      "y": 0.4933,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Tiles",
+      "label": "Mid Tiles",
+      "x": 0.3649,
+      "y": 0.6068,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Main",
+      "label": "B Main",
+      "x": 0.1862,
+      "y": 0.4914,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Attacker Side",
+      "region": "Spawn",
+      "label": "Attacker Side Spawn",
+      "x": 0.0399,
+      "y": 0.8964,
+      "onPlayablePixel": false
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "lm_top_edge",
+      "name": "Topmost Playable Boundary Pixel",
+      "role": "calibration",
+      "baseNormalized": [
+        0.45801,
+        0.0166
+      ],
+      "observerPixel": [
+        469.0,
+        17.0
+      ]
+    },
+    {
+      "id": "lm_left_edge",
+      "name": "Leftmost Playable Boundary Pixel",
+      "role": "calibration",
+      "baseNormalized": [
+        0.03809,
+        0.24414
+      ],
+      "observerPixel": [
+        39.0,
+        250.0
+      ]
+    },
+    {
+      "id": "lm_bottom_edge",
+      "name": "Bottommost Playable Boundary Pixel",
+      "role": "calibration",
+      "baseNormalized": [
+        0.51758,
+        0.98047
+      ],
+      "observerPixel": [
+        530.0,
+        1004.0
+      ]
+    },
+    {
+      "id": "lm_right_edge",
+      "name": "Rightmost Playable Boundary Pixel",
+      "role": "verification",
+      "baseNormalized": [
+        0.99512,
+        0.28711
+      ],
+      "observerPixel": [
+        1019.0,
+        294.0
+      ]
+    },
+    {
+      "id": "lm_center_band",
+      "name": "Mid-Band Playable Verification Pixel",
+      "role": "verification",
+      "baseNormalized": [
+        0.48535,
+        0.49805
+      ],
+      "observerPixel": [
+        497.0,
+        510.0
+      ]
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "mapId": "haven",
+  "uuid": "2bee0dc9-4ffe-519b-1cbd-7fbe763a6047",
+  "displayName": "Haven",
+  "tacticalDescription": "A/B/C Sites",
+  "mapUrl": "/Game/Maps/Triad/Triad",
+  "sourceUrl": "https://media.valorant-api.com/maps/2bee0dc9-4ffe-519b-1cbd-7fbe763a6047/displayicon.png",
+  "retrievalDate": "2026-12-07T16:08:27.326499+00:00",
+  "width": 2048,
+  "height": 2048,
+  "sourcePixelSize": 1024,
+  "rotCcwDeg": 270,
+  "activeBounds": [
+    0.07812,
+    0.03418,
+    0.91602,
+    0.96777
+  ],
+  "sites": {
+    "A": [
+      0.8305,
+      0.4015
+    ],
+    "B": [
+      0.4986,
+      0.4011
+    ],
+    "C": [
+      0.1789,
+      0.4177
+    ]
+  },
+  "callouts": [
+    {
+      "superRegion": "A",
+      "region": "Garden",
+      "label": "A Garden",
+      "x": 0.5898,
+      "y": 0.7422,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Link",
+      "label": "A Link",
+      "x": 0.6756,
+      "y": 0.2898,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Lobby",
+      "label": "A Lobby",
+      "x": 0.6152,
+      "y": 0.6239,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Long",
+      "label": "A Long",
+      "x": 0.823,
+      "y": 0.5759,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Sewer",
+      "label": "A Sewer",
+      "x": 0.6162,
+      "y": 0.4998,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Site",
+      "label": "A Site",
+      "x": 0.8305,
+      "y": 0.4015,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Attacker Side",
+      "region": "Spawn",
+      "label": "Attacker Side Spawn",
+      "x": 0.4879,
+      "y": 0.8952,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Back",
+      "label": "B Back",
+      "x": 0.5047,
+      "y": 0.2936,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Site",
+      "label": "B Site",
+      "x": 0.4986,
+      "y": 0.4011,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "C",
+      "region": "Link",
+      "label": "C Link",
+      "x": 0.3507,
+      "y": 0.3431,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "C",
+      "region": "Lobby",
+      "label": "C Lobby",
+      "x": 0.2341,
+      "y": 0.6644,
+      "onPlayablePixel": false
+    },
+    {
+      "superRegion": "C",
+      "region": "Long",
+      "label": "C Long",
+      "x": 0.1055,
+      "y": 0.6441,
+      "onPlayablePixel": false
+    },
+    {
+      "superRegion": "C",
+      "region": "Garage",
+      "label": "C Garage",
+      "x": 0.3708,
+      "y": 0.4935,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "C",
+      "region": "Window",
+      "label": "C Window",
+      "x": 0.3565,
+      "y": 0.419,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "C",
+      "region": "Site",
+      "label": "C Site",
+      "x": 0.1789,
+      "y": 0.4177,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "C",
+      "region": "Cubby",
+      "label": "C Cubby",
+      "x": 0.1983,
+      "y": 0.6013,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Defender Side",
+      "region": "Spawn",
+      "label": "Defender Side Spawn",
+      "x": 0.5782,
+      "y": 0.1398,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Doors",
+      "label": "Mid Doors",
+      "x": 0.3686,
+      "y": 0.6237,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Courtyard",
+      "label": "Mid Courtyard",
+      "x": 0.4939,
+      "y": 0.59,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Window",
+      "label": "Mid Window",
+      "x": 0.5035,
+      "y": 0.6759,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Tower",
+      "label": "A Tower",
+      "x": 0.8614,
+      "y": 0.308,
+      "onPlayablePixel": true
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "lm_top_edge",
+      "name": "Topmost Playable Boundary Pixel",
+      "role": "calibration",
+      "baseNormalized": [
+        0.60449,
+        0.03418
+      ],
+      "observerPixel": [
+        619.0,
+        35.0
+      ]
+    },
+    {
+      "id": "lm_left_edge",
+      "name": "Leftmost Playable Boundary Pixel",
+      "role": "calibration",
+      "baseNormalized": [
+        0.07812,
+        0.36426
+      ],
+      "observerPixel": [
+        80.0,
+        373.0
+      ]
+    },
+    {
+      "id": "lm_bottom_edge",
+      "name": "Bottommost Playable Boundary Pixel",
+      "role": "calibration",
+      "baseNormalized": [
+        0.51562,
+        0.96777
+      ],
+      "observerPixel": [
+        528.0,
+        991.0
+      ]
+    },
+    {
+      "id": "lm_right_edge",
+      "name": "Rightmost Playable Boundary Pixel",
+      "role": "verification",
+      "baseNormalized": [
+        0.91602,
+        0.42871
+      ],
+      "observerPixel": [
+        938.0,
+        439.0
+      ]
+    },
+    {
+      "id": "lm_center_band",
+      "name": "Mid-Band Playable Verification Pixel",
+      "role": "verification",
+      "baseNormalized": [
+        0.44141,
+        0.50098
+      ],
+      "observerPixel": [
+        452.0,
+        513.0
+      ]
+    }
+  ]
+}

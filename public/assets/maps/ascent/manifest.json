@@ -1,0 +1,274 @@
+{
+  "mapId": "ascent",
+  "uuid": "7eaecc1b-4337-bbf6-6ab9-04b8f06b3319",
+  "displayName": "Ascent",
+  "tacticalDescription": "A/B Sites",
+  "mapUrl": "/Game/Maps/Ascent/Ascent",
+  "sourceUrl": "https://media.valorant-api.com/maps/7eaecc1b-4337-bbf6-6ab9-04b8f06b3319/displayicon.png",
+  "retrievalDate": "2026-12-07T16:08:27.326499+00:00",
+  "width": 2048,
+  "height": 2048,
+  "sourcePixelSize": 1024,
+  "rotCcwDeg": 270,
+  "activeBounds": [
+    0.08496,
+    0.04004,
+    0.95312,
+    0.9668
+  ],
+  "sites": {
+    "A": [
+      0.8575,
+      0.3501
+    ],
+    "B": [
+      0.2627,
+      0.2855
+    ]
+  },
+  "callouts": [
+    {
+      "superRegion": "A",
+      "region": "Tree",
+      "label": "A Tree",
+      "x": 0.7054,
+      "y": 0.3982,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Lobby",
+      "label": "A Lobby",
+      "x": 0.741,
+      "y": 0.6029,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Main",
+      "label": "A Main",
+      "x": 0.7993,
+      "y": 0.4842,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Window",
+      "label": "A Window",
+      "x": 0.7084,
+      "y": 0.2412,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Site",
+      "label": "A Site",
+      "x": 0.8575,
+      "y": 0.3501,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Attacker Side",
+      "region": "Spawn",
+      "label": "Attacker Side Spawn",
+      "x": 0.431,
+      "y": 0.8174,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Lobby",
+      "label": "B Lobby",
+      "x": 0.3224,
+      "y": 0.7166,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Main",
+      "label": "B Main",
+      "x": 0.2879,
+      "y": 0.405,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Boat House",
+      "label": "B Boat House",
+      "x": 0.1128,
+      "y": 0.2705,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Bottom",
+      "label": "Mid Bottom",
+      "x": 0.5053,
+      "y": 0.3973,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Site",
+      "label": "B Site",
+      "x": 0.2627,
+      "y": 0.2855,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Catwalk",
+      "label": "Mid Catwalk",
+      "x": 0.5889,
+      "y": 0.525,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Cubby",
+      "label": "Mid Cubby",
+      "x": 0.6639,
+      "y": 0.4548,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Defender Side",
+      "region": "Spawn",
+      "label": "Defender Side Spawn",
+      "x": 0.5664,
+      "y": 0.1318,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Garden",
+      "label": "A Garden",
+      "x": 0.6909,
+      "y": 0.2853,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Market",
+      "label": "Mid Market",
+      "x": 0.503,
+      "y": 0.2985,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Courtyard",
+      "label": "Mid Courtyard",
+      "x": 0.5123,
+      "y": 0.4928,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Link",
+      "label": "Mid Link",
+      "x": 0.3825,
+      "y": 0.5143,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Pizza",
+      "label": "Mid Pizza",
+      "x": 0.5529,
+      "y": 0.3055,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Rafters",
+      "label": "A Rafters",
+      "x": 0.8559,
+      "y": 0.2392,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Top",
+      "label": "Mid Top",
+      "x": 0.6195,
+      "y": 0.6648,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Wine",
+      "label": "A Wine",
+      "x": 0.9419,
+      "y": 0.4856,
+      "onPlayablePixel": true
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "lm_top_edge",
+      "name": "Topmost Playable Boundary Pixel",
+      "role": "calibration",
+      "baseNormalized": [
+        0.49609,
+        0.04004
+      ],
+      "observerPixel": [
+        508.0,
+        41.0
+      ]
+    },
+    {
+      "id": "lm_left_edge",
+      "name": "Leftmost Playable Boundary Pixel",
+      "role": "calibration",
+      "baseNormalized": [
+        0.08496,
+        0.27148
+      ],
+      "observerPixel": [
+        87.0,
+        278.0
+      ]
+    },
+    {
+      "id": "lm_bottom_edge",
+      "name": "Bottommost Playable Boundary Pixel",
+      "role": "calibration",
+      "baseNormalized": [
+        0.42383,
+        0.9668
+      ],
+      "observerPixel": [
+        434.0,
+        990.0
+      ]
+    },
+    {
+      "id": "lm_right_edge",
+      "name": "Rightmost Playable Boundary Pixel",
+      "role": "verification",
+      "baseNormalized": [
+        0.95312,
+        0.48535
+      ],
+      "observerPixel": [
+        976.0,
+        497.0
+      ]
+    },
+    {
+      "id": "lm_center_band",
+      "name": "Mid-Band Playable Verification Pixel",
+      "role": "verification",
+      "baseNormalized": [
+        0.54199,
+        0.50293
+      ],
+      "observerPixel": [
+        555.0,
+        515.0
+      ]
+    }
+  ]
+}

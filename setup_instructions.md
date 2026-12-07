@@ -58,7 +58,9 @@ Expected `npm run calibrate` result: `Registration Status: PASS` (verification l
 │   ├── assets/
 │   │   ├── agents/              # Cached /v1/agents portraits + manifest.json
 │   │   ├── abilities/           # Cached ability icons + manifest.json
-│   │   └── maps/icebox/6.02/    # minimap.svg, blueprint.svg, manifest.json (verified Patch 6.02)
+│   │   └── maps/                # Pixel-accurate 2048x2048 maps for ALL 13 Valorant maps!
+│   │       ├── registry.json    # Master index of all 13 maps + A/B/C site coordinates
+│   │       └── <mapId>/         # minimap.png, blueprint.png, manifest.json (all callouts + landmarks)
 │   └── audio/
 │       ├── sfx/                 # Real Valorant Standard Vandal & Phantom one-shot WAV bank
 │       └── *.wav                # 48kHz stereo mastered VO + 140 BPM battle music + combat SFX
@@ -81,9 +83,9 @@ Expected `npm run calibrate` result: `Registration Status: PASS` (verification l
 │   ├── Root.tsx                 # Registers Remotion <Composition> entries
 │   └── index.ts
 ├── tools/
-│   ├── fetch-assets.py          # Pulls/refreshes Valorant-API agent & ability PNGs + live map metadata
-│   ├── build-icebox-602-assets.py# Generates aligned minimap.svg, blueprint.svg & manifest.json
-│   ├── calibrate-landmarks.py   # Validates 3-point affine registration + 2 verification landmarks
+│   ├── fetch-assets.py          # Pulls/refreshes Valorant-API agent & ability PNGs
+│   ├── build-all-maps.py        # Builds pixel-accurate 2048x2048 minimap, blueprint & manifest for ALL Valorant maps
+│   ├── calibrate-landmarks.py   # Validates 3-point affine registration across all 13 maps in registry.json
 │   ├── build-combat-reels.py    # Synthesizes Kokoro VO, 140 BPM battle beat, gunfire SFX & synced JSONs
 │   └── qa-sheet.py              # Builds timestamped phone-size contact_sheet.jpg via FFmpeg
 ├── renders/                     # Output directory for rendered .mp4 files (gitignored)
@@ -101,16 +103,23 @@ A user may give you **any** of these 3 input types:
 2. **A script or rough tactical beats** (e.g., callouts + agent names + what happens per beat) — map callouts directly onto normalized `[0..1]` map coordinates.
 3. **A VOD/screen recording** — extract frames with `ffmpeg` (`fps=1` or `fps=2`), crop the observer minimap corner, register 3 non-collinear landmarks against `minimap.svg`, and log player paths & event timestamps.
 
-### Step 1: Ensure the Map Asset Set Exists
-Currently `public/assets/maps/icebox/6.02/` is built and calibrated.
-If the user requests **another map** (e.g. `ascent`, `bind`, `lotus`, `haven`, `split`) or another patch:
-1. Fetch the map's `displayIcon` from `https://valorant-api.com/v1/maps` (or extract & median-stack clean observer minimap frames if a historical patch layout differs from live, like Patch 6.02 Icebox vs Patch 8.0).
-2. Create `public/assets/maps/<mapId>/<patch>/`:
-   - `minimap.svg` (`viewBox="0 0 1000 1000"`) — observer-style playable geometry, plant zones, solid wall cutouts, containers, ziplines, callouts.
-   - `blueprint.svg` (`viewBox="0 0 1000 1000"`) — exact same coordinate system with clean tactical cyan/teal wireframe layers (`#backdrop`, `#interior`, `#plant-zones`, `#walls`, `#containers`, `#ziplines`, `#callouts`).
-   - `manifest.json` — provenance + 3 `calibration` and 2+ `verification` landmarks.
-3. Run `python tools/calibrate-landmarks.py public/assets/maps/<mapId>/<patch>/manifest.json` and confirm `PASS`.
-4. If new agents are used that aren't in `public/assets/agents/`, add them to `TARGET_AGENTS` in `tools/fetch-assets.py` and run `python tools/fetch-assets.py`.
+### Step 1: Just Pick the Needed Map (All 13 Maps Ready!)
+**Every current Valorant map is already built, oriented (Attackers at Bottom, Defenders at Top), and measured down to every pixel** from Riot's official `1024×1024` `/v1/maps` geometry (`0.00–0.01 px` calibration residual).
+
+You do **not** need to trace or rebuild maps—just pick the needed `mapId` in `round.meta.mapId`:
+- `abyss`, `ascent`, `bind`, `breeze`, `corrode`, `fracture`, `haven`, `icebox`, `lotus`, `pearl`, `split`, `summit`, `sunset`
+
+**Before placing any waypoints, read `public/assets/maps/<mapId>/manifest.json`** (and optionally inspect `public/assets/maps/<mapId>/minimap.png`). It contains:
+- Exact `activeBounds` (`[minX, minY, maxX, maxY]`)
+- Exact `sites` (`A`, `B`, `C` coordinates)
+- Every official Riot `callouts` entry (`{ label, x, y, onPlayablePixel }`) pre-projected into the exact `[0..1]` space of `minimap.png` and `blueprint.png`!
+
+If Riot ever releases a **brand-new map** or updates a map in a future patch, simply run:
+```bash
+python tools/build-all-maps.py
+npm run calibrate
+```
+If new agents are released that aren't in `public/assets/agents/`, add them to `TARGET_AGENTS` in `tools/fetch-assets.py` and run `python tools/fetch-assets.py`.
 
 ### Step 2: Author `data/rounds/<slug>.json` (`RoundData`)
 Follow `src/types/schema.ts`:

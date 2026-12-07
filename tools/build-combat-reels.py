@@ -588,98 +588,98 @@ def build_pilot(kokoro: Kokoro) -> None:
     round_data = json.loads(round_path.read_text(encoding="utf-8"))
 
     round_data["events"] = [
-        {"id": "spike-start", "t": 0.0, "kind": "spikeCarry", "actor": "a2", "x": 0.882, "y": 0.775},
+        {"id": "spike-start", "t": 0.0, "kind": "spikeCarry", "actor": "a2", "x": 0.805, "y": 0.720},
         {
             "id": "boaster-b-lurk-wall", "t": 0.0, "endT": 95.0, "kind": "wallOn",
             "actor": "a4", "team": "attacker", "ability": "toxic_screen",
-            "x": 0.442, "y": 0.758, "x2": 0.132, "y2": 0.398, "color": "#ef5350"
+            "x": 0.422, "y": 0.675, "x2": 0.115, "y2": 0.345, "color": "#ef5350"
         },
         {
             "id": "saadhak-mid-turret", "t": 0.0, "endT": 48.8, "kind": "turretOn",
             "actor": "d3", "team": "defender", "abilityIcon": "killjoy_turret",
-            "x": 0.448, "y": 0.312, "color": "#3dd9b6"
+            "x": 0.425, "y": 0.258, "color": "#3dd9b6"
         },
         # Derke (Vandal) aggressive peek spray vs Less brutal Vandal one-tap!
         {
             "id": "derke-opening-burst", "t": 14.8, "kind": "gunfire",
             "actor": "a1", "targetActor": "d1", "weapon": "vandal", "shots": 2,
-            "x": 0.722, "y": 0.520
+            "x": 0.675, "y": 0.455
         },
         {
             "id": "less-kills-derke", "t": 15.8, "kind": "kill",
             "actor": "d1", "victim": "a1", "weapon": "vandal", "headshot": True, "shots": 1,
-            "x": 0.722, "y": 0.515
+            "x": 0.675, "y": 0.455
         },
         {
             "id": "less-viper-wall-a", "t": 16.4, "endT": 30.6, "kind": "wallOn",
             "actor": "d1", "team": "defender", "ability": "toxic_screen",
-            "x": 0.698, "y": 0.362, "x2": 0.968, "y2": 0.376, "color": "#34d399"
+            "x": 0.655, "y": 0.316, "x2": 0.900, "y2": 0.326, "color": "#34d399"
         },
         {
             "id": "tuyz-harbor-wall-a", "t": 31.0, "endT": 47.0, "kind": "wallOn",
             "actor": "d2", "team": "defender", "ability": "high_tide",
-            "x": 0.702, "y": 0.368, "x2": 0.968, "y2": 0.372, "color": "#38bdf8"
+            "x": 0.658, "y": 0.320, "x2": 0.900, "y2": 0.324, "color": "#38bdf8"
         },
         {
             "id": "boaster-orb-screens", "t": 36.5, "endT": 50.0, "kind": "smokeOn",
             "actor": "a4", "team": "attacker", "abilityIcon": "viper_poison_cloud",
-            "x": 0.892, "y": 0.268, "radius": 0.044, "color": "#ef5350"
+            "x": 0.820, "y": 0.228, "radius": 0.044, "color": "#ef5350"
         },
         {
             "id": "leo-recon-a", "t": 37.2, "endT": 43.0, "kind": "reconOn",
-            "actor": "a5", "team": "attacker", "x": 0.848, "y": 0.308,
+            "actor": "a5", "team": "attacker", "x": 0.790, "y": 0.265,
             "radius": 0.095, "color": "#f87171"
         },
         # Furious 4v4 A-Site Breach Gunfight Exchanges & Trades (mixed Phantom + Vandal)!
         {
             "id": "breach-spray-alfajer", "t": 40.5, "kind": "gunfire",
             "actor": "a3", "targetActor": "d2", "weapon": "phantom", "shots": 4,
-            "x": 0.790, "y": 0.430
+            "x": 0.728, "y": 0.382
         },
         {
             "id": "breach-spray-less", "t": 41.4, "kind": "gunfire",
             "actor": "d1", "targetActor": "a2", "weapon": "vandal", "shots": 3,
-            "x": 0.835, "y": 0.335
+            "x": 0.772, "y": 0.288
         },
         {
             "id": "kill-less", "t": 42.8, "kind": "kill",
             "actor": "a2", "victim": "d1", "weapon": "vandal", "headshot": True, "shots": 2,
-            "x": 0.835, "y": 0.332
+            "x": 0.772, "y": 0.288
         },
         {
             "id": "kill-boaster", "t": 44.8, "kind": "kill",
             "actor": "d3", "victim": "a4", "weapon": "phantom", "headshot": False, "shots": 3,
-            "x": 0.910, "y": 0.335
+            "x": 0.848, "y": 0.285
         },
         {
             "id": "kill-tuyz", "t": 46.2, "kind": "kill",
             "actor": "a3", "victim": "d2", "weapon": "phantom", "headshot": True, "shots": 3,
-            "x": 0.758, "y": 0.312
+            "x": 0.695, "y": 0.262
         },
         {
             "id": "kill-leo", "t": 48.2, "kind": "kill",
             "actor": "d4", "victim": "a5", "weapon": "phantom", "headshot": False, "shots": 3,
-            "x": 0.922, "y": 0.358
+            "x": 0.855, "y": 0.305
         },
         {
             "id": "kill-saadhak", "t": 50.0, "kind": "kill",
             "actor": "a2", "victim": "d3", "weapon": "vandal", "headshot": True, "shots": 2,
-            "x": 0.902, "y": 0.295
+            "x": 0.838, "y": 0.252
         },
         {
             "id": "kill-cauanzin", "t": 53.2, "kind": "kill",
             "actor": "a3", "victim": "d4", "weapon": "phantom", "headshot": True, "shots": 3,
-            "x": 0.882, "y": 0.318
+            "x": 0.818, "y": 0.272
         },
         # Aspas suppression shot at A Screens before Chronicle/Alfajer disengage!
         {
             "id": "aspas-op-suppression", "t": 58.5, "kind": "gunfire",
-            "actor": "d5", "x": 0.825, "y": 0.215, "x2": 0.830, "y2": 0.495,
+            "actor": "d5", "x": 0.765, "y": 0.172, "x2": 0.775, "y2": 0.440,
             "weapon": "vandal", "shots": 1
         },
         {
             "id": "chronicle-plants-b", "t": 89.8, "kind": "spikePlant",
-            "actor": "a2", "x": 0.228, "y": 0.432
+            "actor": "a2", "x": 0.205, "y": 0.358
         },
     ]
     round_path.write_text(json.dumps(round_data, indent=2), encoding="utf-8")
@@ -711,21 +711,21 @@ def build_pilot(kokoro: Kokoro) -> None:
             {"editT": total_dur, "roundT": 94.0},
         ],
         "camera": [
-            {"editT": 0.0, "x": 0.52, "y": 0.49, "zoom": 1.02, "transitionDuration": 0},
+            {"editT": 0.0, "x": 0.49, "y": 0.47, "zoom": 1.05, "transitionDuration": 0},
             # Fast whip-zoom onto Solo Aspas on B!
-            {"editT": round(c1["endT"] - 1.35, 2), "x": 0.21, "y": 0.48, "zoom": 1.76, "transitionDuration": 0.13, "easing": "whip"},
+            {"editT": round(c1["endT"] - 1.35, 2), "x": 0.19, "y": 0.42, "zoom": 1.78, "transitionDuration": 0.13, "easing": "whip"},
             # Fast whip-pan across map to Tuyz on A Rafters!
-            {"editT": c2["startT"], "x": 0.81, "y": 0.42, "zoom": 1.86, "transitionDuration": 0.14, "easing": "whip"},
+            {"editT": c2["startT"], "x": 0.76, "y": 0.37, "zoom": 1.88, "transitionDuration": 0.14, "easing": "whip"},
             # Tight punch-in for Less one-tapping Derke!
-            {"editT": round(c3["startT"] + 0.55, 2), "x": 0.79, "y": 0.46, "zoom": 2.02, "transitionDuration": 0.11, "easing": "whip"},
+            {"editT": round(c3["startT"] + 0.55, 2), "x": 0.74, "y": 0.41, "zoom": 2.04, "transitionDuration": 0.11, "easing": "whip"},
             # Blueprint framing on A Site
-            {"editT": c4["startT"], "x": 0.82, "y": 0.40, "zoom": 1.88, "transitionDuration": 0.12, "easing": "expo"},
+            {"editT": c4["startT"], "x": 0.77, "y": 0.34, "zoom": 1.92, "transitionDuration": 0.12, "easing": "expo"},
             # Hard combat punch-in on A Site bloodbath!
-            {"editT": c5["startT"], "x": 0.84, "y": 0.34, "zoom": 2.08, "transitionDuration": 0.10, "easing": "whip"},
+            {"editT": c5["startT"], "x": 0.78, "y": 0.29, "zoom": 2.10, "transitionDuration": 0.10, "easing": "whip"},
             # Fast whip-zoom OUT to full map to watch cross-spawn sprint!
-            {"editT": c6["startT"], "x": 0.53, "y": 0.51, "zoom": 1.04, "transitionDuration": 0.14, "easing": "whip"},
+            {"editT": c6["startT"], "x": 0.49, "y": 0.47, "zoom": 1.06, "transitionDuration": 0.14, "easing": "whip"},
             # Snappy whip-zoom IN on B Site right for the Spike slam!
-            {"editT": round(c6["endT"] - 1.15, 2), "x": 0.24, "y": 0.45, "zoom": 1.84, "transitionDuration": 0.13, "easing": "whip"},
+            {"editT": round(c6["endT"] - 1.15, 2), "x": 0.21, "y": 0.38, "zoom": 1.88, "transitionDuration": 0.13, "easing": "whip"},
         ],
         "shakes": [
             # Extra shakes on wall slams & blueprint breach!
@@ -779,9 +779,9 @@ def build_pilot(kokoro: Kokoro) -> None:
                 "startT": c1["startT"],
                 "endT": round(c1["endT"] - 1.40, 2),
                 "badges": [
-                    {"x": 0.835, "y": 0.225, "text": "4"},
-                    {"x": 0.145, "y": 0.395, "text": "1"},
-                    {"x": 0.875, "y": 0.745, "text": "5"},
+                    {"x": 0.775, "y": 0.185, "text": "4"},
+                    {"x": 0.135, "y": 0.345, "text": "1"},
+                    {"x": 0.805, "y": 0.695, "text": "5"},
                 ],
             }
         ],
@@ -792,7 +792,7 @@ def build_pilot(kokoro: Kokoro) -> None:
                 "startT": c4["startT"],
                 "endT": round(c5["startT"] - 0.06, 2),
                 "drawDuration": 0.12,
-                "points": [[0.848, 0.365]],
+                "points": [[0.785, 0.315]],
                 "color": "#ef4444",
             },
             {
@@ -801,7 +801,7 @@ def build_pilot(kokoro: Kokoro) -> None:
                 "startT": round(c4["startT"] + 0.08, 2),
                 "endT": round(c5["startT"] - 0.06, 2),
                 "drawDuration": 0.18,
-                "points": [[0.698, 0.364], [0.972, 0.368]],
+                "points": [[0.655, 0.316], [0.902, 0.324]],
                 "color": "#47f2a7",
                 "strokeWidthPx": 13,
                 "originDot": True,
@@ -812,7 +812,7 @@ def build_pilot(kokoro: Kokoro) -> None:
                 "startT": round(c4["startT"] + 0.42, 2),
                 "endT": round(c5["startT"] - 0.06, 2),
                 "drawDuration": 0.22,
-                "points": [[0.702, 0.352], [0.785, 0.382], [0.875, 0.378], [0.968, 0.358]],
+                "points": [[0.658, 0.305], [0.735, 0.335], [0.820, 0.330], [0.898, 0.312]],
                 "color": "#3b82f6",
                 "strokeWidthPx": 4.8,
                 "endBadgeIcon": "harbor_high_tide",
@@ -823,7 +823,7 @@ def build_pilot(kokoro: Kokoro) -> None:
                 "startT": round(c4["startT"] + 0.85, 2),
                 "endT": round(c5["startT"] - 0.06, 2),
                 "drawDuration": 0.16,
-                "points": [[0.772, 0.455], [0.776, 0.385], [0.780, 0.320]],
+                "points": [[0.722, 0.395], [0.726, 0.335], [0.730, 0.275]],
                 "color": "#ef4444",
             },
             {
@@ -832,7 +832,7 @@ def build_pilot(kokoro: Kokoro) -> None:
                 "startT": round(c4["startT"] + 0.95, 2),
                 "endT": round(c5["startT"] - 0.06, 2),
                 "drawDuration": 0.16,
-                "points": [[0.828, 0.455], [0.830, 0.395], [0.832, 0.338]],
+                "points": [[0.768, 0.395], [0.770, 0.340], [0.772, 0.285]],
                 "color": "#ef4444",
             },
             {
@@ -841,7 +841,7 @@ def build_pilot(kokoro: Kokoro) -> None:
                 "startT": round(c4["startT"] + 1.05, 2),
                 "endT": round(c5["startT"] - 0.06, 2),
                 "drawDuration": 0.16,
-                "points": [[0.868, 0.452], [0.870, 0.392], [0.868, 0.332]],
+                "points": [[0.810, 0.392], [0.812, 0.338], [0.810, 0.280]],
                 "color": "#ef4444",
             },
             {
@@ -850,7 +850,7 @@ def build_pilot(kokoro: Kokoro) -> None:
                 "startT": round(c4["startT"] + 1.15, 2),
                 "endT": round(c5["startT"] - 0.06, 2),
                 "drawDuration": 0.16,
-                "points": [[0.912, 0.448], [0.908, 0.382], [0.904, 0.318]],
+                "points": [[0.852, 0.388], [0.848, 0.330], [0.844, 0.270]],
                 "color": "#ef4444",
             },
         ],
@@ -904,42 +904,42 @@ def build_teaching(kokoro: Kokoro) -> None:
     round_path = ROUNDS_DIR / "teaching-a-fake-into-b.json"
     round_data = json.loads(round_path.read_text(encoding="utf-8"))
     round_data["events"] = [
-        {"id": "spike-carry-sage", "t": 0.0, "kind": "spikeCarry", "actor": "a4", "x": 0.420, "y": 0.735},
+        {"id": "spike-carry-sage", "t": 0.0, "kind": "spikeCarry", "actor": "a4", "x": 0.415, "y": 0.680},
         # A-Fake suppression gunfire exchange!
         {
             "id": "a-fake-pressure-burst1", "t": 4.1, "kind": "gunfire",
             "actor": "a1", "targetActor": "d4", "weapon": "vandal", "shots": 3,
-            "x": 0.842, "y": 0.595
+            "x": 0.768, "y": 0.545
         },
         {
             "id": "a-fake-return-fire", "t": 4.6, "kind": "gunfire",
             "actor": "d4", "targetActor": "a2", "weapon": "phantom", "shots": 3,
-            "x": 0.825, "y": 0.355
+            "x": 0.765, "y": 0.305
         },
         {
             "id": "a-fake-smoke", "t": 5.0, "endT": 21.0, "kind": "smokeOn",
             "actor": "a1", "team": "attacker", "abilityIcon": "viper_poison_cloud",
-            "x": 0.845, "y": 0.455, "radius": 0.052, "color": "#34d399"
+            "x": 0.785, "y": 0.395, "radius": 0.052, "color": "#34d399"
         },
         # B 3-on-1 crossfire & anchor elimination!
         {
             "id": "b-swing-pre-burst", "t": 15.2, "kind": "gunfire",
             "actor": "a5", "targetActor": "d1", "weapon": "phantom", "shots": 3,
-            "x": 0.280, "y": 0.485
+            "x": 0.155, "y": 0.455
         },
         {
             "id": "b-anchor-desperate-burst", "t": 23.6, "kind": "gunfire",
             "actor": "d1", "targetActor": "a3", "weapon": "phantom", "shots": 2,
-            "x": 0.205, "y": 0.405
+            "x": 0.192, "y": 0.345
         },
         {
             "id": "clear-solo-b", "t": 24.6, "kind": "kill",
             "actor": "a3", "victim": "d1", "weapon": "vandal", "headshot": True, "shots": 2,
-            "x": 0.205, "y": 0.405
+            "x": 0.192, "y": 0.345
         },
         {
             "id": "plant-b-site", "t": 26.4, "kind": "spikePlant",
-            "actor": "a4", "x": 0.232, "y": 0.440
+            "actor": "a4", "x": 0.215, "y": 0.368
         },
     ]
     round_path.write_text(json.dumps(round_data, indent=2), encoding="utf-8")
@@ -949,7 +949,7 @@ def build_teaching(kokoro: Kokoro) -> None:
     reel_data = {
         "reelId": "teaching-a-fake-into-b",
         "title": "Icebox Playbook — Aggressive A-Fake Into B",
-        "subtitle": "Tactical Combat Breakdown · Patch 6.02",
+        "subtitle": "Tactical Combat Breakdown",
         "fps": 30,
         "width": 1080,
         "height": 1920,
@@ -966,11 +966,11 @@ def build_teaching(kokoro: Kokoro) -> None:
             {"editT": total_dur, "roundT": 29.8},
         ],
         "camera": [
-            {"editT": 0.0, "x": 0.52, "y": 0.49, "zoom": 1.02, "transitionDuration": 0},
-            {"editT": c1["startT"], "x": 0.80, "y": 0.45, "zoom": 1.86, "transitionDuration": 0.13, "easing": "whip"},
-            {"editT": c2["startT"], "x": 0.27, "y": 0.54, "zoom": 1.82, "transitionDuration": 0.14, "easing": "whip"},
-            {"editT": c4["startT"], "x": 0.46, "y": 0.45, "zoom": 1.26, "transitionDuration": 0.13, "easing": "expo"},
-            {"editT": c5["startT"], "x": 0.24, "y": 0.43, "zoom": 1.92, "transitionDuration": 0.11, "easing": "whip"},
+            {"editT": 0.0, "x": 0.49, "y": 0.47, "zoom": 1.05, "transitionDuration": 0},
+            {"editT": c1["startT"], "x": 0.74, "y": 0.40, "zoom": 1.88, "transitionDuration": 0.13, "easing": "whip"},
+            {"editT": c2["startT"], "x": 0.24, "y": 0.48, "zoom": 1.82, "transitionDuration": 0.14, "easing": "whip"},
+            {"editT": c4["startT"], "x": 0.44, "y": 0.40, "zoom": 1.28, "transitionDuration": 0.13, "easing": "expo"},
+            {"editT": c5["startT"], "x": 0.21, "y": 0.38, "zoom": 1.94, "transitionDuration": 0.11, "easing": "whip"},
         ],
         "shakes": [
             {"id": "sh-afake-fire", "editT": round(c1["startT"] + 0.5, 2), "duration": 0.22, "intensityPx": 18, "rotationDeg": 0.8, "flashColor": "#ef4444"},
@@ -1007,8 +1007,8 @@ def build_teaching(kokoro: Kokoro) -> None:
                 "startT": c2["startT"],
                 "endT": c2["endT"],
                 "badges": [
-                    {"x": 0.355, "y": 0.735, "text": "3"},
-                    {"x": 0.135, "y": 0.395, "text": "1"},
+                    {"x": 0.315, "y": 0.605, "text": "3"},
+                    {"x": 0.135, "y": 0.340, "text": "1"},
                 ],
             }
         ],
@@ -1019,7 +1019,7 @@ def build_teaching(kokoro: Kokoro) -> None:
                 "startT": c4["startT"],
                 "endT": round(c5["startT"] - 0.05, 2),
                 "drawDuration": 0.16,
-                "points": [[0.845, 0.455]],
+                "points": [[0.785, 0.395]],
                 "color": "#47f2a7",
             },
             {
@@ -1028,7 +1028,7 @@ def build_teaching(kokoro: Kokoro) -> None:
                 "startT": round(c4["startT"] + 0.28, 2),
                 "endT": round(c5["startT"] - 0.05, 2),
                 "drawDuration": 0.24,
-                "points": [[0.435, 0.335], [0.545, 0.235], [0.748, 0.285]],
+                "points": [[0.415, 0.275], [0.545, 0.185], [0.688, 0.240]],
                 "color": "#3b82f6",
             },
             {
@@ -1037,7 +1037,7 @@ def build_teaching(kokoro: Kokoro) -> None:
                 "startT": round(c4["startT"] + 0.85, 2),
                 "endT": round(c5["startT"] - 0.05, 2),
                 "drawDuration": 0.16,
-                "points": [[0.285, 0.645], [0.185, 0.520], [0.185, 0.420]],
+                "points": [[0.285, 0.562], [0.112, 0.545], [0.112, 0.415], [0.165, 0.355]],
                 "color": "#ef4444",
             },
             {
@@ -1046,7 +1046,7 @@ def build_teaching(kokoro: Kokoro) -> None:
                 "startT": round(c4["startT"] + 0.96, 2),
                 "endT": round(c5["startT"] - 0.05, 2),
                 "drawDuration": 0.16,
-                "points": [[0.335, 0.650], [0.230, 0.515], [0.230, 0.435]],
+                "points": [[0.328, 0.568], [0.125, 0.555], [0.122, 0.425], [0.215, 0.368]],
                 "color": "#ef4444",
             },
             {
@@ -1055,7 +1055,7 @@ def build_teaching(kokoro: Kokoro) -> None:
                 "startT": round(c4["startT"] + 1.07, 2),
                 "endT": round(c5["startT"] - 0.05, 2),
                 "drawDuration": 0.16,
-                "points": [[0.382, 0.660], [0.285, 0.505], [0.278, 0.450]],
+                "points": [[0.365, 0.590], [0.175, 0.555], [0.155, 0.435], [0.245, 0.388]],
                 "color": "#ef4444",
             },
         ],

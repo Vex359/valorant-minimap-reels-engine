@@ -136,10 +136,7 @@ export const MinimapReel: React.FC<MinimapReelProps> = ({round, reel}) => {
           height={WORLD_HEIGHT}
           style={{overflow: 'visible', display: 'block'}}
         >
-          <BaseMapLayer
-            mapId={round.meta.mapId}
-            mapPatch={round.meta.mapPatch}
-          />
+          <BaseMapLayer mapId={round.meta.mapId} />
 
           <UtilityLayer
             events={round.events}
@@ -151,7 +148,6 @@ export const MinimapReel: React.FC<MinimapReelProps> = ({round, reel}) => {
 
           <BlueprintLayer
             mapId={round.meta.mapId}
-            mapPatch={round.meta.mapPatch}
             blend={blueprintBlend}
             overlays={blueprintOverlays}
           />

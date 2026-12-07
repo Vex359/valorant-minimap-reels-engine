@@ -1,0 +1,290 @@
+{
+  "mapId": "split",
+  "uuid": "d960549e-485c-e861-8d71-aa9d1aed12a2",
+  "displayName": "Split",
+  "tacticalDescription": "A/B Sites",
+  "mapUrl": "/Game/Maps/Bonsai/Bonsai",
+  "sourceUrl": "https://media.valorant-api.com/maps/d960549e-485c-e861-8d71-aa9d1aed12a2/displayicon.png",
+  "retrievalDate": "2026-12-07T16:08:27.326499+00:00",
+  "width": 2048,
+  "height": 2048,
+  "sourcePixelSize": 1024,
+  "rotCcwDeg": 270,
+  "activeBounds": [
+    0.02637,
+    0.05176,
+    0.9541,
+    0.92383
+  ],
+  "sites": {
+    "A": [
+      0.8163,
+      0.3148
+    ],
+    "B": [
+      0.1334,
+      0.3535
+    ]
+  },
+  "callouts": [
+    {
+      "superRegion": "A",
+      "region": "Back",
+      "label": "A Back",
+      "x": 0.8753,
+      "y": 0.2293,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Lobby",
+      "label": "A Lobby",
+      "x": 0.8339,
+      "y": 0.6505,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Main",
+      "label": "A Main",
+      "x": 0.7923,
+      "y": 0.4917,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Rafters",
+      "label": "A Rafters",
+      "x": 0.7263,
+      "y": 0.354,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Ramps",
+      "label": "A Ramps",
+      "x": 0.6402,
+      "y": 0.4717,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Screens",
+      "label": "A Screens",
+      "x": 0.743,
+      "y": 0.1504,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Sewer",
+      "label": "A Sewer",
+      "x": 0.6817,
+      "y": 0.6575,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Site",
+      "label": "A Site",
+      "x": 0.8163,
+      "y": 0.3148,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Tower",
+      "label": "A Tower",
+      "x": 0.6641,
+      "y": 0.3158,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Attacker Side",
+      "region": "Spawn",
+      "label": "Attacker Side Spawn",
+      "x": 0.4508,
+      "y": 0.8468,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Alley",
+      "label": "B Alley",
+      "x": 0.2121,
+      "y": 0.213,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Back",
+      "label": "B Back",
+      "x": 0.0601,
+      "y": 0.2636,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Link",
+      "label": "B Link",
+      "x": 0.3003,
+      "y": 0.6573,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Garage",
+      "label": "B Garage",
+      "x": 0.1315,
+      "y": 0.542,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Rafters",
+      "label": "B Rafters",
+      "x": 0.2527,
+      "y": 0.3687,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Site",
+      "label": "B Site",
+      "x": 0.1334,
+      "y": 0.3535,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Stairs",
+      "label": "B Stairs",
+      "x": 0.3852,
+      "y": 0.3148,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Tower",
+      "label": "B Tower",
+      "x": 0.3156,
+      "y": 0.4296,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Lobby",
+      "label": "B Lobby",
+      "x": 0.2032,
+      "y": 0.6875,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Defender Side",
+      "region": "Spawn",
+      "label": "Defender Side Spawn",
+      "x": 0.4695,
+      "y": 0.1429,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Bottom",
+      "label": "Mid Bottom",
+      "x": 0.4524,
+      "y": 0.616,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Mail",
+      "label": "Mid Mail",
+      "x": 0.3925,
+      "y": 0.4671,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Top",
+      "label": "Mid Top",
+      "x": 0.4601,
+      "y": 0.4836,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Vent",
+      "label": "Mid Vent",
+      "x": 0.5485,
+      "y": 0.4258,
+      "onPlayablePixel": true
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "lm_top_edge",
+      "name": "Topmost Playable Boundary Pixel",
+      "role": "calibration",
+      "baseNormalized": [
+        0.43359,
+        0.05176
+      ],
+      "observerPixel": [
+        444.0,
+        53.0
+      ]
+    },
+    {
+      "id": "lm_left_edge",
+      "name": "Leftmost Playable Boundary Pixel",
+      "role": "calibration",
+      "baseNormalized": [
+        0.02637,
+        0.33594
+      ],
+      "observerPixel": [
+        27.0,
+        344.0
+      ]
+    },
+    {
+      "id": "lm_bottom_edge",
+      "name": "Bottommost Playable Boundary Pixel",
+      "role": "calibration",
+      "baseNormalized": [
+        0.52051,
+        0.92383
+      ],
+      "observerPixel": [
+        533.0,
+        946.0
+      ]
+    },
+    {
+      "id": "lm_right_edge",
+      "name": "Rightmost Playable Boundary Pixel",
+      "role": "verification",
+      "baseNormalized": [
+        0.9541,
+        0.27734
+      ],
+      "observerPixel": [
+        977.0,
+        284.0
+      ]
+    },
+    {
+      "id": "lm_center_band",
+      "name": "Mid-Band Playable Verification Pixel",
+      "role": "verification",
+      "baseNormalized": [
+        0.61719,
+        0.4873
+      ],
+      "observerPixel": [
+        632.0,
+        499.0
+      ]
+    }
+  ]
+}

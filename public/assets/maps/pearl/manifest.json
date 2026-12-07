@@ -1,0 +1,306 @@
+{
+  "mapId": "pearl",
+  "uuid": "fd267378-4d1d-484f-ff52-77821ed10dc2",
+  "displayName": "Pearl",
+  "tacticalDescription": "A/B Sites",
+  "mapUrl": "/Game/Maps/Pitt/Pitt",
+  "sourceUrl": "https://media.valorant-api.com/maps/fd267378-4d1d-484f-ff52-77821ed10dc2/displayicon.png",
+  "retrievalDate": "2026-12-07T16:08:27.326499+00:00",
+  "width": 2048,
+  "height": 2048,
+  "sourcePixelSize": 1024,
+  "rotCcwDeg": 0,
+  "activeBounds": [
+    0.00293,
+    0.03516,
+    0.99414,
+    0.96191
+  ],
+  "sites": {
+    "A": [
+      0.9149,
+      0.4001
+    ],
+    "B": [
+      0.2582,
+      0.4636
+    ]
+  },
+  "callouts": [
+    {
+      "superRegion": "B",
+      "region": "Hall",
+      "label": "B Hall",
+      "x": 0.094,
+      "y": 0.3314,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Doors",
+      "label": "Mid Doors",
+      "x": 0.5271,
+      "y": 0.5493,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Connector",
+      "label": "Mid Connector",
+      "x": 0.6209,
+      "y": 0.4443,
+      "onPlayablePixel": false
+    },
+    {
+      "superRegion": "Defender Side",
+      "region": "Water",
+      "label": "Defender Side Water",
+      "x": 0.6209,
+      "y": 0.307,
+      "onPlayablePixel": false
+    },
+    {
+      "superRegion": "Defender Side",
+      "region": "Spawn",
+      "label": "Defender Side Spawn",
+      "x": 0.51,
+      "y": 0.0508,
+      "onPlayablePixel": false
+    },
+    {
+      "superRegion": "A",
+      "region": "Flowers",
+      "label": "A Flowers",
+      "x": 0.676,
+      "y": 0.1934,
+      "onPlayablePixel": false
+    },
+    {
+      "superRegion": "A",
+      "region": "Secret",
+      "label": "A Secret",
+      "x": 0.7793,
+      "y": 0.1003,
+      "onPlayablePixel": false
+    },
+    {
+      "superRegion": "A",
+      "region": "Dugout",
+      "label": "A Dugout",
+      "x": 0.9371,
+      "y": 0.3185,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Site",
+      "label": "A Site",
+      "x": 0.9149,
+      "y": 0.4001,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Defender Side",
+      "region": "Records",
+      "label": "Defender Side Records",
+      "x": 0.3658,
+      "y": 0.2161,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Top",
+      "label": "Mid Top",
+      "x": 0.537,
+      "y": 0.7542,
+      "onPlayablePixel": false
+    },
+    {
+      "superRegion": "B",
+      "region": "Tunnel",
+      "label": "B Tunnel",
+      "x": 0.3124,
+      "y": 0.2161,
+      "onPlayablePixel": false
+    },
+    {
+      "superRegion": "B",
+      "region": "Tower",
+      "label": "B Tower",
+      "x": 0.2581,
+      "y": 0.2504,
+      "onPlayablePixel": false
+    },
+    {
+      "superRegion": "A",
+      "region": "Main",
+      "label": "A Main",
+      "x": 0.7788,
+      "y": 0.4193,
+      "onPlayablePixel": false
+    },
+    {
+      "superRegion": "A",
+      "region": "Restaurant",
+      "label": "A Restaurant",
+      "x": 0.6999,
+      "y": 0.5704,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Link",
+      "label": "B Link",
+      "x": 0.4343,
+      "y": 0.5648,
+      "onPlayablePixel": false
+    },
+    {
+      "superRegion": "A",
+      "region": "Art",
+      "label": "A Art",
+      "x": 0.7462,
+      "y": 0.5602,
+      "onPlayablePixel": false
+    },
+    {
+      "superRegion": "A",
+      "region": "Link",
+      "label": "A Link",
+      "x": 0.7755,
+      "y": 0.4437,
+      "onPlayablePixel": false
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Plaza",
+      "label": "Mid Plaza",
+      "x": 0.4551,
+      "y": 0.7015,
+      "onPlayablePixel": false
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Shops",
+      "label": "Mid Shops",
+      "x": 0.3674,
+      "y": 0.8536,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Club",
+      "label": "B Club",
+      "x": 0.3674,
+      "y": 0.8536,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Ramp",
+      "label": "B Ramp",
+      "x": 0.1841,
+      "y": 0.7795,
+      "onPlayablePixel": false
+    },
+    {
+      "superRegion": "B",
+      "region": "Main",
+      "label": "B Main",
+      "x": 0.1392,
+      "y": 0.6001,
+      "onPlayablePixel": false
+    },
+    {
+      "superRegion": "B",
+      "region": "Site",
+      "label": "B Site",
+      "x": 0.2582,
+      "y": 0.4636,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Screen",
+      "label": "B Screen",
+      "x": 0.0904,
+      "y": 0.4277,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Attacker Side",
+      "region": "Spawn",
+      "label": "Attacker Side Spawn",
+      "x": 0.4337,
+      "y": 0.9589,
+      "onPlayablePixel": false
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "lm_top_edge",
+      "name": "Topmost Playable Boundary Pixel",
+      "role": "calibration",
+      "baseNormalized": [
+        0.56348,
+        0.03516
+      ],
+      "observerPixel": [
+        577.0,
+        36.0
+      ]
+    },
+    {
+      "id": "lm_left_edge",
+      "name": "Leftmost Playable Boundary Pixel",
+      "role": "calibration",
+      "baseNormalized": [
+        0.00293,
+        0.58496
+      ],
+      "observerPixel": [
+        3.0,
+        599.0
+      ]
+    },
+    {
+      "id": "lm_bottom_edge",
+      "name": "Bottommost Playable Boundary Pixel",
+      "role": "calibration",
+      "baseNormalized": [
+        0.62891,
+        0.96191
+      ],
+      "observerPixel": [
+        644.0,
+        985.0
+      ]
+    },
+    {
+      "id": "lm_right_edge",
+      "name": "Rightmost Playable Boundary Pixel",
+      "role": "verification",
+      "baseNormalized": [
+        0.99414,
+        0.51953
+      ],
+      "observerPixel": [
+        1018.0,
+        532.0
+      ]
+    },
+    {
+      "id": "lm_center_band",
+      "name": "Mid-Band Playable Verification Pixel",
+      "role": "verification",
+      "baseNormalized": [
+        0.46582,
+        0.49805
+      ],
+      "observerPixel": [
+        477.0,
+        510.0
+      ]
+    }
+  ]
+}

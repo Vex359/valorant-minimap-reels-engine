@@ -1,15 +1,17 @@
 """
-Map Registration & Landmark Verification CLI (PDF Page 6 Step 1):
+Map Registration & Landmark Verification CLI:
 Solves the 2x3 affine matrix from 3 non-collinear landmarks in manifest.json
-and checks residual error on the 4th+ verification landmarks.
+and checks residual error on the verification landmarks.
+With no arguments, verifies ALL maps listed in public/assets/maps/registry.json.
 """
 import json
 import math
-import os
 import sys
+from pathlib import Path
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_MANIFEST = os.path.join(ROOT, "public", "assets", "maps", "icebox", "6.02", "manifest.json")
+ROOT = Path(__file__).resolve().parent.parent
+MAPS_DIR = ROOT / "public" / "assets" / "maps"
+REGISTRY_PATH = MAPS_DIR / "registry.json"
 
 
 def solve_affine(p1, p2, p3):
@@ -38,31 +40,41 @@ def apply_affine(m, u, v):
     return (a * u + b * v + c, d * u + e * v + f)
 
 
-def main():
-    manifest_path = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_MANIFEST
-    with open(manifest_path, "r", encoding="utf-8") as fp:
-        manifest = json.load(fp)
-
+def verify_manifest(manifest_path: Path) -> bool:
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     cal = [lm for lm in manifest["landmarks"] if lm["role"] == "calibration"]
     ver = [lm for lm in manifest["landmarks"] if lm["role"] == "verification"]
 
     m = solve_affine(cal[0], cal[1], cal[2])
-    print(f"=== Map Registration Check: {manifest['displayName']} (Patch {manifest['mapPatch']}) ===")
-    print(f"Affine [u,v -> x,y]: x = {m[0]:.6f}*u + {m[1]:.6f}*v + {m[2]:.6f}")
-    print(f"                     y = {m[3]:.6f}*u + {m[4]:.6f}*v + {m[5]:.6f}")
-
     max_err = 0.0
     for lm in ver:
         px, py = apply_affine(m, *lm["observerPixel"])
         tx, ty = lm["baseNormalized"]
         err = math.hypot(px - tx, py - ty)
         max_err = max(max_err, err)
-        print(f"  [VERIFY] {lm['name']}: predicted=({px:.4f}, {py:.4f}) actual=({tx:.4f}, {ty:.4f}) err={err:.5f} ({err*1080:.2f}px @ 1080w)")
 
-    status = "PASS" if max_err < 0.003 else "RECALIBRATE"
-    print(f"Registration Status: {status} (max residual = {max_err:.5f})")
-    if status != "PASS":
+    ok = max_err < 0.003
+    rot = manifest.get("rotCcwDeg", 0)
+    print(f"  {manifest['displayName']:10s} (rot {rot:3d}° CCW) | max residual = {max_err:.5f} ({max_err*1080:.2f}px @ 1080w) -> {'PASS' if ok else 'FAIL'}")
+    return ok
+
+
+def main():
+    if len(sys.argv) > 1:
+        arg = sys.argv[1]
+        p = Path(arg) if Path(arg).is_file() else (MAPS_DIR / arg.lower() / "manifest.json")
+        if not verify_manifest(p):
+            sys.exit(1)
+        return
+
+    registry = json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))
+    print(f"=== Verifying All {len(registry['maps'])} Valorant Maps ===")
+    all_ok = True
+    for mid in sorted(registry["maps"].keys()):
+        all_ok &= verify_manifest(MAPS_DIR / mid / "manifest.json")
+    if not all_ok:
         sys.exit(1)
+    print("All maps registered and verified: PASS")
 
 
 if __name__ == "__main__":

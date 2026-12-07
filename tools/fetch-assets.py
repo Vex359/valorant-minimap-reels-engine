@@ -10,11 +10,9 @@ from datetime import datetime, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AGENTS_DIR = os.path.join(ROOT, "public", "assets", "agents")
 ABILITIES_DIR = os.path.join(ROOT, "public", "assets", "abilities")
-MAPS_REF_DIR = os.path.join(ROOT, "public", "assets", "maps", "icebox", "live-reference")
 
 os.makedirs(AGENTS_DIR, exist_ok=True)
 os.makedirs(ABILITIES_DIR, exist_ok=True)
-os.makedirs(MAPS_REF_DIR, exist_ok=True)
 
 TARGET_AGENTS = {
     "jett", "viper", "skye", "killjoy", "harbor",
@@ -88,29 +86,6 @@ def main() -> None:
         json.dump(ability_manifest, f, indent=2)
 
     print(f"Cached {len(agent_manifest['agents'])} agents and {len(ability_manifest['abilities'])} abilities.")
-
-    print("Fetching /v1/maps Icebox live metadata for patch comparison ...")
-    mreq = urllib.request.Request(
-        "https://valorant-api.com/v1/maps/e2ad5c54-4114-a870-9641-8ea21279579a",
-        headers={"User-Agent": "ValorantMinimapReelsEngine/1.0"},
-    )
-    icebox = json.loads(urllib.request.urlopen(mreq, timeout=20).read().decode("utf-8"))["data"]
-    if icebox.get("displayIcon"):
-        download(icebox["displayIcon"], os.path.join(MAPS_REF_DIR, "displayicon-live.png"))
-    with open(os.path.join(MAPS_REF_DIR, "manifest.json"), "w", encoding="utf-8") as f:
-        json.dump(
-            {
-                "retrievedAt": now,
-                "uuid": icebox["uuid"],
-                "displayName": icebox["displayName"],
-                "sourceUrl": icebox.get("displayIcon"),
-                "note": "Post-Patch 8.0 live Icebox layout kept strictly for renderer comparison; historical LOCK//IN reels use maps/icebox/6.02/.",
-                "callouts": icebox.get("callouts"),
-            },
-            f,
-            indent=2,
-        )
-    print("Saved Icebox live reference metadata.")
 
 
 if __name__ == "__main__":

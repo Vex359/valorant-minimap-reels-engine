@@ -353,7 +353,7 @@ export const CaptionsAndHudLayer: React.FC<Props> = ({
               textTransform: 'uppercase',
             }}
           >
-            Tactical Breakdown · Patch {roundMeta.mapPatch}
+            Tactical Breakdown · {roundMeta.mapId}
           </div>
         )}
       </div>

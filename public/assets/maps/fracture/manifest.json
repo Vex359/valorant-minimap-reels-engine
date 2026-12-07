@@ -1,0 +1,274 @@
+{
+  "mapId": "fracture",
+  "uuid": "b529448b-4d60-346e-e89e-00a4c527a405",
+  "displayName": "Fracture",
+  "tacticalDescription": "A/B Sites",
+  "mapUrl": "/Game/Maps/Canyon/Canyon",
+  "sourceUrl": "https://media.valorant-api.com/maps/b529448b-4d60-346e-e89e-00a4c527a405/displayicon.png",
+  "retrievalDate": "2026-12-07T16:08:27.326499+00:00",
+  "width": 2048,
+  "height": 2048,
+  "sourcePixelSize": 1024,
+  "rotCcwDeg": 0,
+  "activeBounds": [
+    0.02148,
+    0.06738,
+    0.92383,
+    0.92676
+  ],
+  "sites": {
+    "B": [
+      0.0935,
+      0.518
+    ],
+    "A": [
+      0.8201,
+      0.5221
+    ]
+  },
+  "callouts": [
+    {
+      "superRegion": "Attacker Side",
+      "region": "Bridge",
+      "label": "Attacker Side Bridge",
+      "x": 0.498,
+      "y": 0.126,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Bench",
+      "label": "B Bench",
+      "x": 0.331,
+      "y": 0.261,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Arcade",
+      "label": "B Arcade",
+      "x": 0.231,
+      "y": 0.3618,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Tower",
+      "label": "B Tower",
+      "x": 0.1201,
+      "y": 0.4418,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Site",
+      "label": "B Site",
+      "x": 0.0935,
+      "y": 0.518,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Generator",
+      "label": "B Generator",
+      "x": 0.2933,
+      "y": 0.5036,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Link",
+      "label": "B Link",
+      "x": 0.3432,
+      "y": 0.4384,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Canteen",
+      "label": "B Canteen",
+      "x": 0.3122,
+      "y": 0.6012,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Link",
+      "label": "A Link",
+      "x": 0.6585,
+      "y": 0.4868,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Defender Side",
+      "region": "Spawn",
+      "label": "Defender Side Spawn",
+      "x": 0.5041,
+      "y": 0.4417,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Main",
+      "label": "B Main",
+      "x": 0.1402,
+      "y": 0.6905,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Tree",
+      "label": "B Tree",
+      "x": 0.2364,
+      "y": 0.7686,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Tunnel",
+      "label": "B Tunnel",
+      "x": 0.2404,
+      "y": 0.5785,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Hall",
+      "label": "A Hall",
+      "x": 0.7174,
+      "y": 0.7609,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Door",
+      "label": "A Door",
+      "x": 0.7083,
+      "y": 0.7029,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Rope",
+      "label": "A Rope",
+      "x": 0.6391,
+      "y": 0.6381,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Main",
+      "label": "A Main",
+      "x": 0.8261,
+      "y": 0.6973,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Site",
+      "label": "A Site",
+      "x": 0.8201,
+      "y": 0.5221,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Drop",
+      "label": "A Drop",
+      "x": 0.7774,
+      "y": 0.43,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Dish",
+      "label": "A Dish",
+      "x": 0.6655,
+      "y": 0.2747,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Gate",
+      "label": "A Gate",
+      "x": 0.679,
+      "y": 0.1448,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Attacker Side",
+      "region": "Spawn",
+      "label": "Attacker Side Spawn",
+      "x": 0.483,
+      "y": 0.8169,
+      "onPlayablePixel": true
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "lm_top_edge",
+      "name": "Topmost Playable Boundary Pixel",
+      "role": "calibration",
+      "baseNormalized": [
+        0.32227,
+        0.06738
+      ],
+      "observerPixel": [
+        330.0,
+        69.0
+      ]
+    },
+    {
+      "id": "lm_left_edge",
+      "name": "Leftmost Playable Boundary Pixel",
+      "role": "calibration",
+      "baseNormalized": [
+        0.02148,
+        0.44238
+      ],
+      "observerPixel": [
+        22.0,
+        453.0
+      ]
+    },
+    {
+      "id": "lm_bottom_edge",
+      "name": "Bottommost Playable Boundary Pixel",
+      "role": "calibration",
+      "baseNormalized": [
+        0.57227,
+        0.92676
+      ],
+      "observerPixel": [
+        586.0,
+        949.0
+      ]
+    },
+    {
+      "id": "lm_right_edge",
+      "name": "Rightmost Playable Boundary Pixel",
+      "role": "verification",
+      "baseNormalized": [
+        0.92383,
+        0.5166
+      ],
+      "observerPixel": [
+        946.0,
+        529.0
+      ]
+    },
+    {
+      "id": "lm_center_band",
+      "name": "Mid-Band Playable Verification Pixel",
+      "role": "verification",
+      "baseNormalized": [
+        0.45703,
+        0.49707
+      ],
+      "observerPixel": [
+        468.0,
+        509.0
+      ]
+    }
+  ]
+}

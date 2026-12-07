@@ -1,0 +1,326 @@
+{
+  "mapId": "lotus",
+  "uuid": "2fe4ed3a-450a-948b-6d6b-e89a78e680a9",
+  "displayName": "Lotus",
+  "tacticalDescription": "A/B/C Sites",
+  "mapUrl": "/Game/Maps/Jam/Jam",
+  "sourceUrl": "https://media.valorant-api.com/maps/2fe4ed3a-450a-948b-6d6b-e89a78e680a9/displayicon.png",
+  "retrievalDate": "2026-12-07T16:08:27.326499+00:00",
+  "width": 2048,
+  "height": 2048,
+  "sourcePixelSize": 1024,
+  "rotCcwDeg": 0,
+  "activeBounds": [
+    0.05469,
+    0.11816,
+    0.93066,
+    0.89648
+  ],
+  "sites": {
+    "A": [
+      0.8549,
+      0.3608
+    ],
+    "B": [
+      0.5029,
+      0.4593
+    ],
+    "C": [
+      0.1476,
+      0.437
+    ]
+  },
+  "callouts": [
+    {
+      "superRegion": "A",
+      "region": "Top",
+      "label": "A Top",
+      "x": 0.8181,
+      "y": 0.251,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Drop",
+      "label": "A Drop",
+      "x": 0.8935,
+      "y": 0.2326,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Site",
+      "label": "A Site",
+      "x": 0.8549,
+      "y": 0.3608,
+      "onPlayablePixel": false
+    },
+    {
+      "superRegion": "A",
+      "region": "Hut",
+      "label": "A Hut",
+      "x": 0.8549,
+      "y": 0.3477,
+      "onPlayablePixel": false
+    },
+    {
+      "superRegion": "A",
+      "region": "Tree",
+      "label": "A Tree",
+      "x": 0.8549,
+      "y": 0.475,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Door",
+      "label": "A Door",
+      "x": 0.8295,
+      "y": 0.5139,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Main",
+      "label": "A Main",
+      "x": 0.7543,
+      "y": 0.537,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Rubble",
+      "label": "A Rubble",
+      "x": 0.8089,
+      "y": 0.6009,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Root",
+      "label": "A Root",
+      "x": 0.692,
+      "y": 0.6009,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Lobby",
+      "label": "A Lobby",
+      "x": 0.6655,
+      "y": 0.7244,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "C",
+      "region": "Lobby",
+      "label": "C Lobby",
+      "x": 0.3413,
+      "y": 0.8167,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Pillars",
+      "label": "B Pillars",
+      "x": 0.5029,
+      "y": 0.661,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Main",
+      "label": "B Main",
+      "x": 0.4513,
+      "y": 0.5666,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "C",
+      "region": "Door",
+      "label": "C Door",
+      "x": 0.3286,
+      "y": 0.5708,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Site",
+      "label": "B Site",
+      "x": 0.5029,
+      "y": 0.4593,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Link",
+      "label": "A Link",
+      "x": 0.6051,
+      "y": 0.485,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Upper",
+      "label": "B Upper",
+      "x": 0.564,
+      "y": 0.3646,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "C",
+      "region": "Waterfall",
+      "label": "C Waterfall",
+      "x": 0.3112,
+      "y": 0.4339,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "C",
+      "region": "Link",
+      "label": "C Link",
+      "x": 0.3556,
+      "y": 0.3775,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Stairs",
+      "label": "A Stairs",
+      "x": 0.7328,
+      "y": 0.3232,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "C",
+      "region": "Mound",
+      "label": "C Mound",
+      "x": 0.3413,
+      "y": 0.6396,
+      "onPlayablePixel": false
+    },
+    {
+      "superRegion": "C",
+      "region": "Main",
+      "label": "C Main",
+      "x": 0.2281,
+      "y": 0.5353,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "C",
+      "region": "Bend",
+      "label": "C Bend",
+      "x": 0.0745,
+      "y": 0.5104,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "C",
+      "region": "Site",
+      "label": "C Site",
+      "x": 0.1476,
+      "y": 0.437,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "C",
+      "region": "Hall",
+      "label": "C Hall",
+      "x": 0.1476,
+      "y": 0.3488,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "C",
+      "region": "Gravel",
+      "label": "C Gravel",
+      "x": 0.3286,
+      "y": 0.2743,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Defender Side",
+      "region": "Spawn",
+      "label": "Defender Side Spawn",
+      "x": 0.577,
+      "y": 0.2203,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Attacker Side",
+      "region": "Spawn",
+      "label": "Attacker Side Spawn",
+      "x": 0.5108,
+      "y": 0.8169,
+      "onPlayablePixel": true
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "lm_top_edge",
+      "name": "Topmost Playable Boundary Pixel",
+      "role": "calibration",
+      "baseNormalized": [
+        0.5166,
+        0.11816
+      ],
+      "observerPixel": [
+        529.0,
+        121.0
+      ]
+    },
+    {
+      "id": "lm_left_edge",
+      "name": "Leftmost Playable Boundary Pixel",
+      "role": "calibration",
+      "baseNormalized": [
+        0.05469,
+        0.50391
+      ],
+      "observerPixel": [
+        56.0,
+        516.0
+      ]
+    },
+    {
+      "id": "lm_bottom_edge",
+      "name": "Bottommost Playable Boundary Pixel",
+      "role": "calibration",
+      "baseNormalized": [
+        0.59082,
+        0.89648
+      ],
+      "observerPixel": [
+        605.0,
+        918.0
+      ]
+    },
+    {
+      "id": "lm_right_edge",
+      "name": "Rightmost Playable Boundary Pixel",
+      "role": "verification",
+      "baseNormalized": [
+        0.93066,
+        0.33789
+      ],
+      "observerPixel": [
+        953.0,
+        346.0
+      ]
+    },
+    {
+      "id": "lm_center_band",
+      "name": "Mid-Band Playable Verification Pixel",
+      "role": "verification",
+      "baseNormalized": [
+        0.52441,
+        0.50684
+      ],
+      "observerPixel": [
+        537.0,
+        519.0
+      ]
+    }
+  ]
+}

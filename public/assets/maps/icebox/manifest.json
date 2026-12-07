@@ -1,0 +1,298 @@
+{
+  "mapId": "icebox",
+  "uuid": "e2ad5c54-4114-a870-9641-8ea21279579a",
+  "displayName": "Icebox",
+  "tacticalDescription": "A/B Sites",
+  "mapUrl": "/Game/Maps/Port/Port",
+  "sourceUrl": "https://media.valorant-api.com/maps/e2ad5c54-4114-a870-9641-8ea21279579a/displayicon.png",
+  "retrievalDate": "2026-12-07T16:08:27.326499+00:00",
+  "width": 2048,
+  "height": 2048,
+  "sourcePixelSize": 1024,
+  "rotCcwDeg": 90,
+  "activeBounds": [
+    0.07617,
+    0.00098,
+    0.90332,
+    0.9375
+  ],
+  "sites": {
+    "A": [
+      0.7655,
+      0.3094
+    ],
+    "B": [
+      0.1805,
+      0.3544
+    ]
+  },
+  "callouts": [
+    {
+      "superRegion": "B",
+      "region": "Garage",
+      "label": "B Garage",
+      "x": 0.3947,
+      "y": 0.6424,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Belt",
+      "label": "A Belt",
+      "x": 0.8231,
+      "y": 0.601,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Nest",
+      "label": "A Nest",
+      "x": 0.7835,
+      "y": 0.475,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Pipes",
+      "label": "A Pipes",
+      "x": 0.7475,
+      "y": 0.5074,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Rafters",
+      "label": "A Rafters",
+      "x": 0.7691,
+      "y": 0.2338,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Screen",
+      "label": "A Screen",
+      "x": 0.6719,
+      "y": 0.3004,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Site",
+      "label": "A Site",
+      "x": 0.7655,
+      "y": 0.3094,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Attacker Side",
+      "region": "Spawn",
+      "label": "Attacker Side Spawn",
+      "x": 0.5873,
+      "y": 0.8602,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Yellow",
+      "label": "B Yellow",
+      "x": 0.1571,
+      "y": 0.5416,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Back",
+      "label": "B Back",
+      "x": 0.2866,
+      "y": 0.2324,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Cubby",
+      "label": "B Cubby",
+      "x": 0.2291,
+      "y": 0.61,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Green",
+      "label": "B Green",
+      "x": 0.3371,
+      "y": 0.5902,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Hall",
+      "label": "B Hall",
+      "x": 0.2831,
+      "y": 0.3202,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Hut",
+      "label": "B Hut",
+      "x": 0.4073,
+      "y": 0.223,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Kitchen",
+      "label": "B Kitchen",
+      "x": 0.4646,
+      "y": 0.2947,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Orange",
+      "label": "B Orange",
+      "x": 0.3502,
+      "y": 0.4174,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Site",
+      "label": "B Site",
+      "x": 0.1805,
+      "y": 0.3544,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Snowman",
+      "label": "B Snowman",
+      "x": 0.1427,
+      "y": 0.2546,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Snow Pile",
+      "label": "B Snow Pile",
+      "x": 0.4325,
+      "y": 0.3598,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Tube",
+      "label": "B Tube",
+      "x": 0.4703,
+      "y": 0.448,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Defender Side",
+      "region": "Spawn",
+      "label": "Defender Side Spawn",
+      "x": 0.5747,
+      "y": 0.0304,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Blue",
+      "label": "Mid Blue",
+      "x": 0.5081,
+      "y": 0.4696,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Boiler",
+      "label": "Mid Boiler",
+      "x": 0.5477,
+      "y": 0.3292,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Pallet",
+      "label": "Mid Pallet",
+      "x": 0.6251,
+      "y": 0.412,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Fence",
+      "label": "B Fence",
+      "x": 0.2786,
+      "y": 0.2809,
+      "onPlayablePixel": false
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "lm_top_edge",
+      "name": "Topmost Playable Boundary Pixel",
+      "role": "calibration",
+      "baseNormalized": [
+        0.48633,
+        0.00098
+      ],
+      "observerPixel": [
+        498.0,
+        1.0
+      ]
+    },
+    {
+      "id": "lm_left_edge",
+      "name": "Leftmost Playable Boundary Pixel",
+      "role": "calibration",
+      "baseNormalized": [
+        0.07617,
+        0.48633
+      ],
+      "observerPixel": [
+        78.0,
+        498.0
+      ]
+    },
+    {
+      "id": "lm_bottom_edge",
+      "name": "Bottommost Playable Boundary Pixel",
+      "role": "calibration",
+      "baseNormalized": [
+        0.63965,
+        0.9375
+      ],
+      "observerPixel": [
+        655.0,
+        960.0
+      ]
+    },
+    {
+      "id": "lm_right_edge",
+      "name": "Rightmost Playable Boundary Pixel",
+      "role": "verification",
+      "baseNormalized": [
+        0.90332,
+        0.4375
+      ],
+      "observerPixel": [
+        925.0,
+        448.0
+      ]
+    },
+    {
+      "id": "lm_center_band",
+      "name": "Mid-Band Playable Verification Pixel",
+      "role": "verification",
+      "baseNormalized": [
+        0.67188,
+        0.46875
+      ],
+      "observerPixel": [
+        688.0,
+        480.0
+      ]
+    }
+  ]
+}

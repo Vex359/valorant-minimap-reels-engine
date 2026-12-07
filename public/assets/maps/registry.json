@@ -1,0 +1,326 @@
+{
+  "generatedAt": "2026-12-07T16:08:27.326499+00:00",
+  "source": "https://valorant-api.com/v1/maps",
+  "maps": {
+    "abyss": {
+      "displayName": "Abyss",
+      "tacticalDescription": "A/B Sites",
+      "rotCcwDeg": 270,
+      "activeBounds": [
+        0.01465,
+        0.03027,
+        0.9873,
+        0.96875
+      ],
+      "sites": {
+        "A": [
+          0.8483,
+          0.4838
+        ],
+        "B": [
+          0.1416,
+          0.4048
+        ]
+      },
+      "minimap": "assets/maps/abyss/minimap.png",
+      "blueprint": "assets/maps/abyss/blueprint.png",
+      "manifest": "assets/maps/abyss/manifest.json"
+    },
+    "ascent": {
+      "displayName": "Ascent",
+      "tacticalDescription": "A/B Sites",
+      "rotCcwDeg": 270,
+      "activeBounds": [
+        0.08496,
+        0.04004,
+        0.95312,
+        0.9668
+      ],
+      "sites": {
+        "A": [
+          0.8575,
+          0.3501
+        ],
+        "B": [
+          0.2627,
+          0.2855
+        ]
+      },
+      "minimap": "assets/maps/ascent/minimap.png",
+      "blueprint": "assets/maps/ascent/blueprint.png",
+      "manifest": "assets/maps/ascent/manifest.json"
+    },
+    "bind": {
+      "displayName": "Bind",
+      "tacticalDescription": "A/B Sites",
+      "rotCcwDeg": 0,
+      "activeBounds": [
+        0.08887,
+        0.01172,
+        0.98535,
+        0.95703
+      ],
+      "sites": {
+        "A": [
+          0.7341,
+          0.3334
+        ],
+        "B": [
+          0.2919,
+          0.3122
+        ]
+      },
+      "minimap": "assets/maps/bind/minimap.png",
+      "blueprint": "assets/maps/bind/blueprint.png",
+      "manifest": "assets/maps/bind/manifest.json"
+    },
+    "breeze": {
+      "displayName": "Breeze",
+      "tacticalDescription": "A/B Sites",
+      "rotCcwDeg": 0,
+      "activeBounds": [
+        0.03125,
+        0.03125,
+        0.96777,
+        0.9502
+      ],
+      "sites": {
+        "B": [
+          0.0696,
+          0.3816
+        ],
+        "A": [
+          0.9079,
+          0.4953
+        ]
+      },
+      "minimap": "assets/maps/breeze/minimap.png",
+      "blueprint": "assets/maps/breeze/blueprint.png",
+      "manifest": "assets/maps/breeze/manifest.json"
+    },
+    "corrode": {
+      "displayName": "Corrode",
+      "tacticalDescription": "A/B Sites",
+      "rotCcwDeg": 270,
+      "activeBounds": [
+        0.0791,
+        0.03125,
+        0.91992,
+        0.98438
+      ],
+      "sites": {
+        "A": [
+          0.7421,
+          0.3984
+        ],
+        "B": [
+          0.3098,
+          0.4439
+        ]
+      },
+      "minimap": "assets/maps/corrode/minimap.png",
+      "blueprint": "assets/maps/corrode/blueprint.png",
+      "manifest": "assets/maps/corrode/manifest.json"
+    },
+    "fracture": {
+      "displayName": "Fracture",
+      "tacticalDescription": "A/B Sites",
+      "rotCcwDeg": 0,
+      "activeBounds": [
+        0.02148,
+        0.06738,
+        0.92383,
+        0.92676
+      ],
+      "sites": {
+        "B": [
+          0.0935,
+          0.518
+        ],
+        "A": [
+          0.8201,
+          0.5221
+        ]
+      },
+      "minimap": "assets/maps/fracture/minimap.png",
+      "blueprint": "assets/maps/fracture/blueprint.png",
+      "manifest": "assets/maps/fracture/manifest.json"
+    },
+    "haven": {
+      "displayName": "Haven",
+      "tacticalDescription": "A/B/C Sites",
+      "rotCcwDeg": 270,
+      "activeBounds": [
+        0.07812,
+        0.03418,
+        0.91602,
+        0.96777
+      ],
+      "sites": {
+        "A": [
+          0.8305,
+          0.4015
+        ],
+        "B": [
+          0.4986,
+          0.4011
+        ],
+        "C": [
+          0.1789,
+          0.4177
+        ]
+      },
+      "minimap": "assets/maps/haven/minimap.png",
+      "blueprint": "assets/maps/haven/blueprint.png",
+      "manifest": "assets/maps/haven/manifest.json"
+    },
+    "icebox": {
+      "displayName": "Icebox",
+      "tacticalDescription": "A/B Sites",
+      "rotCcwDeg": 90,
+      "activeBounds": [
+        0.07617,
+        0.00098,
+        0.90332,
+        0.9375
+      ],
+      "sites": {
+        "A": [
+          0.7655,
+          0.3094
+        ],
+        "B": [
+          0.1805,
+          0.3544
+        ]
+      },
+      "minimap": "assets/maps/icebox/minimap.png",
+      "blueprint": "assets/maps/icebox/blueprint.png",
+      "manifest": "assets/maps/icebox/manifest.json"
+    },
+    "lotus": {
+      "displayName": "Lotus",
+      "tacticalDescription": "A/B/C Sites",
+      "rotCcwDeg": 0,
+      "activeBounds": [
+        0.05469,
+        0.11816,
+        0.93066,
+        0.89648
+      ],
+      "sites": {
+        "A": [
+          0.8549,
+          0.3608
+        ],
+        "B": [
+          0.5029,
+          0.4593
+        ],
+        "C": [
+          0.1476,
+          0.437
+        ]
+      },
+      "minimap": "assets/maps/lotus/minimap.png",
+      "blueprint": "assets/maps/lotus/blueprint.png",
+      "manifest": "assets/maps/lotus/manifest.json"
+    },
+    "pearl": {
+      "displayName": "Pearl",
+      "tacticalDescription": "A/B Sites",
+      "rotCcwDeg": 0,
+      "activeBounds": [
+        0.00293,
+        0.03516,
+        0.99414,
+        0.96191
+      ],
+      "sites": {
+        "A": [
+          0.9149,
+          0.4001
+        ],
+        "B": [
+          0.2582,
+          0.4636
+        ]
+      },
+      "minimap": "assets/maps/pearl/minimap.png",
+      "blueprint": "assets/maps/pearl/blueprint.png",
+      "manifest": "assets/maps/pearl/manifest.json"
+    },
+    "split": {
+      "displayName": "Split",
+      "tacticalDescription": "A/B Sites",
+      "rotCcwDeg": 270,
+      "activeBounds": [
+        0.02637,
+        0.05176,
+        0.9541,
+        0.92383
+      ],
+      "sites": {
+        "A": [
+          0.8163,
+          0.3148
+        ],
+        "B": [
+          0.1334,
+          0.3535
+        ]
+      },
+      "minimap": "assets/maps/split/minimap.png",
+      "blueprint": "assets/maps/split/blueprint.png",
+      "manifest": "assets/maps/split/manifest.json"
+    },
+    "summit": {
+      "displayName": "Summit",
+      "tacticalDescription": "A/B Sites",
+      "rotCcwDeg": 0,
+      "activeBounds": [
+        0.03809,
+        0.0166,
+        0.99512,
+        0.98047
+      ],
+      "sites": {
+        "A": [
+          0.9174,
+          0.4033
+        ],
+        "B": [
+          0.1505,
+          0.3376
+        ]
+      },
+      "minimap": "assets/maps/summit/minimap.png",
+      "blueprint": "assets/maps/summit/blueprint.png",
+      "manifest": "assets/maps/summit/manifest.json"
+    },
+    "sunset": {
+      "displayName": "Sunset",
+      "tacticalDescription": "A/B Sites",
+      "rotCcwDeg": 0,
+      "activeBounds": [
+        0.04492,
+        0.00879,
+        0.9707,
+        0.9873
+      ],
+      "sites": {
+        "B": [
+          0.0437,
+          0.5624
+        ],
+        "A": [
+          0.7496,
+          0.4376
+        ]
+      },
+      "minimap": "assets/maps/sunset/minimap.png",
+      "blueprint": "assets/maps/sunset/blueprint.png",
+      "manifest": "assets/maps/sunset/manifest.json"
+    }
+  }
+}

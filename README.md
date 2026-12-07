@@ -20,12 +20,22 @@ You **do not** need to write JSON, coordinates, or keyframes yourself. Just give
 
 ---
 
+## Ready-to-Use Maps (All 13 Current Valorant Maps)
+
+Every map in Valorant right now is **already measured pixel-by-pixel** from Riot's official geometry, oriented Attackers-at-Bottom, and ready to pick directly (`minimap.png`, `blueprint.png`, and exact callout coordinates in `public/assets/maps/<mapId>/manifest.json`):
+
+`abyss` · `ascent` · `bind` · `breeze` · `corrode` · `fracture` · `haven` · `icebox` · `lotus` · `pearl` · `split` · `summit` · `sunset`
+
+Just pick the map you want in your prompt — no extra map setup needed.
+
+---
+
 ## What the Engine Renders
 
-- **Pure Top-Down Minimap & Tactical Blueprint (`SVG`):** Verified **Patch 6.02 Icebox** layout (`minimap.svg` + multi-layer `blueprint.svg`) with sequential `mintLine`, `blueCurve`, and `redArrow` overlays.
+- **Pixel-Accurate Minimaps & Blueprints:** All 13 maps (`2048×2048`) derived pixel-for-pixel from Riot's official map geometry, with sequential `mintLine`, `blueCurve`, and `redArrow` overlays.
 - **Dynamic Combat Visuals:** Muzzle flashes, glowing bullet tracers, armor sparks, shooter recoil kicks, radial kill shatters, permanent `X` death markers, and a live Valorant-style killfeed.
-- **Snappy Camera & Trauma Shakes:** `0.10–0.14s` whip-snap camera zooms, feathered spotlights, crimson impact vignettes, and `*highlighted` phone-safe captions.
-- **48 kHz Combat Audio:** Local Kokoro-82M voiceover, sidechained **140 BPM dark battle beat**, spatially panned Vandal/Phantom shots, headshot crunches, and mechanical spike slams.
+- **Snappy Camera, Trauma Shakes & Hype Subtitles:** `0.10–0.14s` whip-snap camera zooms, feathered spotlights, crimson impact vignettes, and PeakCut **Hype** subtitles (`Anton` uppercase, 1–2 word pop, zero box).
+- **48 kHz Combat Audio:** Local Kokoro-82M voiceover, sidechained **140 BPM dark battle beat**, real Valorant **Standard Vandal & Phantom** gunfire, headshot crunches, and mechanical spike slams.
 
 ---
 
@@ -62,11 +72,12 @@ python tools/build-combat-reels.py
 ```text
 data/rounds/          # Factual round timelines (player waypoints, utility, gunfire, kills, spike)
 data/reels/           # Edit timelines (timeRemap, whip-zoom camera, shakes, spotlights, captions)
-public/assets/        # Cached Valorant-API icons + Icebox 6.02 minimap.svg & blueprint.svg
-public/audio/         # Mastered 48kHz stereo combat audio mixes
+public/assets/        # Cached Valorant-API icons + pixel-accurate maps (all 13 Valorant maps)
+public/audio/         # Mastered 48kHz stereo combat audio + real Valorant Vandal/Phantom SFX
+public/fonts/         # Anton font for PeakCut Hype subtitles
 src/engine/           # 3-point affine registration, coordinate space, timeline & shake solvers
 src/components/       # Remotion minimap, blueprint, gunfire, markers, spotlight & HUD layers
-tools/                # Asset fetcher, SVG builder, landmark calibrator, audio mixer, QA sheet
+tools/                # Asset fetcher, 13-map pixel builder, landmark calibrator, audio mixer, QA sheet
 docs/                 # Production Guide PDF
 ```
 

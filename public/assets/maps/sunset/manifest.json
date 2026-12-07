@@ -1,0 +1,234 @@
+{
+  "mapId": "sunset",
+  "uuid": "92584fbe-486a-b1b2-9faa-39b0f486b498",
+  "displayName": "Sunset",
+  "tacticalDescription": "A/B Sites",
+  "mapUrl": "/Game/Maps/Juliett/Juliett",
+  "sourceUrl": "https://media.valorant-api.com/maps/92584fbe-486a-b1b2-9faa-39b0f486b498/displayicon.png",
+  "retrievalDate": "2026-12-07T16:08:27.326499+00:00",
+  "width": 2048,
+  "height": 2048,
+  "sourcePixelSize": 1024,
+  "rotCcwDeg": 0,
+  "activeBounds": [
+    0.04492,
+    0.00879,
+    0.9707,
+    0.9873
+  ],
+  "sites": {
+    "B": [
+      0.0437,
+      0.5624
+    ],
+    "A": [
+      0.7496,
+      0.4376
+    ]
+  },
+  "callouts": [
+    {
+      "superRegion": "B",
+      "region": "Boba",
+      "label": "B Boba",
+      "x": 0.1256,
+      "y": 0.344,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Tiles",
+      "label": "Mid Tiles",
+      "x": 0.5312,
+      "y": 0.656,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Market",
+      "label": "B Market",
+      "x": 0.2348,
+      "y": 0.5312,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Site",
+      "label": "B Site",
+      "x": 0.0437,
+      "y": 0.5624,
+      "onPlayablePixel": false
+    },
+    {
+      "superRegion": "B",
+      "region": "Main",
+      "label": "B Main",
+      "x": 0.0593,
+      "y": 0.6716,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "B",
+      "region": "Lobby",
+      "label": "B Lobby",
+      "x": 0.2972,
+      "y": 0.7808,
+      "onPlayablePixel": false
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Bottom",
+      "label": "Mid Bottom",
+      "x": 0.342,
+      "y": 0.656,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Courtyard",
+      "label": "Mid Courtyard",
+      "x": 0.4064,
+      "y": 0.5624,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Lobby",
+      "label": "A Lobby",
+      "x": 0.656,
+      "y": 0.656,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Main",
+      "label": "A Main",
+      "x": 0.6716,
+      "y": 0.5468,
+      "onPlayablePixel": false
+    },
+    {
+      "superRegion": "A",
+      "region": "Link",
+      "label": "A Link",
+      "x": 0.734,
+      "y": 0.344,
+      "onPlayablePixel": false
+    },
+    {
+      "superRegion": "A",
+      "region": "Site",
+      "label": "A Site",
+      "x": 0.7496,
+      "y": 0.4376,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Elbow",
+      "label": "A Elbow",
+      "x": 0.8276,
+      "y": 0.5,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "A",
+      "region": "Alley",
+      "label": "A Alley",
+      "x": 0.7808,
+      "y": 0.2504,
+      "onPlayablePixel": true
+    },
+    {
+      "superRegion": "Defender Side",
+      "region": "Spawn",
+      "label": "Defender Side Spawn",
+      "x": 0.3449,
+      "y": 0.2188,
+      "onPlayablePixel": false
+    },
+    {
+      "superRegion": "Mid",
+      "region": "Top",
+      "label": "Mid Top",
+      "x": 0.344,
+      "y": 0.3596,
+      "onPlayablePixel": false
+    },
+    {
+      "superRegion": "Attacker Side",
+      "region": "Spawn",
+      "label": "Attacker Side Spawn",
+      "x": 0.4688,
+      "y": 0.9856,
+      "onPlayablePixel": true
+    }
+  ],
+  "landmarks": [
+    {
+      "id": "lm_top_edge",
+      "name": "Topmost Playable Boundary Pixel",
+      "role": "calibration",
+      "baseNormalized": [
+        0.45898,
+        0.00879
+      ],
+      "observerPixel": [
+        470.0,
+        9.0
+      ]
+    },
+    {
+      "id": "lm_left_edge",
+      "name": "Leftmost Playable Boundary Pixel",
+      "role": "calibration",
+      "baseNormalized": [
+        0.04492,
+        0.42383
+      ],
+      "observerPixel": [
+        46.0,
+        434.0
+      ]
+    },
+    {
+      "id": "lm_bottom_edge",
+      "name": "Bottommost Playable Boundary Pixel",
+      "role": "calibration",
+      "baseNormalized": [
+        0.61133,
+        0.9873
+      ],
+      "observerPixel": [
+        626.0,
+        1011.0
+      ]
+    },
+    {
+      "id": "lm_right_edge",
+      "name": "Rightmost Playable Boundary Pixel",
+      "role": "verification",
+      "baseNormalized": [
+        0.9707,
+        0.41895
+      ],
+      "observerPixel": [
+        994.0,
+        429.0
+      ]
+    },
+    {
+      "id": "lm_center_band",
+      "name": "Mid-Band Playable Verification Pixel",
+      "role": "verification",
+      "baseNormalized": [
+        0.49414,
+        0.49805
+      ],
+      "observerPixel": [
+        506.0,
+        510.0
+      ]
+    }
+  ]
+}

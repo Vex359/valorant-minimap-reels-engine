@@ -4,7 +4,7 @@
     "match": "Tactical Playbook",
     "event": "Icebox Strategy Breakdown",
     "mapId": "icebox",
-    "mapPatch": "6.02",
+    "mapPatch": "live",
     "roundNumber": 7,
     "scoreBefore": "3\u20133",
     "scoreAfter": "4\u20133",
@@ -33,22 +33,22 @@
       "keys": [
         {
           "t": 0.0,
-          "x": 0.84,
-          "y": 0.745,
+          "x": 0.765,
+          "y": 0.695,
           "heading": -90,
           "level": "ground"
         },
         {
           "t": 4.5,
-          "x": 0.842,
-          "y": 0.595,
+          "x": 0.768,
+          "y": 0.545,
           "heading": -90,
           "level": "ground"
         },
         {
           "t": 30.0,
-          "x": 0.825,
-          "y": 0.575,
+          "x": 0.755,
+          "y": 0.515,
           "heading": -85,
           "level": "ground"
         }
@@ -62,22 +62,22 @@
       "keys": [
         {
           "t": 0.0,
-          "x": 0.905,
-          "y": 0.755,
+          "x": 0.835,
+          "y": 0.705,
           "heading": -90,
           "level": "ground"
         },
         {
           "t": 5.0,
-          "x": 0.902,
-          "y": 0.61,
+          "x": 0.832,
+          "y": 0.555,
           "heading": -95,
           "level": "ground"
         },
         {
           "t": 30.0,
-          "x": 0.892,
-          "y": 0.575,
+          "x": 0.822,
+          "y": 0.52,
           "heading": -95,
           "level": "ground"
         }
@@ -92,37 +92,44 @@
       "keys": [
         {
           "t": 0.0,
-          "x": 0.365,
-          "y": 0.7,
+          "x": 0.398,
+          "y": 0.635,
           "heading": -145,
           "level": "ground"
         },
         {
           "t": 9.5,
           "x": 0.285,
-          "y": 0.652,
-          "heading": -140,
+          "y": 0.562,
+          "heading": 180,
           "level": "ground"
         },
         {
-          "t": 14.5,
-          "x": 0.185,
-          "y": 0.52,
-          "heading": -85,
+          "t": 13.0,
+          "x": 0.112,
+          "y": 0.545,
+          "heading": -90,
+          "level": "ground"
+        },
+        {
+          "t": 16.0,
+          "x": 0.112,
+          "y": 0.415,
+          "heading": -45,
           "level": "ground"
         },
         {
           "t": 18.0,
-          "x": 0.18,
-          "y": 0.425,
-          "heading": -70,
+          "x": 0.165,
+          "y": 0.355,
+          "heading": -30,
           "level": "ground"
         },
         {
           "t": 30.0,
-          "x": 0.168,
-          "y": 0.365,
-          "heading": -45,
+          "x": 0.165,
+          "y": 0.32,
+          "heading": -15,
           "level": "ground"
         }
       ]
@@ -135,36 +142,43 @@
       "keys": [
         {
           "t": 0.0,
-          "x": 0.42,
-          "y": 0.735,
-          "heading": -145,
+          "x": 0.415,
+          "y": 0.68,
+          "heading": -135,
           "level": "ground"
         },
         {
           "t": 9.5,
-          "x": 0.335,
-          "y": 0.655,
-          "heading": -140,
+          "x": 0.328,
+          "y": 0.568,
+          "heading": 180,
           "level": "ground"
         },
         {
-          "t": 15.0,
-          "x": 0.225,
-          "y": 0.51,
-          "heading": -80,
+          "t": 13.5,
+          "x": 0.125,
+          "y": 0.555,
+          "heading": -90,
+          "level": "ground"
+        },
+        {
+          "t": 16.5,
+          "x": 0.122,
+          "y": 0.425,
+          "heading": -35,
           "level": "ground"
         },
         {
           "t": 25.5,
-          "x": 0.232,
-          "y": 0.44,
-          "heading": -45,
+          "x": 0.215,
+          "y": 0.368,
+          "heading": -25,
           "level": "ground"
         },
         {
           "t": 30.0,
-          "x": 0.232,
-          "y": 0.44,
+          "x": 0.215,
+          "y": 0.368,
           "heading": 0,
           "level": "ground"
         }
@@ -178,29 +192,36 @@
       "keys": [
         {
           "t": 0.0,
-          "x": 0.468,
-          "y": 0.765,
-          "heading": -130,
+          "x": 0.435,
+          "y": 0.72,
+          "heading": -125,
           "level": "ground"
         },
         {
           "t": 9.5,
-          "x": 0.382,
-          "y": 0.665,
-          "heading": -135,
+          "x": 0.365,
+          "y": 0.59,
+          "heading": -155,
           "level": "ground"
         },
         {
-          "t": 15.5,
-          "x": 0.28,
-          "y": 0.485,
-          "heading": -65,
+          "t": 14.0,
+          "x": 0.175,
+          "y": 0.555,
+          "heading": -125,
+          "level": "ground"
+        },
+        {
+          "t": 17.5,
+          "x": 0.155,
+          "y": 0.435,
+          "heading": -55,
           "level": "ground"
         },
         {
           "t": 30.0,
-          "x": 0.295,
-          "y": 0.455,
+          "x": 0.258,
+          "y": 0.388,
           "heading": -20,
           "level": "ground"
         }
@@ -215,16 +236,16 @@
       "keys": [
         {
           "t": 0.0,
-          "x": 0.195,
-          "y": 0.395,
-          "heading": 95,
+          "x": 0.185,
+          "y": 0.338,
+          "heading": 115,
           "level": "ground"
         },
         {
-          "t": 24.8,
-          "x": 0.205,
-          "y": 0.405,
-          "heading": 105,
+          "t": 24.6,
+          "x": 0.192,
+          "y": 0.345,
+          "heading": 125,
           "level": "ground"
         }
       ]
@@ -237,43 +258,43 @@
       "keys": [
         {
           "t": 0.0,
-          "x": 0.435,
-          "y": 0.335,
+          "x": 0.415,
+          "y": 0.275,
           "heading": 155,
           "level": "ground"
         },
         {
           "t": 5.5,
-          "x": 0.45,
-          "y": 0.275,
+          "x": 0.445,
+          "y": 0.22,
           "heading": 15,
           "level": "ground"
         },
         {
           "t": 9.5,
-          "x": 0.635,
-          "y": 0.225,
+          "x": 0.585,
+          "y": 0.18,
           "heading": 15,
           "level": "ground"
         },
         {
           "t": 17.0,
-          "x": 0.748,
-          "y": 0.285,
+          "x": 0.688,
+          "y": 0.24,
           "heading": 85,
           "level": "rafters"
         },
         {
           "t": 25.0,
-          "x": 0.64,
-          "y": 0.215,
+          "x": 0.575,
+          "y": 0.175,
           "heading": 180,
           "level": "ground"
         },
         {
           "t": 30.0,
-          "x": 0.465,
-          "y": 0.265,
+          "x": 0.445,
+          "y": 0.22,
           "heading": 180,
           "level": "ground"
         }
@@ -287,36 +308,36 @@
       "keys": [
         {
           "t": 0.0,
-          "x": 0.565,
-          "y": 0.385,
+          "x": 0.535,
+          "y": 0.335,
           "heading": 95,
           "level": "ground"
         },
         {
           "t": 6.0,
-          "x": 0.68,
-          "y": 0.34,
+          "x": 0.625,
+          "y": 0.285,
           "heading": 35,
           "level": "ground"
         },
         {
           "t": 12.0,
-          "x": 0.755,
-          "y": 0.315,
+          "x": 0.695,
+          "y": 0.265,
           "heading": 85,
           "level": "rafters"
         },
         {
           "t": 26.0,
-          "x": 0.595,
-          "y": 0.285,
+          "x": 0.555,
+          "y": 0.225,
           "heading": 180,
           "level": "ground"
         },
         {
           "t": 30.0,
-          "x": 0.495,
-          "y": 0.285,
+          "x": 0.465,
+          "y": 0.235,
           "heading": 180,
           "level": "ground"
         }
@@ -330,15 +351,15 @@
       "keys": [
         {
           "t": 0.0,
-          "x": 0.825,
-          "y": 0.355,
+          "x": 0.765,
+          "y": 0.305,
           "heading": 90,
           "level": "ground"
         },
         {
           "t": 30.0,
-          "x": 0.835,
-          "y": 0.345,
+          "x": 0.775,
+          "y": 0.295,
           "heading": 90,
           "level": "ground"
         }
@@ -352,15 +373,15 @@
       "keys": [
         {
           "t": 0.0,
-          "x": 0.915,
-          "y": 0.288,
+          "x": 0.855,
+          "y": 0.242,
           "heading": 105,
           "level": "ground"
         },
         {
           "t": 30.0,
-          "x": 0.912,
-          "y": 0.292,
+          "x": 0.852,
+          "y": 0.248,
           "heading": 105,
           "level": "ground"
         }
@@ -373,8 +394,8 @@
       "t": 0.0,
       "kind": "spikeCarry",
       "actor": "a4",
-      "x": 0.42,
-      "y": 0.735
+      "x": 0.415,
+      "y": 0.68
     },
     {
       "id": "a-fake-pressure-burst1",
@@ -384,8 +405,8 @@
       "targetActor": "d4",
       "weapon": "vandal",
       "shots": 3,
-      "x": 0.842,
-      "y": 0.595
+      "x": 0.768,
+      "y": 0.545
     },
     {
       "id": "a-fake-return-fire",
@@ -395,8 +416,8 @@
       "targetActor": "a2",
       "weapon": "phantom",
       "shots": 3,
-      "x": 0.825,
-      "y": 0.355
+      "x": 0.765,
+      "y": 0.305
     },
     {
       "id": "a-fake-smoke",
@@ -406,8 +427,8 @@
       "actor": "a1",
       "team": "attacker",
       "abilityIcon": "viper_poison_cloud",
-      "x": 0.845,
-      "y": 0.455,
+      "x": 0.785,
+      "y": 0.395,
       "radius": 0.052,
       "color": "#34d399"
     },
@@ -419,8 +440,8 @@
       "targetActor": "d1",
       "weapon": "phantom",
       "shots": 3,
-      "x": 0.28,
-      "y": 0.485
+      "x": 0.155,
+      "y": 0.455
     },
     {
       "id": "b-anchor-desperate-burst",
@@ -430,8 +451,8 @@
       "targetActor": "a3",
       "weapon": "phantom",
       "shots": 2,
-      "x": 0.205,
-      "y": 0.405
+      "x": 0.192,
+      "y": 0.345
     },
     {
       "id": "clear-solo-b",
@@ -442,16 +463,16 @@
       "weapon": "vandal",
       "headshot": true,
       "shots": 2,
-      "x": 0.205,
-      "y": 0.405
+      "x": 0.192,
+      "y": 0.345
     },
     {
       "id": "plant-b-site",
       "t": 26.4,
       "kind": "spikePlant",
       "actor": "a4",
-      "x": 0.232,
-      "y": 0.44
+      "x": 0.215,
+      "y": 0.368
     }
   ]
 }
