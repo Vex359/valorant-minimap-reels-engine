@@ -1,0 +1,25 @@
+{
+  "name": "valorant-minimap-reels-engine",
+  "version": "1.0.0",
+  "description": "SVG + JSON + Remotion vertical video engine for Valorant Minimap Reels (1080x1920 @ 30fps)",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render:pilot": "remotion render src/index.ts FnaticLoudPilot renders/fnatic-vs-loud-icebox-pilot.mp4 --codec=h264 --crf=18",
+    "render:teaching": "remotion render src/index.ts TeachingAFakeIntoB renders/teaching-a-fake-into-b.mp4 --codec=h264 --crf=18",
+    "typecheck": "tsc --noEmit",
+    "calibrate": "python tools/calibrate-landmarks.py"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.286",
+    "@remotion/media-utils": "4.0.286",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.286"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "typescript": "5.7.3"
+  }
+}

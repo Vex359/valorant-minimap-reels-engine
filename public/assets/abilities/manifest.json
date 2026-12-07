@@ -1,0 +1,440 @@
+{
+  "retrievedAt": "2026-12-01T16:45:15.443317+00:00",
+  "source": "https://valorant-api.com/v1/agents",
+  "abilities": {
+    "fade_seize": {
+      "agent": "fade",
+      "slot": "Ability1",
+      "displayName": "Seize",
+      "sourceUrl": "https://media.valorant-api.com/agents/dade69b4-4f5a-8528-247b-219e5a1facd6/abilities/ability1/displayicon.png",
+      "localPath": "assets/abilities/fade_seize.png"
+    },
+    "fade_haunt": {
+      "agent": "fade",
+      "slot": "Ability2",
+      "displayName": "Haunt",
+      "sourceUrl": "https://media.valorant-api.com/agents/dade69b4-4f5a-8528-247b-219e5a1facd6/abilities/ability2/displayicon.png",
+      "localPath": "assets/abilities/fade_haunt.png"
+    },
+    "fade_prowler": {
+      "agent": "fade",
+      "slot": "Grenade",
+      "displayName": "Prowler",
+      "sourceUrl": "https://media.valorant-api.com/agents/dade69b4-4f5a-8528-247b-219e5a1facd6/abilities/grenade/displayicon.png",
+      "localPath": "assets/abilities/fade_prowler.png"
+    },
+    "fade_nightfall": {
+      "agent": "fade",
+      "slot": "Ultimate",
+      "displayName": "Nightfall",
+      "sourceUrl": "https://media.valorant-api.com/agents/dade69b4-4f5a-8528-247b-219e5a1facd6/abilities/ultimate/displayicon.png",
+      "localPath": "assets/abilities/fade_nightfall.png"
+    },
+    "breach_flashpoint": {
+      "agent": "breach",
+      "slot": "Ability1",
+      "displayName": "Flashpoint",
+      "sourceUrl": "https://media.valorant-api.com/agents/5f8d3a7f-467b-97f3-062c-13acf203c006/abilities/ability1/displayicon.png",
+      "localPath": "assets/abilities/breach_flashpoint.png"
+    },
+    "breach_fault_line": {
+      "agent": "breach",
+      "slot": "Ability2",
+      "displayName": "Fault Line",
+      "sourceUrl": "https://media.valorant-api.com/agents/5f8d3a7f-467b-97f3-062c-13acf203c006/abilities/ability2/displayicon.png",
+      "localPath": "assets/abilities/breach_fault_line.png"
+    },
+    "breach_aftershock": {
+      "agent": "breach",
+      "slot": "Grenade",
+      "displayName": "Aftershock",
+      "sourceUrl": "https://media.valorant-api.com/agents/5f8d3a7f-467b-97f3-062c-13acf203c006/abilities/grenade/displayicon.png",
+      "localPath": "assets/abilities/breach_aftershock.png"
+    },
+    "breach_rolling_thunder": {
+      "agent": "breach",
+      "slot": "Ultimate",
+      "displayName": "Rolling Thunder",
+      "sourceUrl": "https://media.valorant-api.com/agents/5f8d3a7f-467b-97f3-062c-13acf203c006/abilities/ultimate/displayicon.png",
+      "localPath": "assets/abilities/breach_rolling_thunder.png"
+    },
+    "raze_blast_pack": {
+      "agent": "raze",
+      "slot": "Ability1",
+      "displayName": "Blast Pack",
+      "sourceUrl": "https://media.valorant-api.com/agents/f94c3b30-42be-e959-889c-5aa313dba261/abilities/ability1/displayicon.png",
+      "localPath": "assets/abilities/raze_blast_pack.png"
+    },
+    "raze_paint_shells": {
+      "agent": "raze",
+      "slot": "Ability2",
+      "displayName": "Paint Shells",
+      "sourceUrl": "https://media.valorant-api.com/agents/f94c3b30-42be-e959-889c-5aa313dba261/abilities/ability2/displayicon.png",
+      "localPath": "assets/abilities/raze_paint_shells.png"
+    },
+    "raze_boom_bot": {
+      "agent": "raze",
+      "slot": "Grenade",
+      "displayName": "Boom Bot",
+      "sourceUrl": "https://media.valorant-api.com/agents/f94c3b30-42be-e959-889c-5aa313dba261/abilities/grenade/displayicon.png",
+      "localPath": "assets/abilities/raze_boom_bot.png"
+    },
+    "raze_showstopper": {
+      "agent": "raze",
+      "slot": "Ultimate",
+      "displayName": "Showstopper",
+      "sourceUrl": "https://media.valorant-api.com/agents/f94c3b30-42be-e959-889c-5aa313dba261/abilities/ultimate/displayicon.png",
+      "localPath": "assets/abilities/raze_showstopper.png"
+    },
+    "kayo_fragment": {
+      "agent": "kayo",
+      "slot": "Grenade",
+      "displayName": "FRAG/ment",
+      "sourceUrl": "https://media.valorant-api.com/agents/601dbbe7-43ce-be57-2a40-4abd24953621/abilities/grenade/displayicon.png",
+      "localPath": "assets/abilities/kayo_fragment.png"
+    },
+    "kayo_flashdrive": {
+      "agent": "kayo",
+      "slot": "Ability1",
+      "displayName": "FLASH/drive",
+      "sourceUrl": "https://media.valorant-api.com/agents/601dbbe7-43ce-be57-2a40-4abd24953621/abilities/ability1/displayicon.png",
+      "localPath": "assets/abilities/kayo_flashdrive.png"
+    },
+    "kayo_zeropoint": {
+      "agent": "kayo",
+      "slot": "Ability2",
+      "displayName": "ZERO/point",
+      "sourceUrl": "https://media.valorant-api.com/agents/601dbbe7-43ce-be57-2a40-4abd24953621/abilities/ability2/displayicon.png",
+      "localPath": "assets/abilities/kayo_zeropoint.png"
+    },
+    "kayo_nullcmd": {
+      "agent": "kayo",
+      "slot": "Ultimate",
+      "displayName": "NULL/cmd",
+      "sourceUrl": "https://media.valorant-api.com/agents/601dbbe7-43ce-be57-2a40-4abd24953621/abilities/ultimate/displayicon.png",
+      "localPath": "assets/abilities/kayo_nullcmd.png"
+    },
+    "skye_trailblazer": {
+      "agent": "skye",
+      "slot": "Ability1",
+      "displayName": "Trailblazer",
+      "sourceUrl": "https://media.valorant-api.com/agents/6f2a04ca-43e0-be17-7f36-b3908627744d/abilities/ability1/displayicon.png",
+      "localPath": "assets/abilities/skye_trailblazer.png"
+    },
+    "skye_guiding_light": {
+      "agent": "skye",
+      "slot": "Ability2",
+      "displayName": "Guiding Light",
+      "sourceUrl": "https://media.valorant-api.com/agents/6f2a04ca-43e0-be17-7f36-b3908627744d/abilities/ability2/displayicon.png",
+      "localPath": "assets/abilities/skye_guiding_light.png"
+    },
+    "skye_regrowth": {
+      "agent": "skye",
+      "slot": "Grenade",
+      "displayName": "Regrowth",
+      "sourceUrl": "https://media.valorant-api.com/agents/6f2a04ca-43e0-be17-7f36-b3908627744d/abilities/grenade/displayicon.png",
+      "localPath": "assets/abilities/skye_regrowth.png"
+    },
+    "skye_seekers": {
+      "agent": "skye",
+      "slot": "Ultimate",
+      "displayName": "Seekers",
+      "sourceUrl": "https://media.valorant-api.com/agents/6f2a04ca-43e0-be17-7f36-b3908627744d/abilities/ultimate/displayicon.png",
+      "localPath": "assets/abilities/skye_seekers.png"
+    },
+    "cypher_cyber_cage": {
+      "agent": "cypher",
+      "slot": "Ability1",
+      "displayName": "Cyber Cage",
+      "sourceUrl": "https://media.valorant-api.com/agents/117ed9e3-49f3-6512-3ccf-0cada7e3823b/abilities/ability1/displayicon.png",
+      "localPath": "assets/abilities/cypher_cyber_cage.png"
+    },
+    "cypher_spycam": {
+      "agent": "cypher",
+      "slot": "Ability2",
+      "displayName": "Spycam",
+      "sourceUrl": "https://media.valorant-api.com/agents/117ed9e3-49f3-6512-3ccf-0cada7e3823b/abilities/ability2/displayicon.png",
+      "localPath": "assets/abilities/cypher_spycam.png"
+    },
+    "cypher_trapwire": {
+      "agent": "cypher",
+      "slot": "Grenade",
+      "displayName": "Trapwire",
+      "sourceUrl": "https://media.valorant-api.com/agents/117ed9e3-49f3-6512-3ccf-0cada7e3823b/abilities/grenade/displayicon.png",
+      "localPath": "assets/abilities/cypher_trapwire.png"
+    },
+    "cypher_neural_theft": {
+      "agent": "cypher",
+      "slot": "Ultimate",
+      "displayName": "Neural Theft",
+      "sourceUrl": "https://media.valorant-api.com/agents/117ed9e3-49f3-6512-3ccf-0cada7e3823b/abilities/ultimate/displayicon.png",
+      "localPath": "assets/abilities/cypher_neural_theft.png"
+    },
+    "sova_shock_bolt": {
+      "agent": "sova",
+      "slot": "Ability1",
+      "displayName": "Shock Bolt",
+      "sourceUrl": "https://media.valorant-api.com/agents/320b2a48-4d9b-a075-30f1-1f93a9b638fa/abilities/ability1/displayicon.png",
+      "localPath": "assets/abilities/sova_shock_bolt.png"
+    },
+    "sova_recon_bolt": {
+      "agent": "sova",
+      "slot": "Ability2",
+      "displayName": "Recon Bolt",
+      "sourceUrl": "https://media.valorant-api.com/agents/320b2a48-4d9b-a075-30f1-1f93a9b638fa/abilities/ability2/displayicon.png",
+      "localPath": "assets/abilities/sova_recon_bolt.png"
+    },
+    "sova_owl_drone": {
+      "agent": "sova",
+      "slot": "Grenade",
+      "displayName": "Owl Drone",
+      "sourceUrl": "https://media.valorant-api.com/agents/320b2a48-4d9b-a075-30f1-1f93a9b638fa/abilities/grenade/displayicon.png",
+      "localPath": "assets/abilities/sova_owl_drone.png"
+    },
+    "sova_hunters_fury": {
+      "agent": "sova",
+      "slot": "Ultimate",
+      "displayName": "Hunter's Fury",
+      "sourceUrl": "https://media.valorant-api.com/agents/320b2a48-4d9b-a075-30f1-1f93a9b638fa/abilities/ultimate/displayicon.png",
+      "localPath": "assets/abilities/sova_hunters_fury.png"
+    },
+    "killjoy_nanoswarm": {
+      "agent": "killjoy",
+      "slot": "Grenade",
+      "displayName": "Nanoswarm",
+      "sourceUrl": "https://media.valorant-api.com/agents/1e58de9c-4950-5125-93e9-a0aee9f98746/abilities/grenade/displayicon.png",
+      "localPath": "assets/abilities/killjoy_nanoswarm.png"
+    },
+    "killjoy_alarmbot": {
+      "agent": "killjoy",
+      "slot": "Ability1",
+      "displayName": "ALARMBOT",
+      "sourceUrl": "https://media.valorant-api.com/agents/1e58de9c-4950-5125-93e9-a0aee9f98746/abilities/ability1/displayicon.png",
+      "localPath": "assets/abilities/killjoy_alarmbot.png"
+    },
+    "killjoy_turret": {
+      "agent": "killjoy",
+      "slot": "Ability2",
+      "displayName": "TURRET",
+      "sourceUrl": "https://media.valorant-api.com/agents/1e58de9c-4950-5125-93e9-a0aee9f98746/abilities/ability2/displayicon.png",
+      "localPath": "assets/abilities/killjoy_turret.png"
+    },
+    "killjoy_lockdown": {
+      "agent": "killjoy",
+      "slot": "Ultimate",
+      "displayName": "Lockdown",
+      "sourceUrl": "https://media.valorant-api.com/agents/1e58de9c-4950-5125-93e9-a0aee9f98746/abilities/ultimate/displayicon.png",
+      "localPath": "assets/abilities/killjoy_lockdown.png"
+    },
+    "harbor_high_tide": {
+      "agent": "harbor",
+      "slot": "Ability1",
+      "displayName": "High Tide",
+      "sourceUrl": "https://media.valorant-api.com/agents/95b78ed7-4637-86d9-7e41-71ba8c293152/abilities/ability1/displayicon.png",
+      "localPath": "assets/abilities/harbor_high_tide.png"
+    },
+    "harbor_storm_surge": {
+      "agent": "harbor",
+      "slot": "Grenade",
+      "displayName": "Storm Surge",
+      "sourceUrl": "https://media.valorant-api.com/agents/95b78ed7-4637-86d9-7e41-71ba8c293152/abilities/grenade/displayicon.png",
+      "localPath": "assets/abilities/harbor_storm_surge.png"
+    },
+    "harbor_cove": {
+      "agent": "harbor",
+      "slot": "Ability2",
+      "displayName": "Cove",
+      "sourceUrl": "https://media.valorant-api.com/agents/95b78ed7-4637-86d9-7e41-71ba8c293152/abilities/ability2/displayicon.png",
+      "localPath": "assets/abilities/harbor_cove.png"
+    },
+    "harbor_reckoning": {
+      "agent": "harbor",
+      "slot": "Ultimate",
+      "displayName": "Reckoning",
+      "sourceUrl": "https://media.valorant-api.com/agents/95b78ed7-4637-86d9-7e41-71ba8c293152/abilities/ultimate/displayicon.png",
+      "localPath": "assets/abilities/harbor_reckoning.png"
+    },
+    "viper_poison_cloud": {
+      "agent": "viper",
+      "slot": "Ability1",
+      "displayName": "Poison Cloud",
+      "sourceUrl": "https://media.valorant-api.com/agents/707eab51-4836-f488-046a-cda6bf494859/abilities/ability1/displayicon.png",
+      "localPath": "assets/abilities/viper_poison_cloud.png"
+    },
+    "viper_toxic_screen": {
+      "agent": "viper",
+      "slot": "Ability2",
+      "displayName": "Toxic Screen",
+      "sourceUrl": "https://media.valorant-api.com/agents/707eab51-4836-f488-046a-cda6bf494859/abilities/ability2/displayicon.png",
+      "localPath": "assets/abilities/viper_toxic_screen.png"
+    },
+    "viper_snake_bite": {
+      "agent": "viper",
+      "slot": "Grenade",
+      "displayName": "Snake Bite",
+      "sourceUrl": "https://media.valorant-api.com/agents/707eab51-4836-f488-046a-cda6bf494859/abilities/grenade/displayicon.png",
+      "localPath": "assets/abilities/viper_snake_bite.png"
+    },
+    "viper_vipers_pit": {
+      "agent": "viper",
+      "slot": "Ultimate",
+      "displayName": "Viper's Pit",
+      "sourceUrl": "https://media.valorant-api.com/agents/707eab51-4836-f488-046a-cda6bf494859/abilities/ultimate/displayicon.png",
+      "localPath": "assets/abilities/viper_vipers_pit.png"
+    },
+    "astra_nova_pulse": {
+      "agent": "astra",
+      "slot": "Ability1",
+      "displayName": "Nova Pulse",
+      "sourceUrl": "https://media.valorant-api.com/agents/41fb69c1-4189-7b37-f117-bcaf1e96f1bf/abilities/ability1/displayicon.png",
+      "localPath": "assets/abilities/astra_nova_pulse.png"
+    },
+    "astra_nebula": {
+      "agent": "astra",
+      "slot": "Ability2",
+      "displayName": "Nebula",
+      "sourceUrl": "https://media.valorant-api.com/agents/41fb69c1-4189-7b37-f117-bcaf1e96f1bf/abilities/ability2/displayicon.png",
+      "localPath": "assets/abilities/astra_nebula.png"
+    },
+    "astra_gravity_well": {
+      "agent": "astra",
+      "slot": "Grenade",
+      "displayName": "Gravity Well",
+      "sourceUrl": "https://media.valorant-api.com/agents/41fb69c1-4189-7b37-f117-bcaf1e96f1bf/abilities/grenade/displayicon.png",
+      "localPath": "assets/abilities/astra_gravity_well.png"
+    },
+    "astra_cosmic_divide": {
+      "agent": "astra",
+      "slot": "Ultimate",
+      "displayName": "Cosmic Divide",
+      "sourceUrl": "https://media.valorant-api.com/agents/41fb69c1-4189-7b37-f117-bcaf1e96f1bf/abilities/ultimate/displayicon.png",
+      "localPath": "assets/abilities/astra_cosmic_divide.png"
+    },
+    "astra_astral_form": {
+      "agent": "astra",
+      "slot": "Passive",
+      "displayName": "Astral Form",
+      "sourceUrl": "https://media.valorant-api.com/agents/41fb69c1-4189-7b37-f117-bcaf1e96f1bf/abilities/passive/displayicon.png",
+      "localPath": "assets/abilities/astra_astral_form.png"
+    },
+    "brimstone_stim_beacon": {
+      "agent": "brimstone",
+      "slot": "Grenade",
+      "displayName": "Stim Beacon",
+      "sourceUrl": "https://media.valorant-api.com/agents/9f0d8ba9-4140-b941-57d3-a7ad57c6b417/abilities/grenade/displayicon.png",
+      "localPath": "assets/abilities/brimstone_stim_beacon.png"
+    },
+    "brimstone_incendiary": {
+      "agent": "brimstone",
+      "slot": "Ability1",
+      "displayName": "Incendiary",
+      "sourceUrl": "https://media.valorant-api.com/agents/9f0d8ba9-4140-b941-57d3-a7ad57c6b417/abilities/ability1/displayicon.png",
+      "localPath": "assets/abilities/brimstone_incendiary.png"
+    },
+    "brimstone_sky_smoke": {
+      "agent": "brimstone",
+      "slot": "Ability2",
+      "displayName": "Sky Smoke",
+      "sourceUrl": "https://media.valorant-api.com/agents/9f0d8ba9-4140-b941-57d3-a7ad57c6b417/abilities/ability2/displayicon.png",
+      "localPath": "assets/abilities/brimstone_sky_smoke.png"
+    },
+    "brimstone_orbital_strike": {
+      "agent": "brimstone",
+      "slot": "Ultimate",
+      "displayName": "Orbital Strike",
+      "sourceUrl": "https://media.valorant-api.com/agents/9f0d8ba9-4140-b941-57d3-a7ad57c6b417/abilities/ultimate/displayicon.png",
+      "localPath": "assets/abilities/brimstone_orbital_strike.png"
+    },
+    "sage_slow_orb": {
+      "agent": "sage",
+      "slot": "Ability1",
+      "displayName": "Slow Orb",
+      "sourceUrl": "https://media.valorant-api.com/agents/569fdd95-4d10-43ab-ca70-79becc718b46/abilities/ability1/displayicon.png",
+      "localPath": "assets/abilities/sage_slow_orb.png"
+    },
+    "sage_healing_orb": {
+      "agent": "sage",
+      "slot": "Ability2",
+      "displayName": "Healing Orb",
+      "sourceUrl": "https://media.valorant-api.com/agents/569fdd95-4d10-43ab-ca70-79becc718b46/abilities/ability2/displayicon.png",
+      "localPath": "assets/abilities/sage_healing_orb.png"
+    },
+    "sage_barrier_orb": {
+      "agent": "sage",
+      "slot": "Grenade",
+      "displayName": "Barrier Orb",
+      "sourceUrl": "https://media.valorant-api.com/agents/569fdd95-4d10-43ab-ca70-79becc718b46/abilities/grenade/displayicon.png",
+      "localPath": "assets/abilities/sage_barrier_orb.png"
+    },
+    "sage_resurrection": {
+      "agent": "sage",
+      "slot": "Ultimate",
+      "displayName": "Resurrection",
+      "sourceUrl": "https://media.valorant-api.com/agents/569fdd95-4d10-43ab-ca70-79becc718b46/abilities/ultimate/displayicon.png",
+      "localPath": "assets/abilities/sage_resurrection.png"
+    },
+    "omen_paranoia": {
+      "agent": "omen",
+      "slot": "Ability1",
+      "displayName": "Paranoia",
+      "sourceUrl": "https://media.valorant-api.com/agents/8e253930-4c05-31dd-1b6c-968525494517/abilities/ability1/displayicon.png",
+      "localPath": "assets/abilities/omen_paranoia.png"
+    },
+    "omen_dark_cover": {
+      "agent": "omen",
+      "slot": "Ability2",
+      "displayName": "Dark Cover",
+      "sourceUrl": "https://media.valorant-api.com/agents/8e253930-4c05-31dd-1b6c-968525494517/abilities/ability2/displayicon.png",
+      "localPath": "assets/abilities/omen_dark_cover.png"
+    },
+    "omen_shrouded_step": {
+      "agent": "omen",
+      "slot": "Grenade",
+      "displayName": "Shrouded Step",
+      "sourceUrl": "https://media.valorant-api.com/agents/8e253930-4c05-31dd-1b6c-968525494517/abilities/grenade/displayicon.png",
+      "localPath": "assets/abilities/omen_shrouded_step.png"
+    },
+    "omen_from_the_shadows": {
+      "agent": "omen",
+      "slot": "Ultimate",
+      "displayName": "From the Shadows",
+      "sourceUrl": "https://media.valorant-api.com/agents/8e253930-4c05-31dd-1b6c-968525494517/abilities/ultimate/displayicon.png",
+      "localPath": "assets/abilities/omen_from_the_shadows.png"
+    },
+    "jett_updraft": {
+      "agent": "jett",
+      "slot": "Ability1",
+      "displayName": "Updraft",
+      "sourceUrl": "https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/abilities/ability1/displayicon.png",
+      "localPath": "assets/abilities/jett_updraft.png"
+    },
+    "jett_tailwind": {
+      "agent": "jett",
+      "slot": "Ability2",
+      "displayName": "Tailwind",
+      "sourceUrl": "https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/abilities/ability2/displayicon.png",
+      "localPath": "assets/abilities/jett_tailwind.png"
+    },
+    "jett_cloudburst": {
+      "agent": "jett",
+      "slot": "Grenade",
+      "displayName": "Cloudburst",
+      "sourceUrl": "https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/abilities/grenade/displayicon.png",
+      "localPath": "assets/abilities/jett_cloudburst.png"
+    },
+    "jett_blade_storm": {
+      "agent": "jett",
+      "slot": "Ultimate",
+      "displayName": "Blade Storm",
+      "sourceUrl": "https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/abilities/ultimate/displayicon.png",
+      "localPath": "assets/abilities/jett_blade_storm.png"
+    },
+    "jett_drift": {
+      "agent": "jett",
+      "slot": "Passive",
+      "displayName": "Drift",
+      "sourceUrl": "https://media.valorant-api.com/agents/add6443a-41bd-e414-f6ad-e58d267f4e95/abilities/passive/displayicon.png",
+      "localPath": "assets/abilities/jett_drift.png"
+    }
+  }
+}

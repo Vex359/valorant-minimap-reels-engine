@@ -1,0 +1,441 @@
+{
+  "reelId": "fnatic-vs-loud-lockin-pilot",
+  "title": "FNATIC vs. LOUD \u2014 The 11\u20133 A-to-B Breach",
+  "subtitle": "VCT LOCK//IN 2023 \u00b7 Icebox (Patch 6.02) \u00b7 Round 15",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationSeconds": 27.44,
+  "audioSrc": "audio/fnatic-loud-pilot.wav",
+  "hidePortraitsInBlueprint": true,
+  "timeRemap": [
+    {
+      "editT": 0.0,
+      "roundT": 1.0
+    },
+    {
+      "editT": 7.918,
+      "roundT": 11.5
+    },
+    {
+      "editT": 10.174,
+      "roundT": 13.8
+    },
+    {
+      "editT": 11.12,
+      "roundT": 16.5
+    },
+    {
+      "editT": 12.72,
+      "roundT": 31.4
+    },
+    {
+      "editT": 15.113,
+      "roundT": 36.5
+    },
+    {
+      "editT": 18.56,
+      "roundT": 39.8
+    },
+    {
+      "editT": 20.96,
+      "roundT": 54.5
+    },
+    {
+      "editT": 21.038,
+      "roundT": 58.0
+    },
+    {
+      "editT": 25.94,
+      "roundT": 89.8
+    },
+    {
+      "editT": 27.44,
+      "roundT": 94.0
+    }
+  ],
+  "camera": [
+    {
+      "editT": 0.0,
+      "x": 0.52,
+      "y": 0.49,
+      "zoom": 1.02,
+      "transitionDuration": 0
+    },
+    {
+      "editT": 6.57,
+      "x": 0.21,
+      "y": 0.48,
+      "zoom": 1.76,
+      "transitionDuration": 0.13,
+      "easing": "whip"
+    },
+    {
+      "editT": 8.058,
+      "x": 0.81,
+      "y": 0.42,
+      "zoom": 1.86,
+      "transitionDuration": 0.14,
+      "easing": "whip"
+    },
+    {
+      "editT": 10.72,
+      "x": 0.79,
+      "y": 0.46,
+      "zoom": 2.02,
+      "transitionDuration": 0.11,
+      "easing": "whip"
+    },
+    {
+      "editT": 15.113,
+      "x": 0.82,
+      "y": 0.4,
+      "zoom": 1.88,
+      "transitionDuration": 0.12,
+      "easing": "expo"
+    },
+    {
+      "editT": 18.639,
+      "x": 0.84,
+      "y": 0.34,
+      "zoom": 2.08,
+      "transitionDuration": 0.1,
+      "easing": "whip"
+    },
+    {
+      "editT": 21.038,
+      "x": 0.53,
+      "y": 0.51,
+      "zoom": 1.04,
+      "transitionDuration": 0.14,
+      "easing": "whip"
+    },
+    {
+      "editT": 25.34,
+      "x": 0.24,
+      "y": 0.45,
+      "zoom": 1.84,
+      "transitionDuration": 0.13,
+      "easing": "whip"
+    }
+  ],
+  "shakes": [
+    {
+      "id": "sh-viper-wall",
+      "editT": 11.22,
+      "duration": 0.2,
+      "intensityPx": 16,
+      "rotationDeg": 0.7,
+      "flashColor": "#34d399"
+    },
+    {
+      "id": "sh-harbor-wall",
+      "editT": 12.72,
+      "duration": 0.24,
+      "intensityPx": 22,
+      "rotationDeg": 0.9,
+      "flashColor": "#38bdf8"
+    },
+    {
+      "id": "sh-breach-cut",
+      "editT": 18.639,
+      "duration": 0.22,
+      "intensityPx": 24,
+      "rotationDeg": 1.1,
+      "flashColor": "#ef4444"
+    }
+  ],
+  "visualModes": [
+    {
+      "startT": 15.06,
+      "endT": 18.58,
+      "mode": "blueprint",
+      "dissolveIn": 0.16,
+      "dissolveOut": 0.0
+    }
+  ],
+  "spotlights": [
+    {
+      "id": "spot-aspas-solo-b",
+      "startT": 6.57,
+      "endT": 7.97,
+      "fadeIn": 0.11,
+      "fadeOut": 0.11,
+      "dimLuma": 0.16,
+      "targetActor": "d5",
+      "radius": 0.082
+    },
+    {
+      "id": "spot-tuyz-harbor-a",
+      "startT": 8.058,
+      "endT": 10.054,
+      "fadeIn": 0.11,
+      "fadeOut": 0.11,
+      "dimLuma": 0.16,
+      "targetActor": "d2",
+      "radius": 0.07
+    }
+  ],
+  "subjectCallouts": [
+    {
+      "startT": 6.57,
+      "endT": 7.918,
+      "actor": "d5",
+      "label": "aspas"
+    },
+    {
+      "startT": 8.058,
+      "endT": 10.054,
+      "actor": "d2",
+      "label": "tuyz"
+    },
+    {
+      "startT": 10.174,
+      "endT": 11.97,
+      "actor": "d1",
+      "label": "Less"
+    },
+    {
+      "startT": 10.174,
+      "endT": 11.12,
+      "actor": "a1",
+      "label": "Derke"
+    },
+    {
+      "startT": 12.07,
+      "endT": 14.963,
+      "actor": "d2",
+      "label": "tuyz"
+    },
+    {
+      "startT": 21.038,
+      "endT": 22.94,
+      "actor": "d5",
+      "label": "aspas"
+    },
+    {
+      "startT": 22.04,
+      "endT": 27.44,
+      "actor": "a2",
+      "label": "Chronicle"
+    },
+    {
+      "startT": 22.04,
+      "endT": 27.44,
+      "actor": "a3",
+      "label": "Alfajer"
+    }
+  ],
+  "countBadges": [
+    {
+      "startT": 4.258,
+      "endT": 6.52,
+      "badges": [
+        {
+          "x": 0.835,
+          "y": 0.225,
+          "text": "4"
+        },
+        {
+          "x": 0.145,
+          "y": 0.395,
+          "text": "1"
+        },
+        {
+          "x": 0.875,
+          "y": 0.745,
+          "text": "5"
+        }
+      ]
+    }
+  ],
+  "blueprintOverlays": [
+    {
+      "id": "bp-default-diamond",
+      "kind": "diamondMarker",
+      "startT": 15.113,
+      "endT": 18.58,
+      "drawDuration": 0.12,
+      "points": [
+        [
+          0.848,
+          0.365
+        ]
+      ],
+      "color": "#ef4444"
+    },
+    {
+      "id": "bp-viper-mint-line",
+      "kind": "mintLine",
+      "startT": 15.19,
+      "endT": 18.58,
+      "drawDuration": 0.18,
+      "points": [
+        [
+          0.698,
+          0.364
+        ],
+        [
+          0.972,
+          0.368
+        ]
+      ],
+      "color": "#47f2a7",
+      "strokeWidthPx": 13,
+      "originDot": true
+    },
+    {
+      "id": "bp-harbor-blue-curve",
+      "kind": "blueCurve",
+      "startT": 15.53,
+      "endT": 18.58,
+      "drawDuration": 0.22,
+      "points": [
+        [
+          0.702,
+          0.352
+        ],
+        [
+          0.785,
+          0.382
+        ],
+        [
+          0.875,
+          0.378
+        ],
+        [
+          0.968,
+          0.358
+        ]
+      ],
+      "color": "#3b82f6",
+      "strokeWidthPx": 4.8,
+      "endBadgeIcon": "harbor_high_tide"
+    },
+    {
+      "id": "bp-fnc-arrow-1",
+      "kind": "redArrow",
+      "startT": 15.96,
+      "endT": 18.58,
+      "drawDuration": 0.16,
+      "points": [
+        [
+          0.772,
+          0.455
+        ],
+        [
+          0.776,
+          0.385
+        ],
+        [
+          0.78,
+          0.32
+        ]
+      ],
+      "color": "#ef4444"
+    },
+    {
+      "id": "bp-fnc-arrow-2",
+      "kind": "redArrow",
+      "startT": 16.06,
+      "endT": 18.58,
+      "drawDuration": 0.16,
+      "points": [
+        [
+          0.828,
+          0.455
+        ],
+        [
+          0.83,
+          0.395
+        ],
+        [
+          0.832,
+          0.338
+        ]
+      ],
+      "color": "#ef4444"
+    },
+    {
+      "id": "bp-fnc-arrow-3",
+      "kind": "redArrow",
+      "startT": 16.16,
+      "endT": 18.58,
+      "drawDuration": 0.16,
+      "points": [
+        [
+          0.868,
+          0.452
+        ],
+        [
+          0.87,
+          0.392
+        ],
+        [
+          0.868,
+          0.332
+        ]
+      ],
+      "color": "#ef4444"
+    },
+    {
+      "id": "bp-fnc-arrow-4",
+      "kind": "redArrow",
+      "startT": 16.26,
+      "endT": 18.58,
+      "drawDuration": 0.16,
+      "points": [
+        [
+          0.912,
+          0.448
+        ],
+        [
+          0.908,
+          0.382
+        ],
+        [
+          0.904,
+          0.318
+        ]
+      ],
+      "color": "#ef4444"
+    }
+  ],
+  "captions": [
+    {
+      "startT": 0.18,
+      "endT": 4.118,
+      "text": "Down *11\u20133, this brutal A-to-B pivot ignited Fnatic's comeback."
+    },
+    {
+      "startT": 4.258,
+      "endT": 7.918,
+      "text": "LOUD stack *four guns on A, leaving *aspas isolated on B."
+    },
+    {
+      "startT": 8.058,
+      "endT": 10.054,
+      "text": "*tuyz pockets his Harbor wall for a trap."
+    },
+    {
+      "startT": 10.174,
+      "endT": 14.963,
+      "text": "Less *one-taps Derke and walls A \u2014 then tuyz slams *High *Tide!"
+    },
+    {
+      "startT": 15.113,
+      "endT": 18.539,
+      "text": "No hesitation \u2014 Fnatic's four *breach straight through the wall,"
+    },
+    {
+      "startT": 18.639,
+      "endT": 20.878,
+      "text": "and *wipe *out all four A defenders in a crossfire!"
+    },
+    {
+      "startT": 21.038,
+      "endT": 26.486,
+      "text": "With aspas pinned at A, Chronicle and Alfajer sprint to *slam *B!"
+    }
+  ]
+}

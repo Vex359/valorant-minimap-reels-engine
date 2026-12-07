@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="2048" height="2048">
+  <defs>
+    <filter id="map-shadow" x="-8%" y="-8%" width="116%" height="116%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+    <pattern id="subtle-grid" width="50" height="50" patternUnits="userSpaceOnUse">
+      <path d="M 50 0 L 0 0 0 50" fill="none" stroke="#162430" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <!-- Dark tactical phone-optimized backdrop (PDF Page 4) -->
+  <rect width="1000" height="1000" fill="#091118"/>
+  <rect width="1000" height="1000" fill="url(#subtle-grid)" opacity="0.55"/>
+  <g id="map-shell" filter="url(#map-shadow)">
+    <polygon points="517,26 656,26 656,72 640,92 640,114 735,114 748,126 800,140 846,148 846,258 970,258 970,405 908,434 908,462 970,462 970,852 738,852 738,902 683,902 683,994 573,994 573,902 458,902 458,862 454,862 454,774 398,774 398,712 338,712 338,686 254,686 254,668 200,668 200,660 73,660 73,430 140,430 140,366 84,330 84,244 102,218 200,218 222,174 252,206 344,206 368,222 392,212 448,212 448,180 476,162 500,140 506,114 532,114 532,92 517,72" fill="#6c7278" stroke="#cfd6dc" stroke-width="3.2" stroke-linejoin="miter"/>
+  </g>
+  <g id="plant-zones">
+    <rect x="768" y="258" width="202" height="116" fill="#8e9172" fill-opacity="0.88"/>
+    <rect x="162" y="366" width="132" height="134" fill="#8e9172" fill-opacity="0.88"/>
+  </g>
+  <g id="solid-walls">
+    <polygon points="564,486 694,486 694,598 588,598 588,560 564,560" fill="#4b3f44" stroke="#cfd6dc" stroke-width="2.6" stroke-linejoin="miter"/>
+    <polygon points="694,382 792,382 792,486 694,486" fill="#4b3f44" stroke="#cfd6dc" stroke-width="2.6" stroke-linejoin="miter"/>
+    <polygon points="498,648 568,648 568,734 498,734" fill="#4b3f44" stroke="#cfd6dc" stroke-width="2.6" stroke-linejoin="miter"/>
+    <polygon points="200,294 392,294 392,348 224,348 224,372 200,372" fill="#4b3f44" stroke="#cfd6dc" stroke-width="2.6" stroke-linejoin="miter"/>
+    <polygon points="296,498 488,498 488,574 372,574 372,526 296,526" fill="#4b3f44" stroke="#cfd6dc" stroke-width="2.6" stroke-linejoin="miter"/>
+    <polygon points="216,526 296,526 296,574 216,574" fill="#4b3f44" stroke="#cfd6dc" stroke-width="2.6" stroke-linejoin="miter"/>
+    <polygon points="694,598 735,598 735,704 694,704" fill="#4b3f44" stroke="#cfd6dc" stroke-width="2.6" stroke-linejoin="miter"/>
+  </g>
+  <g id="containers">
+    <polygon points="692,242 802,242 802,258 708,258 708,366 692,366" fill="#5c646b" stroke="#cfd6dc" stroke-width="2.2"/>
+    <polyline points="708,282 970,282" fill="none" stroke="#b9c2c9" stroke-width="2.2"/>
+    <rect x="798" y="308" width="88" height="30" fill="#5f666c" stroke="#bcc5cc" stroke-width="1.9"/>
+    <rect x="852" y="338" width="24" height="14" fill="#5f666c" stroke="#bcc5cc" stroke-width="1.9"/>
+    <rect x="916" y="294" width="20" height="20" fill="#5f666c" stroke="#bcc5cc" stroke-width="1.9"/>
+    <rect x="932" y="352" width="38" height="18" fill="#5f666c" stroke="#bcc5cc" stroke-width="1.9"/>
+    <rect x="802" y="378" width="92" height="34" fill="#836165" stroke="#d2d8de" stroke-width="2.2"/>
+    <rect x="786" y="378" width="16" height="34" fill="#5f666c" stroke="#bcc5cc" stroke-width="1.9"/>
+    <rect x="894" y="378" width="16" height="34" fill="#5f666c" stroke="#bcc5cc" stroke-width="1.9"/>
+    <rect x="802" y="518" width="84" height="32" fill="#5f666c" stroke="#bcc5cc" stroke-width="1.9"/>
+    <rect x="698" y="490" width="42" height="106" fill="#836165" stroke="#d2d8de" stroke-width="2.2"/>
+    <rect x="735" y="602" width="78" height="58" fill="#836165" stroke="#d2d8de" stroke-width="2.2"/>
+    <rect x="800" y="696" width="94" height="18" fill="#5f666c" stroke="#bcc5cc" stroke-width="1.9"/>
+    <rect x="603" y="350" width="33" height="76" fill="#836165" stroke="#d2d8de" stroke-width="2.2"/>
+    <rect x="448" y="294" width="96" height="80" fill="#5f666c" stroke="#bcc5cc" stroke-width="1.9"/>
+    <rect x="494" y="302" width="18" height="310" fill="#588e8a" stroke="#cde4e1" stroke-width="2.4"/>
+    <rect x="322" y="420" width="126" height="30" fill="#836165" stroke="#d2d8de" stroke-width="2.2"/>
+    <polygon points="200,412 222,412 222,448 272,448 272,470 200,470" fill="#836165" stroke="#d2d8de" stroke-width="2.2"/>
+    <polygon points="118,535 166,535 166,554 146,554 146,614 118,614" fill="#836165" stroke="#d2d8de" stroke-width="2.2"/>
+    <rect x="218" y="602" width="148" height="32" fill="#5f666c" stroke="#bcc5cc" stroke-width="1.9"/>
+    <rect x="366" y="574" width="88" height="30" fill="#5f666c" stroke="#bcc5cc" stroke-width="1.9"/>
+    <rect x="402" y="676" width="50" height="94" fill="#5f666c" stroke="#bcc5cc" stroke-width="1.9"/>
+    <rect x="532" y="822" width="68" height="28" fill="#5f666c" stroke="#bcc5cc" stroke-width="1.9"/>
+    <rect x="655" y="822" width="68" height="28" fill="#5f666c" stroke="#bcc5cc" stroke-width="1.9"/>
+    <polyline points="538,114 538,182" fill="none" stroke="#b9c2c9" stroke-width="2.2"/>
+    <polyline points="640,114 640,182" fill="none" stroke="#b9c2c9" stroke-width="2.2"/>
+    <polyline points="604,754 604,852" fill="none" stroke="#b9c2c9" stroke-width="2.2"/>
+    <polyline points="654,754 654,852" fill="none" stroke="#b9c2c9" stroke-width="2.2"/>
+  </g>
+  <g id="ziplines">
+    <line x1="846" y1="338" x2="846" y2="518" stroke="#c88178" stroke-width="2.6" stroke-dasharray="6 4" opacity="0.85"/>
+  </g>
+  <g id="callouts">
+    <text x="942" y="340" text-anchor="middle" fill="#1e2226" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="800" font-size="44" opacity="0.88">A</text>
+    <text x="248" y="408" text-anchor="middle" fill="#1e2226" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="800" font-size="44" opacity="0.88">B</text>
+    <text x="562" y="445" text-anchor="middle" fill="#dde5ec" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="700" font-size="17" letter-spacing="1.4" opacity="0.48">MID</text>
+    <text x="438" y="265" text-anchor="middle" fill="#dde5ec" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="700" font-size="14" letter-spacing="1.4" opacity="0.48">KITCHEN</text>
+    <text x="292" y="656" text-anchor="middle" fill="#dde5ec" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="700" font-size="14" letter-spacing="1.4" opacity="0.48">B GREEN</text>
+    <text x="850" y="652" text-anchor="middle" fill="#dde5ec" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="700" font-size="14" letter-spacing="1.4" opacity="0.48">A MAIN</text>
+  </g>
+</svg>

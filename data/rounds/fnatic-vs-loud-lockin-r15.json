@@ -1,0 +1,785 @@
+{
+  "meta": {
+    "roundId": "fnatic-vs-loud-lockin-2023-icebox-r15",
+    "match": "FNATIC vs. LOUD",
+    "event": "VCT LOCK//IN 2023 Grand Final \u00b7 Map 5",
+    "mapId": "icebox",
+    "mapPatch": "6.02",
+    "roundNumber": 15,
+    "scoreBefore": "3\u201311",
+    "scoreAfter": "4\u201311",
+    "vodUrl": "https://www.youtube.com/watch?v=saF-ywllha4",
+    "vodTimecode": "11:43",
+    "decisionSummary": "Down 3-11 facing LOUD's zero-downtime double wall and 4-stack on A, Fnatic crash through High Tide together to win the site brawl, then rotate Chronicle and Alfajer all the way across spawn to plant free on B while aspas anchors A Screens."
+  },
+  "teams": {
+    "attacker": {
+      "name": "FNATIC",
+      "code": "FNC",
+      "color": "#ef5350"
+    },
+    "defender": {
+      "name": "LOUD",
+      "code": "LOUD",
+      "color": "#3dd9b6"
+    }
+  },
+  "tracks": [
+    {
+      "actor": "a1",
+      "player": "Derke",
+      "agent": "jett",
+      "team": "attacker",
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.875,
+          "y": 0.745,
+          "heading": -90,
+          "level": "ground"
+        },
+        {
+          "t": 8.0,
+          "x": 0.722,
+          "y": 0.625,
+          "heading": -90,
+          "level": "belt"
+        },
+        {
+          "t": 15.8,
+          "x": 0.722,
+          "y": 0.515,
+          "heading": -75,
+          "level": "belt"
+        }
+      ]
+    },
+    {
+      "actor": "a2",
+      "player": "Chronicle",
+      "agent": "sage",
+      "team": "attacker",
+      "featured": true,
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.882,
+          "y": 0.775,
+          "heading": -90,
+          "level": "ground"
+        },
+        {
+          "t": 11.0,
+          "x": 0.875,
+          "y": 0.688,
+          "heading": -95,
+          "level": "ground"
+        },
+        {
+          "t": 31.0,
+          "x": 0.858,
+          "y": 0.568,
+          "heading": -90,
+          "level": "ground"
+        },
+        {
+          "t": 38.0,
+          "x": 0.842,
+          "y": 0.445,
+          "heading": -90,
+          "level": "ground"
+        },
+        {
+          "t": 45.0,
+          "x": 0.822,
+          "y": 0.352,
+          "heading": -80,
+          "level": "ground"
+        },
+        {
+          "t": 54.0,
+          "x": 0.828,
+          "y": 0.425,
+          "heading": -65,
+          "level": "ground"
+        },
+        {
+          "t": 60.0,
+          "x": 0.828,
+          "y": 0.56,
+          "heading": 90,
+          "level": "ground"
+        },
+        {
+          "t": 69.0,
+          "x": 0.825,
+          "y": 0.775,
+          "heading": 180,
+          "level": "ground"
+        },
+        {
+          "t": 75.0,
+          "x": 0.63,
+          "y": 0.79,
+          "heading": 180,
+          "level": "ground"
+        },
+        {
+          "t": 80.0,
+          "x": 0.47,
+          "y": 0.79,
+          "heading": -135,
+          "level": "ground"
+        },
+        {
+          "t": 84.5,
+          "x": 0.375,
+          "y": 0.655,
+          "heading": -150,
+          "level": "ground"
+        },
+        {
+          "t": 87.5,
+          "x": 0.215,
+          "y": 0.505,
+          "heading": -85,
+          "level": "ground"
+        },
+        {
+          "t": 89.8,
+          "x": 0.228,
+          "y": 0.432,
+          "heading": -30,
+          "level": "ground"
+        },
+        {
+          "t": 94.0,
+          "x": 0.185,
+          "y": 0.435,
+          "heading": 0,
+          "level": "ground"
+        }
+      ]
+    },
+    {
+      "actor": "a3",
+      "player": "Alfajer",
+      "agent": "killjoy",
+      "team": "attacker",
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.818,
+          "y": 0.76,
+          "heading": -90,
+          "level": "ground"
+        },
+        {
+          "t": 11.0,
+          "x": 0.812,
+          "y": 0.665,
+          "heading": -90,
+          "level": "ground"
+        },
+        {
+          "t": 31.0,
+          "x": 0.805,
+          "y": 0.562,
+          "heading": -88,
+          "level": "ground"
+        },
+        {
+          "t": 39.0,
+          "x": 0.79,
+          "y": 0.43,
+          "heading": -75,
+          "level": "ground"
+        },
+        {
+          "t": 48.0,
+          "x": 0.872,
+          "y": 0.34,
+          "heading": -45,
+          "level": "ground"
+        },
+        {
+          "t": 54.0,
+          "x": 0.865,
+          "y": 0.438,
+          "heading": -70,
+          "level": "ground"
+        },
+        {
+          "t": 60.0,
+          "x": 0.855,
+          "y": 0.585,
+          "heading": 95,
+          "level": "ground"
+        },
+        {
+          "t": 69.0,
+          "x": 0.79,
+          "y": 0.785,
+          "heading": 180,
+          "level": "ground"
+        },
+        {
+          "t": 75.0,
+          "x": 0.595,
+          "y": 0.79,
+          "heading": 180,
+          "level": "ground"
+        },
+        {
+          "t": 80.5,
+          "x": 0.462,
+          "y": 0.745,
+          "heading": -130,
+          "level": "ground"
+        },
+        {
+          "t": 85.0,
+          "x": 0.355,
+          "y": 0.652,
+          "heading": -145,
+          "level": "ground"
+        },
+        {
+          "t": 89.8,
+          "x": 0.272,
+          "y": 0.468,
+          "heading": -25,
+          "level": "ground"
+        },
+        {
+          "t": 94.0,
+          "x": 0.278,
+          "y": 0.442,
+          "heading": -15,
+          "level": "ground"
+        }
+      ]
+    },
+    {
+      "actor": "a4",
+      "player": "Boaster",
+      "agent": "viper",
+      "team": "attacker",
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.785,
+          "y": 0.745,
+          "heading": -90,
+          "level": "ground"
+        },
+        {
+          "t": 11.0,
+          "x": 0.892,
+          "y": 0.61,
+          "heading": -90,
+          "level": "ground"
+        },
+        {
+          "t": 31.0,
+          "x": 0.898,
+          "y": 0.555,
+          "heading": -90,
+          "level": "ground"
+        },
+        {
+          "t": 39.0,
+          "x": 0.902,
+          "y": 0.425,
+          "heading": -90,
+          "level": "ground"
+        },
+        {
+          "t": 45.5,
+          "x": 0.91,
+          "y": 0.335,
+          "heading": -110,
+          "level": "ground"
+        }
+      ]
+    },
+    {
+      "actor": "a5",
+      "player": "Leo",
+      "agent": "sova",
+      "team": "attacker",
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.935,
+          "y": 0.72,
+          "heading": -90,
+          "level": "ground"
+        },
+        {
+          "t": 11.0,
+          "x": 0.932,
+          "y": 0.652,
+          "heading": -95,
+          "level": "ground"
+        },
+        {
+          "t": 31.0,
+          "x": 0.935,
+          "y": 0.562,
+          "heading": -95,
+          "level": "ground"
+        },
+        {
+          "t": 40.0,
+          "x": 0.938,
+          "y": 0.435,
+          "heading": -95,
+          "level": "ground"
+        },
+        {
+          "t": 48.5,
+          "x": 0.922,
+          "y": 0.358,
+          "heading": -120,
+          "level": "ground"
+        }
+      ]
+    },
+    {
+      "actor": "d1",
+      "player": "Less",
+      "agent": "viper",
+      "team": "defender",
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.808,
+          "y": 0.435,
+          "heading": 105,
+          "level": "pipes"
+        },
+        {
+          "t": 15.8,
+          "x": 0.798,
+          "y": 0.432,
+          "heading": 115,
+          "level": "pipes"
+        },
+        {
+          "t": 20.0,
+          "x": 0.84,
+          "y": 0.348,
+          "heading": 90,
+          "level": "ground"
+        },
+        {
+          "t": 31.0,
+          "x": 0.838,
+          "y": 0.342,
+          "heading": 90,
+          "level": "ground"
+        },
+        {
+          "t": 43.2,
+          "x": 0.835,
+          "y": 0.332,
+          "heading": 95,
+          "level": "ground"
+        }
+      ]
+    },
+    {
+      "actor": "d2",
+      "player": "tuyz",
+      "agent": "harbor",
+      "team": "defender",
+      "featured": true,
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.738,
+          "y": 0.292,
+          "heading": 95,
+          "level": "rafters"
+        },
+        {
+          "t": 16.0,
+          "x": 0.742,
+          "y": 0.298,
+          "heading": 85,
+          "level": "rafters"
+        },
+        {
+          "t": 31.0,
+          "x": 0.735,
+          "y": 0.295,
+          "heading": 75,
+          "level": "rafters"
+        },
+        {
+          "t": 45.8,
+          "x": 0.758,
+          "y": 0.312,
+          "heading": 65,
+          "level": "rafters"
+        }
+      ]
+    },
+    {
+      "actor": "d3",
+      "player": "saadhak",
+      "agent": "killjoy",
+      "team": "defender",
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.918,
+          "y": 0.278,
+          "heading": 110,
+          "level": "ground"
+        },
+        {
+          "t": 31.0,
+          "x": 0.922,
+          "y": 0.282,
+          "heading": 100,
+          "level": "ground"
+        },
+        {
+          "t": 48.8,
+          "x": 0.902,
+          "y": 0.295,
+          "heading": 115,
+          "level": "ground"
+        }
+      ]
+    },
+    {
+      "actor": "d4",
+      "player": "cauanzin",
+      "agent": "skye",
+      "team": "defender",
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.852,
+          "y": 0.278,
+          "heading": 90,
+          "level": "rafters"
+        },
+        {
+          "t": 16.0,
+          "x": 0.848,
+          "y": 0.392,
+          "heading": 90,
+          "level": "nest"
+        },
+        {
+          "t": 31.0,
+          "x": 0.858,
+          "y": 0.292,
+          "heading": 95,
+          "level": "rafters"
+        },
+        {
+          "t": 53.5,
+          "x": 0.882,
+          "y": 0.318,
+          "heading": 110,
+          "level": "ground"
+        }
+      ]
+    },
+    {
+      "actor": "d5",
+      "player": "aspas",
+      "agent": "jett",
+      "team": "defender",
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.145,
+          "y": 0.495,
+          "heading": 85,
+          "level": "yellow"
+        },
+        {
+          "t": 14.0,
+          "x": 0.165,
+          "y": 0.445,
+          "heading": 65,
+          "level": "ground"
+        },
+        {
+          "t": 22.0,
+          "x": 0.355,
+          "y": 0.255,
+          "heading": 10,
+          "level": "ground"
+        },
+        {
+          "t": 32.0,
+          "x": 0.625,
+          "y": 0.195,
+          "heading": 25,
+          "level": "ground"
+        },
+        {
+          "t": 46.0,
+          "x": 0.775,
+          "y": 0.195,
+          "heading": 75,
+          "level": "ground"
+        },
+        {
+          "t": 60.0,
+          "x": 0.825,
+          "y": 0.215,
+          "heading": 95,
+          "level": "ground"
+        },
+        {
+          "t": 78.0,
+          "x": 0.815,
+          "y": 0.218,
+          "heading": 105,
+          "level": "ground"
+        },
+        {
+          "t": 88.0,
+          "x": 0.695,
+          "y": 0.165,
+          "heading": 175,
+          "level": "ground"
+        },
+        {
+          "t": 94.0,
+          "x": 0.565,
+          "y": 0.165,
+          "heading": 170,
+          "level": "ground"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "spike-start",
+      "t": 0.0,
+      "kind": "spikeCarry",
+      "actor": "a2",
+      "x": 0.882,
+      "y": 0.775
+    },
+    {
+      "id": "boaster-b-lurk-wall",
+      "t": 0.0,
+      "endT": 95.0,
+      "kind": "wallOn",
+      "actor": "a4",
+      "team": "attacker",
+      "ability": "toxic_screen",
+      "x": 0.442,
+      "y": 0.758,
+      "x2": 0.132,
+      "y2": 0.398,
+      "color": "#ef5350"
+    },
+    {
+      "id": "saadhak-mid-turret",
+      "t": 0.0,
+      "endT": 48.8,
+      "kind": "turretOn",
+      "actor": "d3",
+      "team": "defender",
+      "abilityIcon": "killjoy_turret",
+      "x": 0.448,
+      "y": 0.312,
+      "color": "#3dd9b6"
+    },
+    {
+      "id": "derke-opening-burst",
+      "t": 14.8,
+      "kind": "gunfire",
+      "actor": "a1",
+      "targetActor": "d1",
+      "weapon": "vandal",
+      "shots": 2,
+      "x": 0.722,
+      "y": 0.52
+    },
+    {
+      "id": "less-kills-derke",
+      "t": 15.8,
+      "kind": "kill",
+      "actor": "d1",
+      "victim": "a1",
+      "headshot": true,
+      "shots": 1,
+      "x": 0.722,
+      "y": 0.515
+    },
+    {
+      "id": "less-viper-wall-a",
+      "t": 16.4,
+      "endT": 30.6,
+      "kind": "wallOn",
+      "actor": "d1",
+      "team": "defender",
+      "ability": "toxic_screen",
+      "x": 0.698,
+      "y": 0.362,
+      "x2": 0.968,
+      "y2": 0.376,
+      "color": "#34d399"
+    },
+    {
+      "id": "tuyz-harbor-wall-a",
+      "t": 31.0,
+      "endT": 47.0,
+      "kind": "wallOn",
+      "actor": "d2",
+      "team": "defender",
+      "ability": "high_tide",
+      "x": 0.702,
+      "y": 0.368,
+      "x2": 0.968,
+      "y2": 0.372,
+      "color": "#38bdf8"
+    },
+    {
+      "id": "boaster-orb-screens",
+      "t": 36.5,
+      "endT": 50.0,
+      "kind": "smokeOn",
+      "actor": "a4",
+      "team": "attacker",
+      "abilityIcon": "viper_poison_cloud",
+      "x": 0.892,
+      "y": 0.268,
+      "radius": 0.044,
+      "color": "#ef5350"
+    },
+    {
+      "id": "leo-recon-a",
+      "t": 37.2,
+      "endT": 43.0,
+      "kind": "reconOn",
+      "actor": "a5",
+      "team": "attacker",
+      "x": 0.848,
+      "y": 0.308,
+      "radius": 0.095,
+      "color": "#f87171"
+    },
+    {
+      "id": "breach-spray-alfajer",
+      "t": 40.5,
+      "kind": "gunfire",
+      "actor": "a3",
+      "targetActor": "d2",
+      "weapon": "vandal",
+      "shots": 4,
+      "x": 0.79,
+      "y": 0.43
+    },
+    {
+      "id": "breach-spray-less",
+      "t": 41.4,
+      "kind": "gunfire",
+      "actor": "d1",
+      "targetActor": "a2",
+      "weapon": "phantom",
+      "shots": 3,
+      "x": 0.835,
+      "y": 0.335
+    },
+    {
+      "id": "kill-less",
+      "t": 42.8,
+      "kind": "kill",
+      "actor": "a2",
+      "victim": "d1",
+      "headshot": true,
+      "shots": 2,
+      "x": 0.835,
+      "y": 0.332
+    },
+    {
+      "id": "kill-boaster",
+      "t": 44.8,
+      "kind": "kill",
+      "actor": "d3",
+      "victim": "a4",
+      "headshot": false,
+      "shots": 3,
+      "x": 0.91,
+      "y": 0.335
+    },
+    {
+      "id": "kill-tuyz",
+      "t": 46.2,
+      "kind": "kill",
+      "actor": "a3",
+      "victim": "d2",
+      "headshot": true,
+      "shots": 2,
+      "x": 0.758,
+      "y": 0.312
+    },
+    {
+      "id": "kill-leo",
+      "t": 48.2,
+      "kind": "kill",
+      "actor": "d4",
+      "victim": "a5",
+      "headshot": false,
+      "shots": 3,
+      "x": 0.922,
+      "y": 0.358
+    },
+    {
+      "id": "kill-saadhak",
+      "t": 50.0,
+      "kind": "kill",
+      "actor": "a2",
+      "victim": "d3",
+      "headshot": true,
+      "shots": 2,
+      "x": 0.902,
+      "y": 0.295
+    },
+    {
+      "id": "kill-cauanzin",
+      "t": 53.2,
+      "kind": "kill",
+      "actor": "a3",
+      "victim": "d4",
+      "headshot": true,
+      "shots": 2,
+      "x": 0.882,
+      "y": 0.318
+    },
+    {
+      "id": "aspas-op-suppression",
+      "t": 58.5,
+      "kind": "gunfire",
+      "actor": "d5",
+      "x": 0.825,
+      "y": 0.215,
+      "x2": 0.83,
+      "y2": 0.495,
+      "weapon": "vandal",
+      "shots": 1
+    },
+    {
+      "id": "chronicle-plants-b",
+      "t": 89.8,
+      "kind": "spikePlant",
+      "actor": "a2",
+      "x": 0.228,
+      "y": 0.432
+    }
+  ]
+}

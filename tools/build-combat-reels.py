@@ -1,0 +1,947 @@
+"""
+Builds frame-synced high-intensity combat reels + 48kHz stereo audio:
+- Urgent Kokoro-82M esports voiceover (am_fenrir @ 1.15x speed, tight cuts)
+- 140 BPM Dark Phrygian Cyberpunk / VCT Battle Music (punchy kick, distorted snare,
+  16th hi-hats, stereo detuned Reese sawtooth bass, tension stabs, sidechain-ducked under VO)
+- Violent Rifle Gunfire Audio (Vandal heavy cracks, Phantom rapid bursts, visceral headshot
+  helmet-crunch + sub-bass impact, spatial L/R panning — ZERO chimes or peaceful bells)
+- Whip-zoom air rips, pressurized wall slams, and heavy mechanical Spike slam
+- Exact frame-locked JSON timelines for both `FnaticLoudPilot` and `TeachingAFakeIntoB`.
+"""
+import json
+import os
+from pathlib import Path
+import numpy as np
+from scipy import signal
+from scipy.io import wavfile
+from kokoro_onnx import Kokoro
+
+ROOT = Path(__file__).resolve().parent.parent
+AUDIO_DIR = ROOT / "public" / "audio"
+ROUNDS_DIR = ROOT / "data" / "rounds"
+REELS_DIR = ROOT / "data" / "reels"
+AUDIO_DIR.mkdir(parents=True, exist_ok=True)
+ROUNDS_DIR.mkdir(parents=True, exist_ok=True)
+REELS_DIR.mkdir(parents=True, exist_ok=True)
+
+HOME = Path(os.environ.get("FACELESS_HOME", Path.home() / ".faceless-shorts"))
+KDIR = HOME / "kokoro"
+SR = 48000
+KOKORO_SR = 24000
+
+
+def upsample_24k_to_48k(x: np.ndarray) -> np.ndarray:
+    return signal.resample_poly(x, 2, 1)
+
+
+def trim_silence(x: np.ndarray, sr: int, thr: float = 0.01) -> np.ndarray:
+    idx = np.where(np.abs(x) > thr)[0]
+    if not len(idx):
+        return x
+    a = max(0, idx[0] - int(0.010 * sr))
+    b = min(len(x), idx[-1] + int(0.025 * sr))
+    return x[a:b]
+
+
+def butter_filter(x: np.ndarray, btype: str, cutoff, order: int = 3) -> np.ndarray:
+    nyq = SR * 0.5
+    norm = [c / nyq for c in cutoff] if isinstance(cutoff, (list, tuple)) else cutoff / nyq
+    b, a = signal.butter(order, norm, btype=btype)
+    return signal.lfilter(b, a, x)
+
+
+def stereo_pan(mono: np.ndarray, pan: float) -> np.ndarray:
+    """pan in [-1..1]: -1 = full left, 0 = center, +1 = full right"""
+    p = np.clip(pan, -0.85, 0.85)
+    angle = (p + 1.0) * (np.pi / 4.0)
+    left = mono * np.cos(angle)
+    right = mono * np.sin(angle)
+    return np.stack([left, right], axis=1)
+
+
+def mix_stereo(buf: np.ndarray, clip_st: np.ndarray, at_sec: float) -> None:
+    start = max(0, int(round(at_sec * SR)))
+    end = min(len(buf), start + len(clip_st))
+    if end > start:
+        buf[start:end] += clip_st[: end - start]
+
+
+# ==============================================================================
+# VIOLENT GUNFIRE & HARD TACTICAL COMBAT SFX (ZERO CHIMES / BELLS!)
+# ==============================================================================
+
+def make_vandal_shot(rng: np.random.Generator, pan: float = 0.0, heavy: bool = True) -> np.ndarray:
+    dur = 0.24
+    n = int(dur * SR)
+    t = np.linspace(0, dur, n, endpoint=False)
+
+    # 1. Supersonic 2.5ms ballistic crack
+    crack_noise = butter_filter(rng.normal(0, 1, n), "bandpass", [2200, 9500], order=2)
+    crack_env = np.exp(-t * 520.0)
+    crack = np.tanh(crack_noise * crack_env * 6.5) * 0.95
+
+    # 2. Heavy chamber punch (185 Hz -> 52 Hz)
+    f_punch = 52.0 + 145.0 * np.exp(-t * 95.0)
+    punch_phase = 2 * np.pi * np.cumsum(f_punch) / SR
+    punch = np.sin(punch_phase) * np.exp(-t * 36.0) * (0.95 if heavy else 0.72)
+
+    # 3. Saturated mid-range gunpowder blast (280 - 2400 Hz)
+    blast_noise = butter_filter(rng.normal(0, 1, n), "bandpass", [260, 2600], order=2)
+    blast_env = np.exp(-t * 28.0) * np.minimum(1.0, t / 0.0012)
+    blast = np.tanh(blast_noise * blast_env * 4.2) * 0.82
+
+    # 4. Tight industrial corridor slap tail
+    tail_noise = butter_filter(rng.normal(0, 1, n), "bandpass", [500, 3200], order=2)
+    tail = tail_noise * np.exp(-t * 14.5) * 0.22
+
+    mono = np.tanh((crack + punch + blast + tail) * 1.35) * 0.56
+    return stereo_pan(mono, pan)
+
+
+def make_phantom_shot(rng: np.random.Generator, pan: float = 0.0) -> np.ndarray:
+    dur = 0.16
+    n = int(dur * SR)
+    t = np.linspace(0, dur, n, endpoint=False)
+
+    bolt = butter_filter(rng.normal(0, 1, n), "bandpass", [2600, 8200], order=2) * np.exp(-t * 420.0)
+    thump_f = 62.0 + 150.0 * np.exp(-t * 120.0)
+    thump = np.sin(2 * np.pi * np.cumsum(thump_f) / SR) * np.exp(-t * 48.0)
+    body = butter_filter(rng.normal(0, 1, n), "bandpass", [320, 2100], order=2) * np.exp(-t * 38.0)
+
+    mono = np.tanh((bolt * 2.2 + thump * 0.9 + body * 1.8) * 1.3) * 0.44
+    return stereo_pan(mono, pan)
+
+
+def make_headshot_crunch(rng: np.random.Generator, pan: float = 0.0) -> np.ndarray:
+    """Visceral armor/helmet shatter crunch + sub-bass kill impact — ZERO musical chimes!"""
+    dur = 0.22
+    n = int(dur * SR)
+    t = np.linspace(0, dur, n, endpoint=False)
+
+    # Gritty metallic crunch burst
+    crunch_raw = butter_filter(rng.normal(0, 1, n), "bandpass", [1350, 5600], order=3)
+    # Double-transient shatter (0ms + 14ms)
+    env = np.exp(-t * 85.0) + 0.7 * np.where(t > 0.014, np.exp(-np.maximum(0, t - 0.014) * 75.0), 0.0)
+    crunch = np.tanh(crunch_raw * env * 5.0) * 0.72
+
+    # Chest-thumping sub-bass kill drop (110 -> 36 Hz)
+    sub_f = 36.0 + 82.0 * np.exp(-t * 42.0)
+    sub = np.sin(2 * np.pi * np.cumsum(sub_f) / SR) * np.exp(-t * 16.0) * 0.88
+
+    mono = np.tanh((crunch + sub) * 1.25) * 0.55
+    return stereo_pan(mono, pan)
+
+
+def make_whip_whoosh(rng: np.random.Generator) -> np.ndarray:
+    """Snappy 0.13s aggressive camera whip-zoom air rip"""
+    dur = 0.14
+    n = int(dur * SR)
+    t = np.linspace(0, dur, n, endpoint=False)
+    noise = butter_filter(rng.normal(0, 1, n), "bandpass", [180, 1900], order=2)
+    sweep = np.sin(2 * np.pi * np.cumsum(np.linspace(260, 68, n)) / SR)
+    env = np.sin(np.pi * (t / dur)) ** 1.3
+    mono = np.tanh((noise * 1.4 + sweep * 0.75) * env * 1.8) * 0.34
+    # Slight stereo movement L -> R
+    left = mono * np.linspace(1.1, 0.7, n)
+    right = mono * np.linspace(0.7, 1.1, n)
+    return np.stack([left, right], axis=1)
+
+
+def make_wall_slam(rng: np.random.Generator) -> np.ndarray:
+    """Heavy industrial gas/hydro wall slam"""
+    dur = 0.28
+    n = int(dur * SR)
+    t = np.linspace(0, dur, n, endpoint=False)
+    thud = np.sin(2 * np.pi * np.cumsum(45 + 95 * np.exp(-t * 35)) / SR) * np.exp(-t * 13)
+    hiss = butter_filter(rng.normal(0, 1, n), "bandpass", [380, 3800], order=2) * np.exp(-t * 11)
+    mono = np.tanh((thud * 1.1 + hiss * 1.2) * 1.4) * 0.38
+    return stereo_pan(mono, 0.15)
+
+
+def make_spike_slam(rng: np.random.Generator) -> np.ndarray:
+    """Heavy mechanical hydraulic lock + sub-bass ground slam (NO bells or chimes!)"""
+    dur = 0.42
+    n = int(dur * SR)
+    t = np.linspace(0, dur, n, endpoint=False)
+    clank = butter_filter(rng.normal(0, 1, n), "bandpass", [800, 4200], order=3) * np.exp(-t * 55.0)
+    lock2 = np.where(
+        t > 0.08,
+        butter_filter(rng.normal(0, 1, n), "bandpass", [500, 2600], order=2)
+        * np.exp(-np.maximum(0, t - 0.08) * 45.0),
+        0.0,
+    )
+    sub = np.sin(2 * np.pi * np.cumsum(34 + 90 * np.exp(-t * 28)) / SR) * np.exp(-t * 8.5)
+    grit = np.tanh(np.sin(2 * np.pi * 68 * t) * 3.0) * np.exp(-t * 10.0) * 0.4
+    mono = np.tanh((clank * 2.4 + lock2 * 1.8 + sub * 1.2 + grit) * 1.3) * 0.54
+    return stereo_pan(mono, -0.15)
+
+
+# ==============================================================================
+# 140 BPM DARK CYBERPUNK / VCT BATTLE MUSIC GENERATOR
+# ==============================================================================
+
+def make_battle_music(total_dur: float, rng: np.random.Generator) -> np.ndarray:
+    """
+    140 BPM aggressive D-Phrygian tactical battle beat:
+    - Punchy saturated industrial kicks
+    - Tight distorted snare cracks on 2 & 4
+    - Driving 16th-note metallic hi-hats
+    - Stereo detuned Reese / acid sawtooth bassline (D1 - D1 - Eb1 - F1 - D1 - C1)
+    - Dark minor-second tension stabs
+    """
+    n_total = int(np.ceil((total_dur + 1.0) * SR))
+    music = np.zeros((n_total, 2), dtype=np.float64)
+
+    bpm = 140.0
+    beat_s = 60.0 / bpm          # 0.42857s
+    step_s = beat_s / 4.0        # 16th note = 0.10714s
+    n_steps = int(total_dur / step_s) + 4
+
+    # Pre-build drum one-shots
+    # Kick (0.20s)
+    kn = int(0.20 * SR)
+    kt = np.linspace(0, 0.20, kn, endpoint=False)
+    kf = 46.0 + 125.0 * np.exp(-kt * 62.0)
+    kick_mono = np.tanh(np.sin(2 * np.pi * np.cumsum(kf) / SR) * np.exp(-kt * 16.0) * 1.9) * 0.85
+    kick_click = butter_filter(rng.normal(0, 1, kn), "bandpass", [1500, 5500], order=2) * np.exp(-kt * 260.0) * 0.45
+    kick_st = stereo_pan(kick_mono + kick_click, 0.0)
+
+    # Snare (0.17s)
+    sn = int(0.17 * SR)
+    st_t = np.linspace(0, 0.17, sn, endpoint=False)
+    sn_body = np.sin(2 * np.pi * np.cumsum(165 + 90 * np.exp(-st_t * 70)) / SR) * np.exp(-st_t * 28.0)
+    sn_snap = butter_filter(rng.normal(0, 1, sn), "bandpass", [1100, 8500], order=2) * np.exp(-st_t * 24.0)
+    snare_st = stereo_pan(np.tanh((sn_body * 0.9 + sn_snap * 1.8) * 1.5) * 0.68, 0.0)
+
+    # Closed & accent 16th hi-hats
+    hn = int(0.055 * SR)
+    ht = np.linspace(0, 0.055, hn, endpoint=False)
+    hat_raw = butter_filter(rng.normal(0, 1, hn), "highpass", 6800, order=3)
+    hat_closed = stereo_pan(hat_raw * np.exp(-ht * 95.0) * 0.24, 0.22)
+    hat_accent = stereo_pan(hat_raw * np.exp(-ht * 55.0) * 0.38, -0.22)
+
+    # 16-step (1 bar) industrial combat drum pattern:
+    # Kick on 0, 3, 6, 10 (syncopated Valorant hype trap/industrial groove)
+    # Snare on 4, 12
+    kick_steps = {0, 3, 6, 10, 14}
+    snare_steps = {4, 12}
+
+    # Phrygian bass sequence per 16th step (Hz): D1=36.71, Eb1=38.89, F1=43.65, G1=49.00, C1=32.70
+    bass_riff = [
+        36.71, 36.71, 73.42, 36.71,
+        38.89, 36.71, 43.65, 36.71,
+        36.71, 36.71, 73.42, 49.00,
+        43.65, 38.89, 32.70, 36.71,
+    ]
+
+    for step in range(n_steps):
+        t0 = step * step_s
+        s16 = step % 16
+
+        if s16 in kick_steps:
+            mix_stereo(music, kick_st, t0)
+        if s16 in snare_steps:
+            mix_stereo(music, snare_st, t0)
+
+        mix_stereo(music, hat_accent if (s16 % 2 == 0) else hat_closed, t0)
+
+        # Gritty stereo detuned sawtooth bass note per 16th step
+        bn = int(step_s * 1.05 * SR)
+        bt = np.linspace(0, step_s * 1.05, bn, endpoint=False)
+        f0 = bass_riff[s16]
+        # Sawtooth + octave grit detuned L/R
+        saw_l = 2.0 * ((bt * f0 * 0.994) % 1.0) - 1.0 + 0.5 * (2.0 * ((bt * f0 * 2.004) % 1.0) - 1.0)
+        saw_r = 2.0 * ((bt * f0 * 1.006) % 1.0) - 1.0 + 0.5 * (2.0 * ((bt * f0 * 1.996) % 1.0) - 1.0)
+        b_env = np.minimum(1.0, bt / 0.006) * np.exp(-bt * 9.5)
+        bass_l = np.tanh(butter_filter(saw_l, "lowpass", 420, order=2) * 2.6) * b_env * 0.42
+        bass_r = np.tanh(butter_filter(saw_r, "lowpass", 420, order=2) * 2.6) * b_env * 0.42
+        mix_stereo(music, np.stack([bass_l, bass_r], axis=1), t0)
+
+        # Dark minor-second brassy tension stab every bar downbeat (step % 16 == 0)
+        if s16 == 0:
+            stn = int(0.32 * SR)
+            stt = np.linspace(0, 0.32, stn, endpoint=False)
+            # D3 (146.83 Hz) + Eb3 (155.56 Hz) + A3 (220 Hz) dark Phrygian stab
+            stab_l = (
+                (2.0 * ((stt * 146.83) % 1.0) - 1.0)
+                + 0.75 * (2.0 * ((stt * 155.56) % 1.0) - 1.0)
+            )
+            stab_r = (
+                (2.0 * ((stt * 147.4) % 1.0) - 1.0)
+                + 0.75 * (2.0 * ((stt * 220.0) % 1.0) - 1.0)
+            )
+            st_env = np.minimum(1.0, stt / 0.008) * np.exp(-stt * 7.5)
+            stab_l = np.tanh(butter_filter(stab_l, "bandpass", [140, 1800], order=2) * 2.2) * st_env * 0.22
+            stab_r = np.tanh(butter_filter(stab_r, "bandpass", [140, 1800], order=2) * 2.2) * st_env * 0.22
+            mix_stereo(music, np.stack([stab_l, stab_r], axis=1), t0)
+
+    out = music[: int(round(total_dur * SR))]
+    n_out = len(out)
+    t_all = np.linspace(0, total_dur, n_out, endpoint=False)
+    fade = np.minimum(1.0, t_all / 0.12) * np.minimum(1.0, np.maximum(0.0, (total_dur - t_all) / 0.55))
+    return out * fade[:, None]
+
+
+def round_time_to_edit_time(target_rt: float, remap: list[dict]) -> float | None:
+    for i in range(len(remap) - 1):
+        a, b = remap[i], remap[i + 1]
+        lo, hi = min(a["roundT"], b["roundT"]), max(a["roundT"], b["roundT"])
+        if lo <= target_rt <= hi:
+            span = b["roundT"] - a["roundT"]
+            if abs(span) < 1e-6:
+                return a["editT"]
+            alpha = (target_rt - a["roundT"]) / span
+            return a["editT"] + alpha * (b["editT"] - a["editT"])
+    return None
+
+
+def synthesize_vo_segments(kokoro: Kokoro, segments: list[dict], lead: float = 0.22) -> tuple[np.ndarray, np.ndarray, list[dict]]:
+    chunks = [np.zeros(int(lead * SR), dtype=np.float64)]
+    cur_t = lead
+    captions = []
+
+    for seg in segments:
+        raw24, _ = kokoro.create(seg["tts"], voice="am_fenrir", speed=1.16, lang="en-us")
+        trimmed24 = trim_silence(np.asarray(raw24, dtype=np.float64), KOKORO_SR)
+        up48 = upsample_24k_to_48k(trimmed24)
+        dur = len(up48) / SR
+        st = round(cur_t, 3)
+        en = round(cur_t + dur, 3)
+        captions.append({"startT": st, "endT": en, "text": seg["caption"]})
+        chunks.append(up48)
+        gap_n = int(seg["gap"] * SR)
+        chunks.append(np.zeros(gap_n, dtype=np.float64))
+        cur_t += dur + seg["gap"]
+
+    vo_mono = np.concatenate(chunks)
+    # Crisp esports broadcast EQ boost around 2.5kHz + gentle compression
+    vo_eq = vo_mono + butter_filter(vo_mono, "bandpass", [1800, 4800], order=2) * 0.35
+    vo_comp = np.tanh(vo_eq * 1.45)
+    peak = np.max(np.abs(vo_comp)) or 1.0
+    vo_comp = vo_comp / peak * 0.78
+
+    # Build smooth voice activity envelope for sidechain ducking of battle music
+    abs_env = np.abs(vo_comp)
+    win = int(0.06 * SR)
+    smooth_env = np.convolve(abs_env, np.ones(win) / win, mode="same")
+    smooth_env = np.clip(smooth_env / (np.max(smooth_env) * 0.35 + 1e-6), 0.0, 1.0)
+
+    return vo_comp, smooth_env, captions
+
+
+def render_combat_mix(
+    name: str,
+    vo_mono: np.ndarray,
+    vo_env: np.ndarray,
+    round_data: dict,
+    reel_data: dict,
+) -> None:
+    rng = np.random.default_rng(1337)
+    total_dur = len(vo_mono) / SR
+    mix = np.zeros((len(vo_mono), 2), dtype=np.float64)
+
+    # 1. Center voiceover cleanly across L/R
+    mix[:, 0] += vo_mono
+    mix[:, 1] += vo_mono
+
+    # 2. 140 BPM Battle Music sidechain-ducked under VO (pumps louder in combat gaps!)
+    music = make_battle_music(total_dur, rng)[: len(vo_mono)]
+    if len(music) < len(vo_mono):
+        music = np.pad(music, ((0, len(vo_mono) - len(music)), (0, 0)))
+    duck_gain = 0.56 - 0.31 * vo_env  # 0.25 under active voice, 0.56 in action pauses!
+    mix += music * duck_gain[:, None]
+
+    remap = reel_data["timeRemap"]
+    track_map = {tr["actor"]: tr for tr in round_data["tracks"]}
+
+    # 3. Camera Whip-Zoom air-rip SFX on every fast zoom/pan
+    for cam in reel_data["camera"][1:]:
+        dur = cam.get("transitionDuration", 0.13)
+        mix_stereo(mix, make_whip_whoosh(rng), max(0.0, cam["editT"] - dur * 0.8))
+
+    # 4. Exact Frame-Synced Gunfire, Headshot Crunches, Wall Slams, and Spike Slams!
+    for ev in round_data["events"]:
+        et = round_time_to_edit_time(ev["t"], remap)
+        if et is None or et < 0.05:
+            continue
+
+        kind = ev["kind"]
+        pan = (ev.get("x", 0.5) - 0.5) * 1.35
+
+        if kind == "wallOn" and ev["t"] > 1.0:
+            mix_stereo(mix, make_wall_slam(rng), et)
+
+        elif kind == "gunfire":
+            count = ev.get("shots", 4)
+            weapon = ev.get("weapon", "phantom")
+            spacing = 0.082
+            for i in range(count):
+                shot_st = (
+                    make_vandal_shot(rng, pan=pan, heavy=False)
+                    if weapon == "vandal"
+                    else make_phantom_shot(rng, pan=pan)
+                )
+                mix_stereo(mix, shot_st, et + i * spacing)
+
+        elif kind == "kill":
+            headshot = ev.get("headshot", True)
+            count = ev.get("shots", 1 if headshot else 3)
+            spacing = 0.075
+            shooter_team = track_map.get(ev["actor"], {}).get("team", "attacker")
+            for i in range(count):
+                offset = (i - (count - 1)) * spacing
+                is_last = i == count - 1
+                shot_st = (
+                    make_vandal_shot(rng, pan=pan, heavy=is_last)
+                    if shooter_team == "defender" or is_last
+                    else make_phantom_shot(rng, pan=pan)
+                )
+                mix_stereo(mix, shot_st, max(0.02, et + offset))
+            # Brutal headshot armor-shatter crunch right on lethal frame!
+            mix_stereo(mix, make_headshot_crunch(rng, pan=pan), et + 0.015)
+
+        elif kind == "spikePlant":
+            mix_stereo(mix, make_spike_slam(rng), et)
+
+    # Master bus soft-clipping limiter for loud, punchy short-form loudness
+    master = np.tanh(mix * 1.18) * 0.94
+    pcm16 = (np.clip(master, -0.99, 0.99) * 32767).astype(np.int16)
+    out_wav = AUDIO_DIR / f"{name}.wav"
+    wavfile.write(str(out_wav), SR, pcm16)
+    print(f"Mastered 48kHz stereo combat audio -> {out_wav} ({total_dur:.2f}s)")
+
+
+def build_pilot(kokoro: Kokoro) -> None:
+    segments = [
+        {
+            "tts": "Down eleven three, this brutal A-to-B fake ignited Fanatic's comeback!",
+            "caption": "Down *11–3, this brutal A-to-B pivot ignited Fnatic's comeback.",
+            "gap": 0.14,
+        },
+        {
+            "tts": "Loud stack four guns on A, leaving Ah-spas isolated on B.",
+            "caption": "LOUD stack *four guns on A, leaving *aspas isolated on B.",
+            "gap": 0.14,
+        },
+        {
+            "tts": "Too-eez pockets his Harbor wall for a trap.",
+            "caption": "*tuyz pockets his Harbor wall for a trap.",
+            "gap": 0.12,
+        },
+        {
+            "tts": "Less one-taps Der-keh and walls A, then Too-eez slams High Tide with zero gap!",
+            "caption": "Less *one-taps Derke and walls A — then tuyz slams *High *Tide!",
+            "gap": 0.15,
+        },
+        {
+            "tts": "No hesitation. Fanatic's four breach straight through the water wall,",
+            "caption": "No hesitation — Fnatic's four *breach straight through the wall,",
+            "gap": 0.10,
+        },
+        {
+            "tts": "and wipe out all four A defenders in a bloodbath!",
+            "caption": "and *wipe *out all four A defenders in a crossfire!",
+            "gap": 0.16,
+        },
+        {
+            "tts": "With Ah-spas pinned at Screens, Chronicle and Al-fah-yer sprint across spawn and slam the Spike on B!",
+            "caption": "With aspas pinned at A, Chronicle and Alfajer sprint to *slam *B!",
+            "gap": 0.95,
+        },
+    ]
+
+    vo_mono, vo_env, caps = synthesize_vo_segments(kokoro, segments, lead=0.18)
+    total_dur = round(len(vo_mono) / SR, 2)
+
+    # Load base round data and enrich with intense crossfire gunfire exchanges!
+    round_path = ROUNDS_DIR / "fnatic-vs-loud-lockin-r15.json"
+    round_data = json.loads(round_path.read_text(encoding="utf-8"))
+
+    round_data["events"] = [
+        {"id": "spike-start", "t": 0.0, "kind": "spikeCarry", "actor": "a2", "x": 0.882, "y": 0.775},
+        {
+            "id": "boaster-b-lurk-wall", "t": 0.0, "endT": 95.0, "kind": "wallOn",
+            "actor": "a4", "team": "attacker", "ability": "toxic_screen",
+            "x": 0.442, "y": 0.758, "x2": 0.132, "y2": 0.398, "color": "#ef5350"
+        },
+        {
+            "id": "saadhak-mid-turret", "t": 0.0, "endT": 48.8, "kind": "turretOn",
+            "actor": "d3", "team": "defender", "abilityIcon": "killjoy_turret",
+            "x": 0.448, "y": 0.312, "color": "#3dd9b6"
+        },
+        # Derke aggressive peek spray vs Less brutal Vandal one-tap!
+        {
+            "id": "derke-opening-burst", "t": 14.8, "kind": "gunfire",
+            "actor": "a1", "targetActor": "d1", "weapon": "vandal", "shots": 2,
+            "x": 0.722, "y": 0.520
+        },
+        {
+            "id": "less-kills-derke", "t": 15.8, "kind": "kill",
+            "actor": "d1", "victim": "a1", "headshot": True, "shots": 1,
+            "x": 0.722, "y": 0.515
+        },
+        {
+            "id": "less-viper-wall-a", "t": 16.4, "endT": 30.6, "kind": "wallOn",
+            "actor": "d1", "team": "defender", "ability": "toxic_screen",
+            "x": 0.698, "y": 0.362, "x2": 0.968, "y2": 0.376, "color": "#34d399"
+        },
+        {
+            "id": "tuyz-harbor-wall-a", "t": 31.0, "endT": 47.0, "kind": "wallOn",
+            "actor": "d2", "team": "defender", "ability": "high_tide",
+            "x": 0.702, "y": 0.368, "x2": 0.968, "y2": 0.372, "color": "#38bdf8"
+        },
+        {
+            "id": "boaster-orb-screens", "t": 36.5, "endT": 50.0, "kind": "smokeOn",
+            "actor": "a4", "team": "attacker", "abilityIcon": "viper_poison_cloud",
+            "x": 0.892, "y": 0.268, "radius": 0.044, "color": "#ef5350"
+        },
+        {
+            "id": "leo-recon-a", "t": 37.2, "endT": 43.0, "kind": "reconOn",
+            "actor": "a5", "team": "attacker", "x": 0.848, "y": 0.308,
+            "radius": 0.095, "color": "#f87171"
+        },
+        # Furious 4v4 A-Site Breach Gunfight Exchanges & Trades!
+        {
+            "id": "breach-spray-alfajer", "t": 40.5, "kind": "gunfire",
+            "actor": "a3", "targetActor": "d2", "weapon": "vandal", "shots": 4,
+            "x": 0.790, "y": 0.430
+        },
+        {
+            "id": "breach-spray-less", "t": 41.4, "kind": "gunfire",
+            "actor": "d1", "targetActor": "a2", "weapon": "phantom", "shots": 3,
+            "x": 0.835, "y": 0.335
+        },
+        {
+            "id": "kill-less", "t": 42.8, "kind": "kill",
+            "actor": "a2", "victim": "d1", "headshot": True, "shots": 2,
+            "x": 0.835, "y": 0.332
+        },
+        {
+            "id": "kill-boaster", "t": 44.8, "kind": "kill",
+            "actor": "d3", "victim": "a4", "headshot": False, "shots": 3,
+            "x": 0.910, "y": 0.335
+        },
+        {
+            "id": "kill-tuyz", "t": 46.2, "kind": "kill",
+            "actor": "a3", "victim": "d2", "headshot": True, "shots": 2,
+            "x": 0.758, "y": 0.312
+        },
+        {
+            "id": "kill-leo", "t": 48.2, "kind": "kill",
+            "actor": "d4", "victim": "a5", "headshot": False, "shots": 3,
+            "x": 0.922, "y": 0.358
+        },
+        {
+            "id": "kill-saadhak", "t": 50.0, "kind": "kill",
+            "actor": "a2", "victim": "d3", "headshot": True, "shots": 2,
+            "x": 0.902, "y": 0.295
+        },
+        {
+            "id": "kill-cauanzin", "t": 53.2, "kind": "kill",
+            "actor": "a3", "victim": "d4", "headshot": True, "shots": 2,
+            "x": 0.882, "y": 0.318
+        },
+        # Aspas suppression shot at A Screens before Chronicle/Alfajer disengage!
+        {
+            "id": "aspas-op-suppression", "t": 58.5, "kind": "gunfire",
+            "actor": "d5", "x": 0.825, "y": 0.215, "x2": 0.830, "y2": 0.495,
+            "weapon": "vandal", "shots": 1
+        },
+        {
+            "id": "chronicle-plants-b", "t": 89.8, "kind": "spikePlant",
+            "actor": "a2", "x": 0.228, "y": 0.432
+        },
+    ]
+    round_path.write_text(json.dumps(round_data, indent=2), encoding="utf-8")
+
+    # Lock reel keyframes to exact spoken beats!
+    c0, c1, c2, c3, c4, c5, c6 = caps
+
+    reel_data = {
+        "reelId": "fnatic-vs-loud-lockin-pilot",
+        "title": "FNATIC vs. LOUD — The 11–3 A-to-B Breach",
+        "subtitle": "VCT LOCK//IN 2023 · Icebox (Patch 6.02) · Round 15",
+        "fps": 30,
+        "width": 1080,
+        "height": 1920,
+        "durationSeconds": total_dur,
+        "audioSrc": "audio/fnatic-loud-pilot.wav",
+        "hidePortraitsInBlueprint": True,
+        "timeRemap": [
+            {"editT": 0.0, "roundT": 1.0},
+            {"editT": c1["endT"], "roundT": 11.5},
+            {"editT": c3["startT"], "roundT": 13.8},
+            {"editT": round(c3["startT"] + 0.95, 2), "roundT": 16.5},
+            {"editT": round(c3["startT"] + 2.55, 2), "roundT": 31.4},
+            {"editT": c4["startT"], "roundT": 36.5},
+            {"editT": round(c5["startT"] - 0.08, 2), "roundT": 39.8},
+            {"editT": round(c5["endT"] + 0.08, 2), "roundT": 54.5},
+            {"editT": c6["startT"], "roundT": 58.0},
+            {"editT": round(c6["endT"] - 0.55, 2), "roundT": 89.8},
+            {"editT": total_dur, "roundT": 94.0},
+        ],
+        "camera": [
+            {"editT": 0.0, "x": 0.52, "y": 0.49, "zoom": 1.02, "transitionDuration": 0},
+            # Fast whip-zoom onto Solo Aspas on B!
+            {"editT": round(c1["endT"] - 1.35, 2), "x": 0.21, "y": 0.48, "zoom": 1.76, "transitionDuration": 0.13, "easing": "whip"},
+            # Fast whip-pan across map to Tuyz on A Rafters!
+            {"editT": c2["startT"], "x": 0.81, "y": 0.42, "zoom": 1.86, "transitionDuration": 0.14, "easing": "whip"},
+            # Tight punch-in for Less one-tapping Derke!
+            {"editT": round(c3["startT"] + 0.55, 2), "x": 0.79, "y": 0.46, "zoom": 2.02, "transitionDuration": 0.11, "easing": "whip"},
+            # Blueprint framing on A Site
+            {"editT": c4["startT"], "x": 0.82, "y": 0.40, "zoom": 1.88, "transitionDuration": 0.12, "easing": "expo"},
+            # Hard combat punch-in on A Site bloodbath!
+            {"editT": c5["startT"], "x": 0.84, "y": 0.34, "zoom": 2.08, "transitionDuration": 0.10, "easing": "whip"},
+            # Fast whip-zoom OUT to full map to watch cross-spawn sprint!
+            {"editT": c6["startT"], "x": 0.53, "y": 0.51, "zoom": 1.04, "transitionDuration": 0.14, "easing": "whip"},
+            # Snappy whip-zoom IN on B Site right for the Spike slam!
+            {"editT": round(c6["endT"] - 1.15, 2), "x": 0.24, "y": 0.45, "zoom": 1.84, "transitionDuration": 0.13, "easing": "whip"},
+        ],
+        "shakes": [
+            # Extra shakes on wall slams & blueprint breach!
+            {"id": "sh-viper-wall", "editT": round(c3["startT"] + 1.05, 2), "duration": 0.20, "intensityPx": 16, "rotationDeg": 0.7, "flashColor": "#34d399"},
+            {"id": "sh-harbor-wall", "editT": round(c3["startT"] + 2.55, 2), "duration": 0.24, "intensityPx": 22, "rotationDeg": 0.9, "flashColor": "#38bdf8"},
+            {"id": "sh-breach-cut", "editT": c5["startT"], "duration": 0.22, "intensityPx": 24, "rotationDeg": 1.1, "flashColor": "#ef4444"},
+        ],
+        "visualModes": [
+            {
+                "startT": round(c4["startT"] - 0.05, 2),
+                "endT": round(c5["startT"] - 0.06, 2),
+                "mode": "blueprint",
+                "dissolveIn": 0.16,
+                "dissolveOut": 0.0,
+            }
+        ],
+        "spotlights": [
+            {
+                "id": "spot-aspas-solo-b",
+                "startT": round(c1["endT"] - 1.35, 2),
+                "endT": round(c1["endT"] + 0.05, 2),
+                "fadeIn": 0.11,
+                "fadeOut": 0.11,
+                "dimLuma": 0.16,
+                "targetActor": "d5",
+                "radius": 0.082,
+            },
+            {
+                "id": "spot-tuyz-harbor-a",
+                "startT": c2["startT"],
+                "endT": c2["endT"],
+                "fadeIn": 0.11,
+                "fadeOut": 0.11,
+                "dimLuma": 0.16,
+                "targetActor": "d2",
+                "radius": 0.070,
+            },
+        ],
+        "subjectCallouts": [
+            {"startT": round(c1["endT"] - 1.35, 2), "endT": c1["endT"], "actor": "d5", "label": "aspas"},
+            {"startT": c2["startT"], "endT": c2["endT"], "actor": "d2", "label": "tuyz"},
+            {"startT": c3["startT"], "endT": round(c3["startT"] + 1.8, 2), "actor": "d1", "label": "Less"},
+            {"startT": c3["startT"], "endT": round(c3["startT"] + 0.95, 2), "actor": "a1", "label": "Derke"},
+            {"startT": round(c3["startT"] + 1.9, 2), "endT": c3["endT"], "actor": "d2", "label": "tuyz"},
+            {"startT": c6["startT"], "endT": round(c6["startT"] + 1.9, 2), "actor": "d5", "label": "aspas"},
+            {"startT": round(c6["startT"] + 1.0, 2), "endT": total_dur, "actor": "a2", "label": "Chronicle"},
+            {"startT": round(c6["startT"] + 1.0, 2), "endT": total_dur, "actor": "a3", "label": "Alfajer"},
+        ],
+        "countBadges": [
+            {
+                "startT": c1["startT"],
+                "endT": round(c1["endT"] - 1.40, 2),
+                "badges": [
+                    {"x": 0.835, "y": 0.225, "text": "4"},
+                    {"x": 0.145, "y": 0.395, "text": "1"},
+                    {"x": 0.875, "y": 0.745, "text": "5"},
+                ],
+            }
+        ],
+        "blueprintOverlays": [
+            {
+                "id": "bp-default-diamond",
+                "kind": "diamondMarker",
+                "startT": c4["startT"],
+                "endT": round(c5["startT"] - 0.06, 2),
+                "drawDuration": 0.12,
+                "points": [[0.848, 0.365]],
+                "color": "#ef4444",
+            },
+            {
+                "id": "bp-viper-mint-line",
+                "kind": "mintLine",
+                "startT": round(c4["startT"] + 0.08, 2),
+                "endT": round(c5["startT"] - 0.06, 2),
+                "drawDuration": 0.18,
+                "points": [[0.698, 0.364], [0.972, 0.368]],
+                "color": "#47f2a7",
+                "strokeWidthPx": 13,
+                "originDot": True,
+            },
+            {
+                "id": "bp-harbor-blue-curve",
+                "kind": "blueCurve",
+                "startT": round(c4["startT"] + 0.42, 2),
+                "endT": round(c5["startT"] - 0.06, 2),
+                "drawDuration": 0.22,
+                "points": [[0.702, 0.352], [0.785, 0.382], [0.875, 0.378], [0.968, 0.358]],
+                "color": "#3b82f6",
+                "strokeWidthPx": 4.8,
+                "endBadgeIcon": "harbor_high_tide",
+            },
+            {
+                "id": "bp-fnc-arrow-1",
+                "kind": "redArrow",
+                "startT": round(c4["startT"] + 0.85, 2),
+                "endT": round(c5["startT"] - 0.06, 2),
+                "drawDuration": 0.16,
+                "points": [[0.772, 0.455], [0.776, 0.385], [0.780, 0.320]],
+                "color": "#ef4444",
+            },
+            {
+                "id": "bp-fnc-arrow-2",
+                "kind": "redArrow",
+                "startT": round(c4["startT"] + 0.95, 2),
+                "endT": round(c5["startT"] - 0.06, 2),
+                "drawDuration": 0.16,
+                "points": [[0.828, 0.455], [0.830, 0.395], [0.832, 0.338]],
+                "color": "#ef4444",
+            },
+            {
+                "id": "bp-fnc-arrow-3",
+                "kind": "redArrow",
+                "startT": round(c4["startT"] + 1.05, 2),
+                "endT": round(c5["startT"] - 0.06, 2),
+                "drawDuration": 0.16,
+                "points": [[0.868, 0.452], [0.870, 0.392], [0.868, 0.332]],
+                "color": "#ef4444",
+            },
+            {
+                "id": "bp-fnc-arrow-4",
+                "kind": "redArrow",
+                "startT": round(c4["startT"] + 1.15, 2),
+                "endT": round(c5["startT"] - 0.06, 2),
+                "drawDuration": 0.16,
+                "points": [[0.912, 0.448], [0.908, 0.382], [0.904, 0.318]],
+                "color": "#ef4444",
+            },
+        ],
+        "captions": caps,
+    }
+
+    (REELS_DIR / "fnatic-vs-loud-lockin-pilot.json").write_text(
+        json.dumps(reel_data, indent=2), encoding="utf-8"
+    )
+    render_combat_mix("fnatic-loud-pilot", vo_mono, vo_env, round_data, reel_data)
+
+
+def build_teaching(kokoro: Kokoro) -> None:
+    segments = [
+        {
+            "tts": "This fast A fake isolated one defender on B!",
+            "caption": "This fast *A *fake isolated one defender on B.",
+            "gap": 0.13,
+        },
+        {
+            "tts": "Two attackers pressure A with gunfire and smoke, pulling the rotate over.",
+            "caption": "Two pressure A with *gunfire and smoke, pulling the rotate.",
+            "gap": 0.13,
+        },
+        {
+            "tts": "Now watch the three pack waiting outside B Main.",
+            "caption": "Now watch the *three-man pack outside B Main.",
+            "gap": 0.11,
+        },
+        {
+            "tts": "The second that defender leaves, all three burst onto site together!",
+            "caption": "The second he leaves, all three *burst onto B together!",
+            "gap": 0.14,
+        },
+        {
+            "tts": "The A fake pulled the help. That gave B a clean three-on-one.",
+            "caption": "The fake pulled the help — giving B a *three-on-one.",
+            "gap": 0.13,
+        },
+        {
+            "tts": "They gun down the solo anchor and slam the Spike before backup arrives!",
+            "caption": "They *gun *down the anchor and slam the Spike!",
+            "gap": 0.90,
+        },
+    ]
+
+    vo_mono, vo_env, caps = synthesize_vo_segments(kokoro, segments, lead=0.18)
+    total_dur = round(len(vo_mono) / SR, 2)
+
+    round_path = ROUNDS_DIR / "teaching-a-fake-into-b.json"
+    round_data = json.loads(round_path.read_text(encoding="utf-8"))
+    round_data["events"] = [
+        {"id": "spike-carry-sage", "t": 0.0, "kind": "spikeCarry", "actor": "a4", "x": 0.420, "y": 0.735},
+        # A-Fake suppression gunfire exchange!
+        {
+            "id": "a-fake-pressure-burst1", "t": 4.1, "kind": "gunfire",
+            "actor": "a1", "targetActor": "d4", "weapon": "vandal", "shots": 3,
+            "x": 0.842, "y": 0.595
+        },
+        {
+            "id": "a-fake-return-fire", "t": 4.6, "kind": "gunfire",
+            "actor": "d4", "targetActor": "a2", "weapon": "phantom", "shots": 3,
+            "x": 0.825, "y": 0.355
+        },
+        {
+            "id": "a-fake-smoke", "t": 5.0, "endT": 21.0, "kind": "smokeOn",
+            "actor": "a1", "team": "attacker", "abilityIcon": "viper_poison_cloud",
+            "x": 0.845, "y": 0.455, "radius": 0.052, "color": "#34d399"
+        },
+        # B 3-on-1 crossfire & anchor elimination!
+        {
+            "id": "b-swing-pre-burst", "t": 15.2, "kind": "gunfire",
+            "actor": "a5", "targetActor": "d1", "weapon": "phantom", "shots": 3,
+            "x": 0.280, "y": 0.485
+        },
+        {
+            "id": "b-anchor-desperate-burst", "t": 23.6, "kind": "gunfire",
+            "actor": "d1", "targetActor": "a3", "weapon": "phantom", "shots": 2,
+            "x": 0.205, "y": 0.405
+        },
+        {
+            "id": "clear-solo-b", "t": 24.6, "kind": "kill",
+            "actor": "a3", "victim": "d1", "headshot": True, "shots": 2,
+            "x": 0.205, "y": 0.405
+        },
+        {
+            "id": "plant-b-site", "t": 26.4, "kind": "spikePlant",
+            "actor": "a4", "x": 0.232, "y": 0.440
+        },
+    ]
+    round_path.write_text(json.dumps(round_data, indent=2), encoding="utf-8")
+
+    c0, c1, c2, c3, c4, c5 = caps
+
+    reel_data = {
+        "reelId": "teaching-a-fake-into-b",
+        "title": "Icebox Playbook — Aggressive A-Fake Into B",
+        "subtitle": "Tactical Combat Breakdown · Patch 6.02",
+        "fps": 30,
+        "width": 1080,
+        "height": 1920,
+        "durationSeconds": total_dur,
+        "audioSrc": "audio/teaching-a-fake-into-b.wav",
+        "hidePortraitsInBlueprint": True,
+        "timeRemap": [
+            {"editT": 0.0, "roundT": 0.0},
+            {"editT": c1["startT"], "roundT": 3.6},
+            {"editT": c1["endT"], "roundT": 9.5},
+            {"editT": c3["endT"], "roundT": 17.5},
+            {"editT": c5["startT"], "roundT": 23.2},
+            {"editT": round(c5["endT"] - 0.35, 2), "roundT": 26.5},
+            {"editT": total_dur, "roundT": 29.8},
+        ],
+        "camera": [
+            {"editT": 0.0, "x": 0.52, "y": 0.49, "zoom": 1.02, "transitionDuration": 0},
+            {"editT": c1["startT"], "x": 0.80, "y": 0.45, "zoom": 1.86, "transitionDuration": 0.13, "easing": "whip"},
+            {"editT": c2["startT"], "x": 0.27, "y": 0.54, "zoom": 1.82, "transitionDuration": 0.14, "easing": "whip"},
+            {"editT": c4["startT"], "x": 0.46, "y": 0.45, "zoom": 1.26, "transitionDuration": 0.13, "easing": "expo"},
+            {"editT": c5["startT"], "x": 0.24, "y": 0.43, "zoom": 1.92, "transitionDuration": 0.11, "easing": "whip"},
+        ],
+        "shakes": [
+            {"id": "sh-afake-fire", "editT": round(c1["startT"] + 0.5, 2), "duration": 0.22, "intensityPx": 18, "rotationDeg": 0.8, "flashColor": "#ef4444"},
+            {"id": "sh-bswing", "editT": round(c3["endT"] - 0.5, 2), "duration": 0.20, "intensityPx": 16, "rotationDeg": 0.7},
+        ],
+        "visualModes": [
+            {
+                "startT": round(c4["startT"] - 0.04, 2),
+                "endT": round(c5["startT"] - 0.05, 2),
+                "mode": "blueprint",
+                "dissolveIn": 0.15,
+                "dissolveOut": 0.0,
+            }
+        ],
+        "spotlights": [
+            {
+                "id": "spot-solo-b-anchor",
+                "startT": round(c0["startT"] + 0.65, 2),
+                "endT": c0["endT"],
+                "fadeIn": 0.10,
+                "fadeOut": 0.10,
+                "dimLuma": 0.16,
+                "targetActor": "d1",
+                "radius": 0.085,
+            }
+        ],
+        "subjectCallouts": [
+            {"startT": round(c0["startT"] + 0.65, 2), "endT": c0["endT"], "actor": "d1", "label": "Solo B"},
+            {"startT": round(c1["startT"] + 1.5, 2), "endT": c1["endT"], "actor": "d2", "label": "Rotate"},
+            {"startT": c2["startT"], "endT": c3["endT"], "actor": "d1", "label": "Solo B"},
+        ],
+        "countBadges": [
+            {
+                "startT": c2["startT"],
+                "endT": c2["endT"],
+                "badges": [
+                    {"x": 0.355, "y": 0.735, "text": "3"},
+                    {"x": 0.135, "y": 0.395, "text": "1"},
+                ],
+            }
+        ],
+        "blueprintOverlays": [
+            {
+                "id": "teach-smoke-line",
+                "kind": "zonePulse",
+                "startT": c4["startT"],
+                "endT": round(c5["startT"] - 0.05, 2),
+                "drawDuration": 0.16,
+                "points": [[0.845, 0.455]],
+                "color": "#47f2a7",
+            },
+            {
+                "id": "teach-rotation-curve",
+                "kind": "blueCurve",
+                "startT": round(c4["startT"] + 0.28, 2),
+                "endT": round(c5["startT"] - 0.05, 2),
+                "drawDuration": 0.24,
+                "points": [[0.435, 0.335], [0.545, 0.235], [0.748, 0.285]],
+                "color": "#3b82f6",
+            },
+            {
+                "id": "teach-b-arrow-1",
+                "kind": "redArrow",
+                "startT": round(c4["startT"] + 0.85, 2),
+                "endT": round(c5["startT"] - 0.05, 2),
+                "drawDuration": 0.16,
+                "points": [[0.285, 0.645], [0.185, 0.520], [0.185, 0.420]],
+                "color": "#ef4444",
+            },
+            {
+                "id": "teach-b-arrow-2",
+                "kind": "redArrow",
+                "startT": round(c4["startT"] + 0.96, 2),
+                "endT": round(c5["startT"] - 0.05, 2),
+                "drawDuration": 0.16,
+                "points": [[0.335, 0.650], [0.230, 0.515], [0.230, 0.435]],
+                "color": "#ef4444",
+            },
+            {
+                "id": "teach-b-arrow-3",
+                "kind": "redArrow",
+                "startT": round(c4["startT"] + 1.07, 2),
+                "endT": round(c5["startT"] - 0.05, 2),
+                "drawDuration": 0.16,
+                "points": [[0.382, 0.660], [0.285, 0.505], [0.278, 0.450]],
+                "color": "#ef4444",
+            },
+        ],
+        "captions": caps,
+    }
+
+    (REELS_DIR / "teaching-a-fake-into-b-reel.json").write_text(
+        json.dumps(reel_data, indent=2), encoding="utf-8"
+    )
+    render_combat_mix("teaching-a-fake-into-b", vo_mono, vo_env, round_data, reel_data)
+
+
+def main() -> None:
+    kokoro = Kokoro(str(KDIR / "kokoro-v1.0.onnx"), str(KDIR / "voices-v1.0.bin"))
+    build_pilot(kokoro)
+    build_teaching(kokoro)
+
+
+if __name__ == "__main__":
+    main()

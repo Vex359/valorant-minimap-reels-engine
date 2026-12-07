@@ -1,0 +1,294 @@
+{
+  "reelId": "teaching-a-fake-into-b",
+  "title": "Icebox Playbook \u2014 Aggressive A-Fake Into B",
+  "subtitle": "Tactical Combat Breakdown \u00b7 Patch 6.02",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationSeconds": 20.14,
+  "audioSrc": "audio/teaching-a-fake-into-b.wav",
+  "hidePortraitsInBlueprint": true,
+  "timeRemap": [
+    {
+      "editT": 0.0,
+      "roundT": 0.0
+    },
+    {
+      "editT": 2.895,
+      "roundT": 3.6
+    },
+    {
+      "editT": 6.659,
+      "roundT": 9.5
+    },
+    {
+      "editT": 12.594,
+      "roundT": 17.5
+    },
+    {
+      "editT": 15.704,
+      "roundT": 23.2
+    },
+    {
+      "editT": 18.88,
+      "roundT": 26.5
+    },
+    {
+      "editT": 20.14,
+      "roundT": 29.8
+    }
+  ],
+  "camera": [
+    {
+      "editT": 0.0,
+      "x": 0.52,
+      "y": 0.49,
+      "zoom": 1.02,
+      "transitionDuration": 0
+    },
+    {
+      "editT": 2.895,
+      "x": 0.8,
+      "y": 0.45,
+      "zoom": 1.86,
+      "transitionDuration": 0.13,
+      "easing": "whip"
+    },
+    {
+      "editT": 6.789,
+      "x": 0.27,
+      "y": 0.54,
+      "zoom": 1.82,
+      "transitionDuration": 0.14,
+      "easing": "whip"
+    },
+    {
+      "editT": 12.734,
+      "x": 0.46,
+      "y": 0.45,
+      "zoom": 1.26,
+      "transitionDuration": 0.13,
+      "easing": "expo"
+    },
+    {
+      "editT": 15.704,
+      "x": 0.24,
+      "y": 0.43,
+      "zoom": 1.92,
+      "transitionDuration": 0.11,
+      "easing": "whip"
+    }
+  ],
+  "shakes": [
+    {
+      "id": "sh-afake-fire",
+      "editT": 3.4,
+      "duration": 0.22,
+      "intensityPx": 18,
+      "rotationDeg": 0.8,
+      "flashColor": "#ef4444"
+    },
+    {
+      "id": "sh-bswing",
+      "editT": 12.09,
+      "duration": 0.2,
+      "intensityPx": 16,
+      "rotationDeg": 0.7
+    }
+  ],
+  "visualModes": [
+    {
+      "startT": 12.69,
+      "endT": 15.65,
+      "mode": "blueprint",
+      "dissolveIn": 0.15,
+      "dissolveOut": 0.0
+    }
+  ],
+  "spotlights": [
+    {
+      "id": "spot-solo-b-anchor",
+      "startT": 0.83,
+      "endT": 2.765,
+      "fadeIn": 0.1,
+      "fadeOut": 0.1,
+      "dimLuma": 0.16,
+      "targetActor": "d1",
+      "radius": 0.085
+    }
+  ],
+  "subjectCallouts": [
+    {
+      "startT": 0.83,
+      "endT": 2.765,
+      "actor": "d1",
+      "label": "Solo B"
+    },
+    {
+      "startT": 4.39,
+      "endT": 6.659,
+      "actor": "d2",
+      "label": "Rotate"
+    },
+    {
+      "startT": 6.789,
+      "endT": 12.594,
+      "actor": "d1",
+      "label": "Solo B"
+    }
+  ],
+  "countBadges": [
+    {
+      "startT": 6.789,
+      "endT": 9.095,
+      "badges": [
+        {
+          "x": 0.355,
+          "y": 0.735,
+          "text": "3"
+        },
+        {
+          "x": 0.135,
+          "y": 0.395,
+          "text": "1"
+        }
+      ]
+    }
+  ],
+  "blueprintOverlays": [
+    {
+      "id": "teach-smoke-line",
+      "kind": "zonePulse",
+      "startT": 12.734,
+      "endT": 15.65,
+      "drawDuration": 0.16,
+      "points": [
+        [
+          0.845,
+          0.455
+        ]
+      ],
+      "color": "#47f2a7"
+    },
+    {
+      "id": "teach-rotation-curve",
+      "kind": "blueCurve",
+      "startT": 13.01,
+      "endT": 15.65,
+      "drawDuration": 0.24,
+      "points": [
+        [
+          0.435,
+          0.335
+        ],
+        [
+          0.545,
+          0.235
+        ],
+        [
+          0.748,
+          0.285
+        ]
+      ],
+      "color": "#3b82f6"
+    },
+    {
+      "id": "teach-b-arrow-1",
+      "kind": "redArrow",
+      "startT": 13.58,
+      "endT": 15.65,
+      "drawDuration": 0.16,
+      "points": [
+        [
+          0.285,
+          0.645
+        ],
+        [
+          0.185,
+          0.52
+        ],
+        [
+          0.185,
+          0.42
+        ]
+      ],
+      "color": "#ef4444"
+    },
+    {
+      "id": "teach-b-arrow-2",
+      "kind": "redArrow",
+      "startT": 13.69,
+      "endT": 15.65,
+      "drawDuration": 0.16,
+      "points": [
+        [
+          0.335,
+          0.65
+        ],
+        [
+          0.23,
+          0.515
+        ],
+        [
+          0.23,
+          0.435
+        ]
+      ],
+      "color": "#ef4444"
+    },
+    {
+      "id": "teach-b-arrow-3",
+      "kind": "redArrow",
+      "startT": 13.8,
+      "endT": 15.65,
+      "drawDuration": 0.16,
+      "points": [
+        [
+          0.382,
+          0.66
+        ],
+        [
+          0.285,
+          0.505
+        ],
+        [
+          0.278,
+          0.45
+        ]
+      ],
+      "color": "#ef4444"
+    }
+  ],
+  "captions": [
+    {
+      "startT": 0.18,
+      "endT": 2.765,
+      "text": "This fast *A *fake isolated one defender on B."
+    },
+    {
+      "startT": 2.895,
+      "endT": 6.659,
+      "text": "Two pressure A with *gunfire and smoke, pulling the rotate."
+    },
+    {
+      "startT": 6.789,
+      "endT": 9.095,
+      "text": "Now watch the *three-man pack outside B Main."
+    },
+    {
+      "startT": 9.205,
+      "endT": 12.594,
+      "text": "The second he leaves, all three *burst onto B together!"
+    },
+    {
+      "startT": 12.734,
+      "endT": 15.574,
+      "text": "The fake pulled the help \u2014 giving B a *three-on-one."
+    },
+    {
+      "startT": 15.704,
+      "endT": 19.235,
+      "text": "They *gun *down the anchor and slam the Spike!"
+    }
+  ]
+}
