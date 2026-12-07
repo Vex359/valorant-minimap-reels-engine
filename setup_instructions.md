@@ -54,6 +54,7 @@ Expected `npm run calibrate` result: `Registration Status: PASS` (verification l
 │   ├── rounds/*.json            # Factual round timelines (tracks, headings, utility, gunfire, kills, spike)
 │   └── reels/*.json             # Edit timelines (timeRemap, whip camera, shakes, spotlights, blueprint, captions)
 ├── public/
+│   ├── fonts/                   # Anton-Regular.ttf (PeakCut Hype subtitle font)
 │   ├── assets/
 │   │   ├── agents/              # Cached /v1/agents portraits + manifest.json
 │   │   ├── abilities/           # Cached ability icons + manifest.json
@@ -135,7 +136,7 @@ Follow `src/types/schema.ts`:
 - **`camera`**: Use `zoom: 1.0–1.05` for full overview and `zoom: 1.75–2.08` for site punch-ins. Use `transitionDuration: 0.10–0.14` with `"easing": "whip"` or `"expo"` for snappy movement.
 - **`shakes`**: Add explicit trauma shakes on wall slams, breach cuts, etc. (`kill` and `spikePlant` auto-inject hard shakes).
 - **`blueprintOverlays`**: Reveal tactical overlays sequentially (`mintLine`, `blueCurve`, `redArrow`, `zonePulse`, `diamondMarker`) with fast `drawDuration` (`0.12–0.24s`).
-- **`captions`**: Sync to Kokoro segment timestamps. Wrap key verbs/numbers in `*word` (e.g., `"Less *one-taps Derke"` or `"*wipe *out"`) to highlight them in hot red. Keep captions in `1–2` sentence-case lines (positioned in safe phone zone `y = 1440`).
+- **`captions` & `wordCaptions`**: `tools/build-combat-reels.py` automatically outputs `wordCaptions` (`[{w, s, e, key?}]`) aligned to the Kokoro audio using acoustic pauses + RMS-valley snapping. Wrap key words in `*word` to give them `#FFD700` gold emphasis; `CaptionsAndHudLayer.tsx` renders them in PeakCut's **Hype** style (`Anton` uppercase, max 2 words at a time, zero box, `#FF3C3C` active pop `0.94 -> 1.14 -> 1.09`).
 
 ### Step 5: Register in `src/Root.tsx`, Render, and Run Visual + Audio QA
 1. Import the new round + reel JSON in `src/Root.tsx` and add a `<Composition id="..." ... />`.

@@ -10,6 +10,8 @@ Builds frame-synced high-intensity combat reels + 48kHz stereo audio:
 """
 import json
 import os
+import re
+from difflib import SequenceMatcher
 from pathlib import Path
 import numpy as np
 from scipy import signal
@@ -296,10 +298,131 @@ def round_time_to_edit_time(target_rt: float, remap: list[dict]) -> float | None
     return None
 
 
-def synthesize_vo_segments(kokoro: Kokoro, segments: list[dict], lead: float = 0.22) -> tuple[np.ndarray, np.ndarray, list[dict]]:
+def _spoken_weight(w: str) -> float:
+    """Estimates spoken syllable/phoneme weight for crisp word-level pacing."""
+    clean = re.sub(r"[^a-zA-Z0-9]", "", w)
+    # Expand common spoken numbers/abbreviations for realistic weight
+    if re.search(r"\d", clean):
+        return max(3.5, len(clean) * 2.4)
+    # Count vowel clusters as syllable proxy + consonant onset/coda weight
+    syllables = len(re.findall(r"[aeiouy]+", clean.lower())) or 1
+    pause_bonus = 2.2 if re.search(r"[,;:—]$", w) else (3.0 if re.search(r"[.?!]$", w) else 0.0)
+    return syllables * 2.1 + len(clean) * 0.42 + 1.0 + pause_bonus
+
+
+def _detect_internal_pauses(mono: np.ndarray, min_pause_s: float = 0.055) -> list[tuple[float, float]]:
+    """Finds real acoustic pauses (10ms RMS < 7% of max) inside a spoken Kokoro clip."""
+    hop = int(0.01 * SR)
+    n = len(mono) // hop
+    if n < 5:
+        return []
+    rms = np.sqrt(np.mean(mono[: n * hop].reshape(n, hop) ** 2, axis=1))
+    thr = max(1e-4, float(np.max(rms)) * 0.075)
+    quiet = rms < thr
+    pauses, st = [], None
+    for idx, q in enumerate(quiet):
+        if q and st is None:
+            st = idx
+        elif (not q or idx == n - 1) and st is not None:
+            dur = (idx - st) * 0.01
+            if dur >= min_pause_s and st > 2 and idx < n - 2:
+                pauses.append((st * 0.01, idx * 0.01))
+            st = None
+    return pauses
+
+
+def align_sentence_words(seg_audio: np.ndarray, start_t: float, end_t: float, caption_text: str) -> list[dict]:
+    """
+    Aligns display words inside a single Kokoro spoken sentence using real acoustic
+    pause detection + RMS energy valley snapping + syllable/phoneme duration weighting.
+    """
+    toks = []
+    for raw in caption_text.split():
+        is_key = raw.startswith("*") and len(raw) > 1
+        clean_w = raw[1:] if is_key else raw
+        if not re.sub(r"[^a-zA-Z0-9]+", "", clean_w):
+            continue
+        toks.append((clean_w, is_key))
+
+    if not toks:
+        return []
+
+    dur = max(0.1, end_t - start_t)
+    pauses = _detect_internal_pauses(seg_audio)
+
+    # Compute cumulative weights and snap major punctuation breaks to real pauses
+    weights = [_spoken_weight(w) for w, _ in toks]
+    total_w = sum(weights) or 1.0
+
+    # Find phrase boundaries inside toks (words ending in , ; : . ? !)
+    break_indices = [
+        idx for idx, (w, _) in enumerate(toks[:-1]) if re.search(r"[,;:.?!]$", w)
+    ]
+
+    # Map phrase intervals onto [0, dur] snapping to nearest real acoustic pause
+    phrase_spans: list[tuple[int, int, float, float]] = []
+    used_pauses = set()
+    prev_tok = 0
+    prev_t = 0.0
+    for bi in break_indices:
+        frac = sum(weights[: bi + 1]) / total_w
+        est_t = frac * dur
+        best_p = None
+        best_dist = 0.42
+        for pi, (ps, pe) in enumerate(pauses):
+            if pi in used_pauses:
+                continue
+            mid = (ps + pe) / 2.0
+            if abs(mid - est_t) < best_dist and mid > prev_t + 0.12:
+                best_dist = abs(mid - est_t)
+                best_p = (pi, ps, pe)
+        if best_p is not None:
+            pi, ps, pe = best_p
+            used_pauses.add(pi)
+            phrase_spans.append((prev_tok, bi + 1, prev_t, ps))
+            prev_tok = bi + 1
+            prev_t = pe
+    phrase_spans.append((prev_tok, len(toks), prev_t, dur))
+
+    # Build 10ms RMS curve for micro-valley snapping between adjacent words
+    hop = int(0.01 * SR)
+    n_hops = max(1, len(seg_audio) // hop)
+    rms = np.sqrt(np.mean(seg_audio[: n_hops * hop].reshape(n_hops, hop) ** 2, axis=1))
+
+    out = []
+    for t_lo, t_hi, s_lo, s_hi in phrase_spans:
+        sub_w = weights[t_lo:t_hi]
+        sub_tot = sum(sub_w) or 1.0
+        span_t = max(0.08 * (t_hi - t_lo), s_hi - s_lo)
+        cur = s_lo
+        for k, (w, is_key) in enumerate(toks[t_lo:t_hi]):
+            wd = span_t * (sub_w[k] / sub_tot)
+            raw_end = cur + wd
+            # Snap word end to local RMS dip within +/- 35ms (except last word of phrase)
+            if k < (t_hi - t_lo) - 1:
+                center_hop = int(round(raw_end / 0.01))
+                lo_h = max(1, center_hop - 3)
+                hi_h = min(n_hops - 1, center_hop + 4)
+                if hi_h > lo_h:
+                    dip_h = lo_h + int(np.argmin(rms[lo_h:hi_h]))
+                    snapped = dip_h * 0.01
+                    if snapped > cur + 0.06 and snapped < s_hi - 0.05:
+                        raw_end = snapped
+            ws = round(start_t + cur, 3)
+            we = round(start_t + max(cur + 0.06, raw_end - 0.015), 3)
+            item: dict = {"w": w, "s": ws, "e": we}
+            if is_key:
+                item["key"] = True
+            out.append(item)
+            cur = raw_end
+    return out
+
+
+def synthesize_vo_segments(kokoro: Kokoro, segments: list[dict], lead: float = 0.22) -> tuple[np.ndarray, np.ndarray, list[dict], list[dict]]:
     chunks = [np.zeros(int(lead * SR), dtype=np.float64)]
     cur_t = lead
     captions = []
+    word_captions = []
 
     for seg in segments:
         raw24, _ = kokoro.create(seg["tts"], voice="am_fenrir", speed=1.16, lang="en-us")
@@ -309,6 +432,7 @@ def synthesize_vo_segments(kokoro: Kokoro, segments: list[dict], lead: float = 0
         st = round(cur_t, 3)
         en = round(cur_t + dur, 3)
         captions.append({"startT": st, "endT": en, "text": seg["caption"]})
+        word_captions.extend(align_sentence_words(up48, st, en, seg["caption"]))
         chunks.append(up48)
         gap_n = int(seg["gap"] * SR)
         chunks.append(np.zeros(gap_n, dtype=np.float64))
@@ -327,7 +451,7 @@ def synthesize_vo_segments(kokoro: Kokoro, segments: list[dict], lead: float = 0
     smooth_env = np.convolve(abs_env, np.ones(win) / win, mode="same")
     smooth_env = np.clip(smooth_env / (np.max(smooth_env) * 0.35 + 1e-6), 0.0, 1.0)
 
-    return vo_comp, smooth_env, captions
+    return vo_comp, smooth_env, captions, word_captions
 
 
 def render_combat_mix(
@@ -456,7 +580,7 @@ def build_pilot(kokoro: Kokoro) -> None:
         },
     ]
 
-    vo_mono, vo_env, caps = synthesize_vo_segments(kokoro, segments, lead=0.18)
+    vo_mono, vo_env, caps, word_caps = synthesize_vo_segments(kokoro, segments, lead=0.18)
     total_dur = round(len(vo_mono) / SR, 2)
 
     # Load base round data and enrich with intense crossfire gunfire exchanges!
@@ -731,6 +855,7 @@ def build_pilot(kokoro: Kokoro) -> None:
             },
         ],
         "captions": caps,
+        "wordCaptions": word_caps,
     }
 
     (REELS_DIR / "fnatic-vs-loud-lockin-pilot.json").write_text(
@@ -773,7 +898,7 @@ def build_teaching(kokoro: Kokoro) -> None:
         },
     ]
 
-    vo_mono, vo_env, caps = synthesize_vo_segments(kokoro, segments, lead=0.18)
+    vo_mono, vo_env, caps, word_caps = synthesize_vo_segments(kokoro, segments, lead=0.18)
     total_dur = round(len(vo_mono) / SR, 2)
 
     round_path = ROUNDS_DIR / "teaching-a-fake-into-b.json"
@@ -935,6 +1060,7 @@ def build_teaching(kokoro: Kokoro) -> None:
             },
         ],
         "captions": caps,
+        "wordCaptions": word_caps,
     }
 
     (REELS_DIR / "teaching-a-fake-into-b-reel.json").write_text(

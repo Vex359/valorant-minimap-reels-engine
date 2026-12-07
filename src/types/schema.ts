@@ -234,6 +234,14 @@ export interface CaptionSegment {
   text: string;
 }
 
+export interface WordTiming {
+  w: string;
+  s: number;
+  e: number;
+  /** Keyword highlight (gold #FFD700 in PeakCut Hype style) */
+  key?: boolean;
+}
+
 export interface ReelEditData {
   reelId: string;
   title: string;
@@ -253,4 +261,5 @@ export interface ReelEditData {
   countBadges: CountBadgeGroup[];
   blueprintOverlays: BlueprintOverlay[];
   captions: CaptionSegment[];
+  wordCaptions?: WordTiming[];
 }

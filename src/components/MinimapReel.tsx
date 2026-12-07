@@ -187,7 +187,7 @@ export const MinimapReel: React.FC<MinimapReelProps> = ({round, reel}) => {
         </svg>
       </div>
 
-      {/* Screen-space HUD, Live Killfeed, Impact Edge Flash, and Captions */}
+      {/* Screen-space HUD, Live Killfeed, Impact Edge Flash, and Hype Subtitles */}
       <CaptionsAndHudLayer
         roundMeta={round.meta}
         teams={round.teams}
@@ -195,6 +195,7 @@ export const MinimapReel: React.FC<MinimapReelProps> = ({round, reel}) => {
         events={round.events}
         timeRemap={reel.timeRemap}
         caption={activeCaption}
+        wordCaptions={reel.wordCaptions}
         shake={shake}
         editT={editT}
         durationSeconds={reel.durationSeconds}

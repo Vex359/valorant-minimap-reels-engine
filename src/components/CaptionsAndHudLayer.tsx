@@ -1,10 +1,12 @@
 import React from 'react';
+import {staticFile} from 'remotion';
 import {
   ActorTrack,
   CaptionSegment,
   RoundData,
   RoundEvent,
   TimeRemapKeyframe,
+  WordTiming,
 } from '../types/schema';
 import {
   clamp,
@@ -20,6 +22,7 @@ interface Props {
   events: RoundEvent[];
   timeRemap: TimeRemapKeyframe[];
   caption: (CaptionSegment & {popScale?: number}) | null;
+  wordCaptions?: WordTiming[];
   shake: ShakeOffset;
   editT: number;
   durationSeconds: number;
@@ -28,26 +31,93 @@ interface Props {
   aliveDefenders: number;
 }
 
-function renderRichCaptionText(text: string): React.ReactNode {
-  // Words prefixed with * render in hot tactical red/amber emphasis
-  const tokens = text.split(/(\s+)/);
-  return tokens.map((tok, i) => {
-    if (tok.startsWith('*') && tok.length > 1) {
-      return (
-        <span
-          key={i}
-          style={{
-            color: '#f87171',
-            textShadow: '0 0 18px rgba(239, 68, 68, 0.55)',
-            fontWeight: 900,
-          }}
-        >
-          {tok.slice(1)}
-        </span>
-      );
+/**
+ * Exact PeakCut "Hype" subtitle grouping (_groups with per = 2):
+ * - Max 2 words per phrase (or 1 if combined chars > 16, gap > 0.45s, or sentence-ending punctuation)
+ * - ALL CAPS, strips trailing commas/periods/semicolons
+ */
+interface HypeGroup {
+  words: (WordTiming & {display: string})[];
+  gStart: number;
+  gEnd: number;
+}
+
+function buildHypeGroups(rawWords: WordTiming[]): HypeGroup[] {
+  const cleaned = rawWords
+    .map((w) => ({
+      ...w,
+      display: w.w.replace(/[.,;:]+$/g, '').toUpperCase(),
+    }))
+    .filter((w) => w.display.length > 0);
+
+  const groups: WordTiming[][] = [];
+  let cur: (WordTiming & {display: string})[] = [];
+
+  for (const w of cleaned) {
+    if (cur.length > 0) {
+      const prev = cur[cur.length - 1];
+      const charSum = cur.reduce((acc, x) => acc + x.w.length, 0) + w.w.length;
+      const pauseGap = w.s - prev.e > 0.45;
+      const sentenceEnd = /[.?!]$/.test(prev.w);
+      if (cur.length >= 2 || charSum > 16 || pauseGap || sentenceEnd) {
+        groups.push(cur);
+        cur = [];
+      }
     }
-    return <React.Fragment key={i}>{tok}</React.Fragment>;
+    cur.push(w);
+  }
+  if (cur.length > 0) groups.push(cur);
+
+  return groups.map((g, gi) => {
+    const gStart = Math.max(0, g[0].s);
+    const nextStart =
+      gi + 1 < groups.length ? groups[gi + 1][0].s : g[g.length - 1].e + 0.35;
+    const gEnd = Math.min(g[g.length - 1].e + 0.25, nextStart);
+    return {
+      words: g as (WordTiming & {display: string})[],
+      gStart,
+      gEnd,
+    };
   });
+}
+
+/**
+ * Exact PeakCut "Hype" pop curve (pop: 114):
+ * - Waiting (t < a): scale 1.0, base color (#FFFFFF or #FFD700 if key)
+ * - Spoken (a <= t < b): active #FF3C3C, 0->90ms ramps 0.94 -> p, 90->200ms settles p -> (p - 0.05)
+ * - After (t >= b): base color, 0->90ms eases (p - 0.05) -> 1.00
+ */
+function resolveHypeWordState(
+  editT: number,
+  a: number,
+  b: number,
+  wordLen: number,
+  isKey?: boolean
+): {color: string; scale: number; zIndex: number} {
+  const baseColor = isKey ? '#FFD700' : '#FFFFFF';
+  // Long words grow slightly less so neighbors never collide
+  const estWidthPx = Math.max(80, wordLen * 62);
+  const p = Math.max(1.04, Math.min(1.14, 1.0 + 2200 / (estWidthPx * 100)));
+  const settle = p - 0.05;
+
+  if (editT < a) {
+    return {color: baseColor, scale: 1.0, zIndex: 1};
+  }
+  if (editT < b) {
+    const ms = (editT - a) * 1000;
+    let scale = settle;
+    if (ms < 90) {
+      scale = 0.94 + (p - 0.94) * (ms / 90);
+    } else if (ms < 200) {
+      scale = p - (p - settle) * ((ms - 90) / 110);
+    }
+    return {color: '#FF3C3C', scale, zIndex: 2};
+  }
+
+  const afterMs = (editT - b) * 1000;
+  const scale =
+    afterMs < 90 ? settle - (settle - 1.0) * (afterMs / 90) : 1.0;
+  return {color: baseColor, scale, zIndex: 1};
 }
 
 export const CaptionsAndHudLayer: React.FC<Props> = ({
@@ -57,6 +127,7 @@ export const CaptionsAndHudLayer: React.FC<Props> = ({
   events,
   timeRemap,
   caption,
+  wordCaptions,
   shake,
   editT,
   durationSeconds,
@@ -72,7 +143,6 @@ export const CaptionsAndHudLayer: React.FC<Props> = ({
   const trackById: Record<string, ActorTrack> = {};
   for (const t of tracks) trackById[t.actor] = t;
 
-  // Resolve live tactical killfeed items visible around editT
   const activeKills = events
     .filter((e) => e.kind === 'kill' && e.victim)
     .map((e) => ({
@@ -87,6 +157,23 @@ export const CaptionsAndHudLayer: React.FC<Props> = ({
     )
     .slice(-3);
 
+  const hypeGroups = React.useMemo(
+    () => (wordCaptions && wordCaptions.length > 0 ? buildHypeGroups(wordCaptions) : []),
+    [wordCaptions]
+  );
+
+  const activeGroup = hypeGroups.find(
+    (g) => editT >= g.gStart && editT <= g.gEnd
+  );
+
+  // Shrink font only if a 2-word phrase would exceed CAP_MAX_W (960px)
+  const totalChars = activeGroup
+    ? activeGroup.words.reduce((acc, w) => acc + w.display.length, 0) +
+      (activeGroup.words.length - 1)
+    : 0;
+  const hypeFontSize =
+    totalChars > 13 ? Math.max(82, Math.round(122 * (13 / totalChars))) : 122;
+
   return (
     <div
       style={{
@@ -96,7 +183,17 @@ export const CaptionsAndHudLayer: React.FC<Props> = ({
         fontFamily: 'Inter, "Segoe UI", Roboto, system-ui, sans-serif',
       }}
     >
-      {/* Screen-space Violent Combat Edge Impact Vignette on kills / wall slams */}
+      {/* Embed PeakCut's Anton font cleanly */}
+      <style>{`
+        @font-face {
+          font-family: 'PeakCutAnton';
+          src: url('${staticFile('fonts/Anton-Regular.ttf')}') format('truetype');
+          font-weight: 400;
+          font-style: normal;
+        }
+      `}</style>
+
+      {/* Screen-space Violent Combat Edge Impact Vignette */}
       {shake.flashColor && shake.flashAlpha > 0.01 && (
         <div
           style={{
@@ -121,16 +218,16 @@ export const CaptionsAndHudLayer: React.FC<Props> = ({
         }}
       />
 
-      {/* Bottom vignette */}
+      {/* Bottom vignette (keeps floating Anton letters crisp over dark background) */}
       <div
         style={{
           position: 'absolute',
           bottom: 0,
           left: 0,
           right: 0,
-          height: 520,
+          height: 460,
           background:
-            'linear-gradient(0deg, rgba(4,8,13,0.96) 0%, rgba(4,8,13,0.74) 58%, rgba(4,8,13,0) 100%)',
+            'linear-gradient(0deg, rgba(4,8,13,0.92) 0%, rgba(4,8,13,0.58) 55%, rgba(4,8,13,0) 100%)',
         }}
       />
 
@@ -261,7 +358,7 @@ export const CaptionsAndHudLayer: React.FC<Props> = ({
         )}
       </div>
 
-      {/* Valorant-Style Live Combat Killfeed Stack (Upper-Right under header) */}
+      {/* Live Combat Killfeed Stack */}
       {activeKills.length > 0 && (
         <div
           style={{
@@ -343,38 +440,79 @@ export const CaptionsAndHudLayer: React.FC<Props> = ({
         </div>
       )}
 
-      {/* Snappy Combat Captions in safe phone zone (y = 1440..1590) */}
-      {caption && (
+      {/* PeakCut "Hype" Subtitles: 1-2 words at a time, Anton font, ZERO box, active #FF3C3C pop + #FFD700 keywords */}
+      {activeGroup ? (
         <div
           style={{
             position: 'absolute',
-            left: 52,
-            right: 52,
-            top: 1440,
+            left: 60,
+            right: 60,
+            top: 1460,
+            height: 180,
             display: 'flex',
             justifyContent: 'center',
+            alignItems: 'center',
+            gap: Math.round(hypeFontSize * 0.34),
           }}
         >
+          {activeGroup.words.map((w, idx) => {
+            const a = Math.max(activeGroup.gStart, w.s);
+            const b =
+              idx + 1 < activeGroup.words.length
+                ? activeGroup.words[idx + 1].s
+                : activeGroup.gEnd;
+            const state = resolveHypeWordState(
+              editT,
+              a,
+              b,
+              w.display.length,
+              w.key
+            );
+            return (
+              <span
+                key={`${w.s}-${idx}`}
+                style={{
+                  position: 'relative',
+                  display: 'inline-block',
+                  zIndex: state.zIndex,
+                  fontFamily: "'PeakCutAnton', Impact, sans-serif",
+                  fontSize: hypeFontSize,
+                  lineHeight: 1.0,
+                  letterSpacing: 1.5,
+                  color: state.color,
+                  WebkitTextStroke: '14px #000000',
+                  paintOrder: 'stroke fill',
+                  textShadow: '0 6px 14px rgba(0, 0, 0, 0.85)',
+                  transform: `scale(${state.scale.toFixed(3)})`,
+                  transformOrigin: 'center center',
+                  whiteSpace: 'nowrap',
+                }}
+              >
+                {w.display}
+              </span>
+            );
+          })}
+        </div>
+      ) : (
+        caption &&
+        wordCaptions === undefined && (
           <div
             style={{
-              maxWidth: 950,
-              transform: `scale(${(caption.popScale ?? 1).toFixed(3)})`,
-              padding: '18px 30px',
-              borderRadius: 16,
-              backgroundColor: 'rgba(7, 12, 19, 0.92)',
-              border: '1.5px solid rgba(239, 68, 68, 0.32)',
-              boxShadow: '0 16px 40px rgba(0, 0, 0, 0.72)',
-              color: '#f8fafc',
-              fontSize: 38,
-              lineHeight: 1.3,
-              fontWeight: 800,
+              position: 'absolute',
+              left: 60,
+              right: 60,
+              top: 1460,
               textAlign: 'center',
-              letterSpacing: -0.2,
+              fontFamily: "'PeakCutAnton', Impact, sans-serif",
+              fontSize: 96,
+              color: '#FFFFFF',
+              WebkitTextStroke: '12px #000000',
+              paintOrder: 'stroke fill',
             }}
           >
-            {renderRichCaptionText(caption.text)}
+            {caption.text.replace(/\*/g, '').toUpperCase()}
           </div>
-        </div>
+        )
       )}
 
       {/* Riot Games Legal Jibber Jabber fan-content notice on closing hold */}
