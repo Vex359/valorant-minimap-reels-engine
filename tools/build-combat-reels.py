@@ -11,6 +11,7 @@ Builds frame-synced high-intensity combat reels + 48kHz stereo audio:
 import json
 import os
 import re
+import sys
 from difflib import SequenceMatcher
 from pathlib import Path
 import numpy as np
@@ -532,6 +533,11 @@ def render_combat_mix(
 
         elif kind == "spikePlant":
             mix_stereo(mix, make_spike_slam(rng), et)
+
+        elif kind == "flash":
+            # Heavy shadow/teleport air-rip + low punch (no bright/calm bells)
+            mix_stereo(mix, make_whip_whoosh(rng), max(0.0, et - 0.04))
+            mix_stereo(mix, make_wall_slam(rng) * 0.85, et)
 
     # Master bus soft-clipping limiter for loud, punchy short-form loudness
     master = np.tanh(mix * 1.18) * 0.94
@@ -1069,10 +1075,322 @@ def build_teaching(kokoro: Kokoro) -> None:
     render_combat_mix("teaching-a-fake-into-b", vo_mono, vo_env, round_data, reel_data)
 
 
+def build_prx_haven_ace(kokoro: Kokoro) -> None:
+    """Builds the 40-50s dramatic PRX vs NRG Haven Round 24 Omen-Ult Ace reel."""
+    segments = [
+        {
+            "tts": "Twelve eleven, Haven match point. Paper Rex just lost four straight rounds and call timeout.",
+            "caption": "*12–11, Haven match point — PRX lost *four straight rounds and call *timeout.",
+            "gap": 0.16,
+        },
+        {
+            "tts": "Coach Alex calls an illegal Omen lurk as N-R-G stack Mid and C.",
+            "caption": "Coach *alecks calls an *illegal Omen lurk as NRG stack Mid and C.",
+            "gap": 0.18,
+        },
+        {
+            "tts": "Nobody clears Lobby's corner. For-say-ken creeps silently behind them all.",
+            "caption": "*Nobody clears Lobby's corner — *f0rsakeN creeps silently behind them all.",
+            "gap": 0.18,
+        },
+        {
+            "tts": "Window explodes! Mah-da deletes Da-vai, as For-say-ken backstabs Ethan!",
+            "caption": "Window explodes! mada deletes *d4v41 as *f0rsakeN backstabs Ethan!",
+            "gap": 0.16,
+        },
+        {
+            "tts": "Forty five H-P! He swings two rifles, dropping Skuba and Spike-carrier Brock!",
+            "caption": "*45 HP! He swings two rifles, dropping *skuba and Spike-carrier *brawk!",
+            "gap": 0.24,
+        },
+        {
+            "tts": "Neon sprints to trade, expecting Omen to ult home safe.",
+            "caption": "Neon sprints to trade, expecting Omen to *ult *home safe.",
+            "gap": 0.18,
+        },
+        {
+            "tts": "Not For-say-ken! He ults backward straight into N-R-G's own spawn!",
+            "caption": "Not *f0rsakeN! He ults backward straight into *NRG'S *OWN *SPAWN!",
+            "gap": 0.30,
+        },
+        {
+            "tts": "Look at the trap! Mah-da chases a ghost and gets erased!",
+            "caption": "Look at the *trap! mada chases a ghost and gets *erased!",
+            "gap": 0.18,
+        },
+        {
+            "tts": "Final one vee one — Key-ko holds the Operator at Garden.",
+            "caption": "Final *1v1 — keiko holds the *Operator at Garden.",
+            "gap": 0.16,
+        },
+        {
+            "tts": "For-say-ken baits the shot, swings clean, and seals a thirteen eleven ACE!",
+            "caption": "*f0rsakeN baits the shot, swings clean — sealing a *13–11 *ACE!",
+            "gap": 1.15,
+        },
+    ]
+
+    vo_mono, vo_env, caps, word_caps = synthesize_vo_segments(kokoro, segments, lead=0.18)
+    total_dur = round(len(vo_mono) / SR, 2)
+
+    round_path = ROUNDS_DIR / "prx-haven-omen-ace.json"
+    round_data = json.loads(round_path.read_text(encoding="utf-8"))
+    round_data["events"] = [
+        {"id": "spike-start-brawk", "t": 0.0, "kind": "spikeCarry", "actor": "a3", "x": 0.245, "y": 0.645},
+        {
+            "id": "keiko-viper-wall", "t": 0.0, "endT": 36.5, "kind": "wallOn",
+            "actor": "a5", "team": "attacker", "ability": "toxic_screen",
+            "x": 0.625, "y": 0.625, "x2": 0.530, "y2": 0.255, "color": "#ef5350"
+        },
+        {
+            "id": "clong-smoke", "t": 0.0, "endT": 12.2, "kind": "smokeOn",
+            "actor": "d1", "team": "defender", "abilityIcon": "omen_dark_cover",
+            "x": 0.148, "y": 0.545, "radius": 0.044, "color": "#38bdf8"
+        },
+        {
+            "id": "mid-smoke", "t": 2.5, "endT": 16.5, "kind": "smokeOn",
+            "actor": "a1", "team": "attacker", "abilityIcon": "omen_dark_cover",
+            "x": 0.485, "y": 0.365, "radius": 0.046, "color": "#ef5350"
+        },
+        {
+            "id": "brawk-sova-drone", "t": 7.5, "endT": 13.0, "kind": "reconOn",
+            "actor": "a3", "team": "attacker", "abilityIcon": "sova_owl_drone",
+            "x": 0.215, "y": 0.395, "radius": 0.085, "color": "#f59e0b"
+        },
+        # Double contact across Haven: f0rsakeN backstabs Ethan while mada deletes d4v41 at C Window
+        {
+            "id": "ethan-pre-fire", "t": 14.55, "kind": "gunfire",
+            "actor": "a1", "targetActor": "d1", "weapon": "vandal", "shots": 2,
+            "x": 0.495, "y": 0.620
+        },
+        {
+            "id": "forsaken-k1-ethan", "t": 15.0, "kind": "kill",
+            "actor": "d1", "victim": "a1", "weapon": "phantom", "headshot": True, "shots": 2,
+            "x": 0.495, "y": 0.620
+        },
+        {
+            "id": "mada-kills-davai", "t": 15.4, "kind": "kill",
+            "actor": "a4", "victim": "d2", "weapon": "vandal", "headshot": True, "shots": 2,
+            "x": 0.352, "y": 0.405
+        },
+        # NRG pinches f0rsakeN into C Lobby corner (45 HP) — he swings out instead!
+        {
+            "id": "skuba-brawk-suppress", "t": 17.85, "kind": "gunfire",
+            "actor": "a2", "targetActor": "d1", "weapon": "vandal", "shots": 3,
+            "x": 0.312, "y": 0.692
+        },
+        {
+            "id": "brawk-suppress", "t": 18.10, "kind": "gunfire",
+            "actor": "a3", "targetActor": "d1", "weapon": "vandal", "shots": 3,
+            "x": 0.280, "y": 0.720
+        },
+        {
+            "id": "forsaken-k2-skuba", "t": 18.8, "kind": "kill",
+            "actor": "d1", "victim": "a2", "weapon": "phantom", "headshot": True, "shots": 2,
+            "x": 0.305, "y": 0.705
+        },
+        {
+            "id": "forsaken-k3-brawk", "t": 19.6, "kind": "kill",
+            "actor": "d1", "victim": "a3", "weapon": "phantom", "headshot": True, "shots": 2,
+            "x": 0.285, "y": 0.742
+        },
+        {
+            "id": "spike-drop-brawk", "t": 19.6, "kind": "spikeDrop",
+            "actor": "a3", "x": 0.285, "y": 0.742
+        },
+        # From the Shadows -> Attacker Side Spawn!
+        {
+            "id": "omen-ult-cast", "t": 21.75, "endT": 22.8, "kind": "flash",
+            "actor": "d1", "team": "defender", "ability": "from_the_shadows",
+            "x": 0.275, "y": 0.758, "radius": 0.068, "color": "#818cf8"
+        },
+        {
+            "id": "omen-ult-arrive", "t": 22.0, "endT": 23.4, "kind": "flash",
+            "actor": "d1", "team": "defender", "ability": "from_the_shadows",
+            "x": 0.448, "y": 0.895, "radius": 0.085, "color": "#3dd9b6"
+        },
+        # mada charges C Lobby blindly -> deleted from Spawn!
+        {
+            "id": "mada-chase-burst", "t": 27.55, "kind": "gunfire",
+            "actor": "a4", "targetActor": "d1", "weapon": "vandal", "shots": 2,
+            "x": 0.295, "y": 0.752
+        },
+        {
+            "id": "forsaken-k4-mada", "t": 28.0, "kind": "kill",
+            "actor": "d1", "victim": "a4", "weapon": "phantom", "headshot": True, "shots": 1,
+            "x": 0.300, "y": 0.755
+        },
+        # Final 1v1 vs keiko's Operator at A Garden -> 5th kill ACE!
+        {
+            "id": "keiko-op-whiff", "t": 32.5, "kind": "gunfire",
+            "actor": "a5", "targetActor": "d1", "weapon": "vandal", "shots": 1,
+            "x": 0.565, "y": 0.722
+        },
+        {
+            "id": "forsaken-k5-keiko-ace", "t": 34.2, "kind": "kill",
+            "actor": "d1", "victim": "a5", "weapon": "phantom", "headshot": True, "shots": 2,
+            "x": 0.565, "y": 0.722
+        },
+    ]
+    round_path.write_text(json.dumps(round_data, indent=2), encoding="utf-8")
+
+    c0, c1, c2, c3, c4, c5, c6, c7, c8, c9 = caps
+
+    remap = [
+        {"editT": 0.0, "roundT": 0.0},
+        {"editT": c1["startT"], "roundT": 2.5},
+        {"editT": c2["startT"], "roundT": 8.5},
+        {"editT": c3["startT"], "roundT": 12.2},
+        {"editT": c4["startT"], "roundT": 16.2},
+        {"editT": c5["startT"], "roundT": 20.6},
+        {"editT": c6["startT"], "roundT": 21.65},
+        {"editT": c7["startT"], "roundT": 24.4},
+        {"editT": c8["startT"], "roundT": 29.2},
+        {"editT": round(c9["endT"] - 0.55, 2), "roundT": 34.3},
+        {"editT": total_dur, "roundT": 37.0},
+    ]
+
+    def et_at(rt: float) -> float:
+        res = round_time_to_edit_time(rt, remap)
+        return round(res if res is not None else 0.0, 2)
+
+    reel_data = {
+        "reelId": "prx-haven-omen-ace",
+        "title": "PRX f0rsakeN — 1000-IQ Spawn Ult Ace",
+        "subtitle": "Masters Santiago · Round 24",
+        "fps": 30,
+        "width": 1080,
+        "height": 1920,
+        "durationSeconds": total_dur,
+        "audioSrc": "audio/prx-haven-omen-ace.wav",
+        "hidePortraitsInBlueprint": True,
+        "timeRemap": remap,
+        "camera": [
+            {"editT": 0.0, "x": 0.44, "y": 0.52, "zoom": 1.04, "transitionDuration": 0},
+            {"editT": c1["startT"], "x": 0.28, "y": 0.64, "zoom": 1.56, "transitionDuration": 0.14, "easing": "whip"},
+            {"editT": c2["startT"], "x": 0.27, "y": 0.71, "zoom": 1.88, "transitionDuration": 0.12, "easing": "whip"},
+            {"editT": c3["startT"], "x": 0.41, "y": 0.54, "zoom": 1.58, "transitionDuration": 0.13, "easing": "whip"},
+            {"editT": c4["startT"], "x": 0.33, "y": 0.72, "zoom": 1.98, "transitionDuration": 0.12, "easing": "whip"},
+            {"editT": c5["startT"], "x": 0.42, "y": 0.54, "zoom": 1.12, "transitionDuration": 0.14, "easing": "expo"},
+            {"editT": c6["startT"], "x": 0.40, "y": 0.56, "zoom": 1.18, "transitionDuration": 0.13, "easing": "whip"},
+            {"editT": c7["startT"], "x": 0.34, "y": 0.78, "zoom": 1.72, "transitionDuration": 0.13, "easing": "whip"},
+            {"editT": c8["startT"], "x": 0.50, "y": 0.76, "zoom": 1.92, "transitionDuration": 0.12, "easing": "whip"},
+        ],
+        "shakes": [
+            {"id": "sh-k1", "editT": et_at(15.0), "duration": 0.20, "intensityPx": 18, "rotationDeg": 0.8},
+            {"id": "sh-davai", "editT": et_at(15.4), "duration": 0.18, "intensityPx": 16, "rotationDeg": 0.7, "flashColor": "#ef4444"},
+            {"id": "sh-k2", "editT": et_at(18.8), "duration": 0.22, "intensityPx": 20, "rotationDeg": 0.9},
+            {"id": "sh-k3-drop", "editT": et_at(19.6), "duration": 0.26, "intensityPx": 24, "rotationDeg": 1.1, "flashColor": "#ef4444"},
+            {"id": "sh-ult-slam", "editT": et_at(22.0), "duration": 0.30, "intensityPx": 26, "rotationDeg": 1.2, "flashColor": "#818cf8"},
+            {"id": "sh-k4-mada", "editT": et_at(28.0), "duration": 0.24, "intensityPx": 22, "rotationDeg": 1.0, "flashColor": "#3dd9b6"},
+            {"id": "sh-k5-ace", "editT": et_at(34.2), "duration": 0.34, "intensityPx": 28, "rotationDeg": 1.3, "flashColor": "#facc15"},
+        ],
+        "visualModes": [
+            {
+                "startT": round(c5["startT"] - 0.04, 2),
+                "endT": round(c7["startT"] - 0.04, 2),
+                "mode": "blueprint",
+                "dissolveIn": 0.14,
+                "dissolveOut": 0.12,
+            }
+        ],
+        "spotlights": [
+            {
+                "id": "spot-lurk-corner",
+                "startT": c2["startT"],
+                "endT": c2["endT"],
+                "fadeIn": 0.10,
+                "fadeOut": 0.10,
+                "dimLuma": 0.16,
+                "targetActor": "d1",
+                "radius": 0.088,
+            },
+            {
+                "id": "spot-spawn-1v1",
+                "startT": c8["startT"],
+                "endT": round(c8["endT"] + 0.6, 2),
+                "fadeIn": 0.10,
+                "fadeOut": 0.10,
+                "dimLuma": 0.18,
+                "targetActor": "a5",
+                "radius": 0.085,
+            },
+        ],
+        "subjectCallouts": [
+            {"startT": c1["startT"], "endT": c2["endT"], "actor": "d1", "label": "Deep Lurk"},
+            {"startT": c4["startT"], "endT": c4["endT"], "actor": "d1", "label": "45 HP"},
+            {"startT": c6["startT"], "endT": c7["endT"], "actor": "d1", "label": "Spawn Ult"},
+            {"startT": c8["startT"], "endT": round(c9["endT"] - 0.3, 2), "actor": "a5", "label": "Operator"},
+        ],
+        "countBadges": [
+            {
+                "startT": c1["startT"],
+                "endT": c1["endT"],
+                "badges": [
+                    {"x": 0.28, "y": 0.61, "text": "4"},
+                    {"x": 0.14, "y": 0.57, "text": "1"},
+                ],
+            }
+        ],
+        "blueprintOverlays": [
+            {
+                "id": "expected-safe-ult",
+                "kind": "redArrow",
+                "startT": round(c5["startT"] + 0.18, 2),
+                "endT": round(c7["startT"] - 0.04, 2),
+                "drawDuration": 0.30,
+                "points": [[0.275, 0.758], [0.220, 0.460], [0.560, 0.165]],
+                "color": "#ef4444",
+                "dashed": True,
+            },
+            {
+                "id": "actual-spawn-ult",
+                "kind": "blueCurve",
+                "startT": round(c6["startT"] + 0.15, 2),
+                "endT": round(c7["startT"] - 0.04, 2),
+                "drawDuration": 0.28,
+                "points": [[0.275, 0.758], [0.355, 0.875], [0.448, 0.895]],
+                "color": "#38bdf8",
+                "endBadgeIcon": "omen_from_the_shadows",
+            },
+            {
+                "id": "spawn-trap-pulse",
+                "kind": "zonePulse",
+                "startT": round(c6["startT"] + 0.48, 2),
+                "endT": round(c7["startT"] - 0.04, 2),
+                "drawDuration": 0.22,
+                "points": [[0.448, 0.895]],
+                "color": "#3dd9b6",
+            },
+            {
+                "id": "mada-trap-chase",
+                "kind": "redArrow",
+                "startT": round(c5["startT"] + 0.55, 2),
+                "endT": round(c7["startT"] - 0.04, 2),
+                "drawDuration": 0.26,
+                "points": [[0.230, 0.405], [0.145, 0.520], [0.165, 0.720], [0.300, 0.755]],
+                "color": "#ef4444",
+            },
+        ],
+        "captions": caps,
+        "wordCaptions": word_caps,
+    }
+
+    (REELS_DIR / "prx-haven-omen-ace-reel.json").write_text(
+        json.dumps(reel_data, indent=2), encoding="utf-8"
+    )
+    render_combat_mix("prx-haven-omen-ace", vo_mono, vo_env, round_data, reel_data)
+
+
 def main() -> None:
+    targets = set(sys.argv[1:]) or {"pilot", "teaching", "haven"}
     kokoro = Kokoro(str(KDIR / "kokoro-v1.0.onnx"), str(KDIR / "voices-v1.0.bin"))
-    build_pilot(kokoro)
-    build_teaching(kokoro)
+    if "pilot" in targets:
+        build_pilot(kokoro)
+    if "teaching" in targets:
+        build_teaching(kokoro)
+    if "haven" in targets:
+        build_prx_haven_ace(kokoro)
 
 
 if __name__ == "__main__":

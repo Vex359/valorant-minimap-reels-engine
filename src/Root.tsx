@@ -9,11 +9,17 @@ import pilotReelJson from '../data/reels/fnatic-vs-loud-lockin-pilot.json';
 import teachingRoundJson from '../data/rounds/teaching-a-fake-into-b.json';
 import teachingReelJson from '../data/reels/teaching-a-fake-into-b-reel.json';
 
+import havenRoundJson from '../data/rounds/prx-haven-omen-ace.json';
+import havenReelJson from '../data/reels/prx-haven-omen-ace-reel.json';
+
 const pilotRound = pilotRoundJson as unknown as RoundData;
 const pilotReel = pilotReelJson as unknown as ReelEditData;
 
 const teachingRound = teachingRoundJson as unknown as RoundData;
 const teachingReel = teachingReelJson as unknown as ReelEditData;
+
+const havenRound = havenRoundJson as unknown as RoundData;
+const havenReel = havenReelJson as unknown as ReelEditData;
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -42,6 +48,20 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{
           round: teachingRound,
           reel: teachingReel,
+        }}
+      />
+      <Composition
+        id="PrxHavenOmenAce"
+        component={MinimapReel as unknown as React.FC<Record<string, unknown>>}
+        durationInFrames={Math.round(
+          havenReel.durationSeconds * havenReel.fps
+        )}
+        fps={havenReel.fps}
+        width={havenReel.width}
+        height={havenReel.height}
+        defaultProps={{
+          round: havenRound,
+          reel: havenReel,
         }}
       />
     </>

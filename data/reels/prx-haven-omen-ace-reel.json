@@ -1,0 +1,948 @@
+{
+  "reelId": "prx-haven-omen-ace",
+  "title": "PRX f0rsakeN \u2014 1000-IQ Spawn Ult Ace",
+  "subtitle": "Masters Santiago \u00b7 Round 24",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationSeconds": 42.39,
+  "audioSrc": "audio/prx-haven-omen-ace.wav",
+  "hidePortraitsInBlueprint": true,
+  "timeRemap": [
+    {
+      "editT": 0.0,
+      "roundT": 0.0
+    },
+    {
+      "editT": 5.424,
+      "roundT": 2.5
+    },
+    {
+      "editT": 9.697,
+      "roundT": 8.5
+    },
+    {
+      "editT": 13.926,
+      "roundT": 12.2
+    },
+    {
+      "editT": 18.177,
+      "roundT": 16.2
+    },
+    {
+      "editT": 23.009,
+      "roundT": 20.6
+    },
+    {
+      "editT": 26.508,
+      "roundT": 21.65
+    },
+    {
+      "editT": 30.652,
+      "roundT": 24.4
+    },
+    {
+      "editT": 33.578,
+      "roundT": 29.2
+    },
+    {
+      "editT": 40.69,
+      "roundT": 34.3
+    },
+    {
+      "editT": 42.39,
+      "roundT": 37.0
+    }
+  ],
+  "camera": [
+    {
+      "editT": 0.0,
+      "x": 0.44,
+      "y": 0.52,
+      "zoom": 1.04,
+      "transitionDuration": 0
+    },
+    {
+      "editT": 5.424,
+      "x": 0.28,
+      "y": 0.64,
+      "zoom": 1.56,
+      "transitionDuration": 0.14,
+      "easing": "whip"
+    },
+    {
+      "editT": 9.697,
+      "x": 0.27,
+      "y": 0.71,
+      "zoom": 1.88,
+      "transitionDuration": 0.12,
+      "easing": "whip"
+    },
+    {
+      "editT": 13.926,
+      "x": 0.41,
+      "y": 0.54,
+      "zoom": 1.58,
+      "transitionDuration": 0.13,
+      "easing": "whip"
+    },
+    {
+      "editT": 18.177,
+      "x": 0.33,
+      "y": 0.72,
+      "zoom": 1.98,
+      "transitionDuration": 0.12,
+      "easing": "whip"
+    },
+    {
+      "editT": 23.009,
+      "x": 0.42,
+      "y": 0.54,
+      "zoom": 1.12,
+      "transitionDuration": 0.14,
+      "easing": "expo"
+    },
+    {
+      "editT": 26.508,
+      "x": 0.4,
+      "y": 0.56,
+      "zoom": 1.18,
+      "transitionDuration": 0.13,
+      "easing": "whip"
+    },
+    {
+      "editT": 30.652,
+      "x": 0.34,
+      "y": 0.78,
+      "zoom": 1.72,
+      "transitionDuration": 0.13,
+      "easing": "whip"
+    },
+    {
+      "editT": 33.578,
+      "x": 0.5,
+      "y": 0.76,
+      "zoom": 1.92,
+      "transitionDuration": 0.12,
+      "easing": "whip"
+    }
+  ],
+  "shakes": [
+    {
+      "id": "sh-k1",
+      "editT": 16.9,
+      "duration": 0.2,
+      "intensityPx": 18,
+      "rotationDeg": 0.8
+    },
+    {
+      "id": "sh-davai",
+      "editT": 17.33,
+      "duration": 0.18,
+      "intensityPx": 16,
+      "rotationDeg": 0.7,
+      "flashColor": "#ef4444"
+    },
+    {
+      "id": "sh-k2",
+      "editT": 21.03,
+      "duration": 0.22,
+      "intensityPx": 20,
+      "rotationDeg": 0.9
+    },
+    {
+      "id": "sh-k3-drop",
+      "editT": 21.91,
+      "duration": 0.26,
+      "intensityPx": 24,
+      "rotationDeg": 1.1,
+      "flashColor": "#ef4444"
+    },
+    {
+      "id": "sh-ult-slam",
+      "editT": 27.04,
+      "duration": 0.3,
+      "intensityPx": 26,
+      "rotationDeg": 1.2,
+      "flashColor": "#818cf8"
+    },
+    {
+      "id": "sh-k4-mada",
+      "editT": 32.85,
+      "duration": 0.24,
+      "intensityPx": 22,
+      "rotationDeg": 1.0,
+      "flashColor": "#3dd9b6"
+    },
+    {
+      "id": "sh-k5-ace",
+      "editT": 40.55,
+      "duration": 0.34,
+      "intensityPx": 28,
+      "rotationDeg": 1.3,
+      "flashColor": "#facc15"
+    }
+  ],
+  "visualModes": [
+    {
+      "startT": 22.97,
+      "endT": 30.61,
+      "mode": "blueprint",
+      "dissolveIn": 0.14,
+      "dissolveOut": 0.12
+    }
+  ],
+  "spotlights": [
+    {
+      "id": "spot-lurk-corner",
+      "startT": 9.697,
+      "endT": 13.746,
+      "fadeIn": 0.1,
+      "fadeOut": 0.1,
+      "dimLuma": 0.16,
+      "targetActor": "d1",
+      "radius": 0.088
+    },
+    {
+      "id": "spot-spawn-1v1",
+      "startT": 33.578,
+      "endT": 37.3,
+      "fadeIn": 0.1,
+      "fadeOut": 0.1,
+      "dimLuma": 0.18,
+      "targetActor": "a5",
+      "radius": 0.085
+    }
+  ],
+  "subjectCallouts": [
+    {
+      "startT": 5.424,
+      "endT": 13.746,
+      "actor": "d1",
+      "label": "Deep Lurk"
+    },
+    {
+      "startT": 18.177,
+      "endT": 22.769,
+      "actor": "d1",
+      "label": "45 HP"
+    },
+    {
+      "startT": 26.508,
+      "endT": 33.398,
+      "actor": "d1",
+      "label": "Spawn Ult"
+    },
+    {
+      "startT": 33.578,
+      "endT": 40.94,
+      "actor": "a5",
+      "label": "Operator"
+    }
+  ],
+  "countBadges": [
+    {
+      "startT": 5.424,
+      "endT": 9.517,
+      "badges": [
+        {
+          "x": 0.28,
+          "y": 0.61,
+          "text": "4"
+        },
+        {
+          "x": 0.14,
+          "y": 0.57,
+          "text": "1"
+        }
+      ]
+    }
+  ],
+  "blueprintOverlays": [
+    {
+      "id": "expected-safe-ult",
+      "kind": "redArrow",
+      "startT": 23.19,
+      "endT": 30.61,
+      "drawDuration": 0.3,
+      "points": [
+        [
+          0.275,
+          0.758
+        ],
+        [
+          0.22,
+          0.46
+        ],
+        [
+          0.56,
+          0.165
+        ]
+      ],
+      "color": "#ef4444",
+      "dashed": true
+    },
+    {
+      "id": "actual-spawn-ult",
+      "kind": "blueCurve",
+      "startT": 26.66,
+      "endT": 30.61,
+      "drawDuration": 0.28,
+      "points": [
+        [
+          0.275,
+          0.758
+        ],
+        [
+          0.355,
+          0.875
+        ],
+        [
+          0.448,
+          0.895
+        ]
+      ],
+      "color": "#38bdf8",
+      "endBadgeIcon": "omen_from_the_shadows"
+    },
+    {
+      "id": "spawn-trap-pulse",
+      "kind": "zonePulse",
+      "startT": 26.99,
+      "endT": 30.61,
+      "drawDuration": 0.22,
+      "points": [
+        [
+          0.448,
+          0.895
+        ]
+      ],
+      "color": "#3dd9b6"
+    },
+    {
+      "id": "mada-trap-chase",
+      "kind": "redArrow",
+      "startT": 23.56,
+      "endT": 30.61,
+      "drawDuration": 0.26,
+      "points": [
+        [
+          0.23,
+          0.405
+        ],
+        [
+          0.145,
+          0.52
+        ],
+        [
+          0.165,
+          0.72
+        ],
+        [
+          0.3,
+          0.755
+        ]
+      ],
+      "color": "#ef4444"
+    }
+  ],
+  "captions": [
+    {
+      "startT": 0.18,
+      "endT": 5.264,
+      "text": "*12\u201311, Haven match point \u2014 PRX lost *four straight rounds and call *timeout."
+    },
+    {
+      "startT": 5.424,
+      "endT": 9.517,
+      "text": "Coach *alecks calls an *illegal Omen lurk as NRG stack Mid and C."
+    },
+    {
+      "startT": 9.697,
+      "endT": 13.746,
+      "text": "*Nobody clears Lobby's corner \u2014 *f0rsakeN creeps silently behind them all."
+    },
+    {
+      "startT": 13.926,
+      "endT": 18.017,
+      "text": "Window explodes! mada deletes *d4v41 as *f0rsakeN backstabs Ethan!"
+    },
+    {
+      "startT": 18.177,
+      "endT": 22.769,
+      "text": "*45 HP! He swings two rifles, dropping *skuba and Spike-carrier *brawk!"
+    },
+    {
+      "startT": 23.009,
+      "endT": 26.328,
+      "text": "Neon sprints to trade, expecting Omen to *ult *home safe."
+    },
+    {
+      "startT": 26.508,
+      "endT": 30.352,
+      "text": "Not *f0rsakeN! He ults backward straight into *NRG'S *OWN *SPAWN!"
+    },
+    {
+      "startT": 30.652,
+      "endT": 33.398,
+      "text": "Look at the *trap! mada chases a ghost and gets *erased!"
+    },
+    {
+      "startT": 33.578,
+      "endT": 36.697,
+      "text": "Final *1v1 \u2014 keiko holds the *Operator at Garden."
+    },
+    {
+      "startT": 36.857,
+      "endT": 41.236,
+      "text": "*f0rsakeN baits the shot, swings clean \u2014 sealing a *13\u201311 *ACE!"
+    }
+  ],
+  "wordCaptions": [
+    {
+      "w": "12\u201311,",
+      "s": 0.18,
+      "e": 0.855,
+      "key": true
+    },
+    {
+      "w": "Haven",
+      "s": 0.87,
+      "e": 1.335
+    },
+    {
+      "w": "match",
+      "s": 1.35,
+      "e": 1.725
+    },
+    {
+      "w": "point",
+      "s": 1.74,
+      "e": 2.075
+    },
+    {
+      "w": "PRX",
+      "s": 2.09,
+      "e": 2.405
+    },
+    {
+      "w": "lost",
+      "s": 2.42,
+      "e": 2.705
+    },
+    {
+      "w": "four",
+      "s": 2.72,
+      "e": 3.005,
+      "key": true
+    },
+    {
+      "w": "straight",
+      "s": 3.02,
+      "e": 3.445
+    },
+    {
+      "w": "rounds",
+      "s": 3.46,
+      "e": 3.865
+    },
+    {
+      "w": "and",
+      "s": 3.88,
+      "e": 4.185
+    },
+    {
+      "w": "call",
+      "s": 4.2,
+      "e": 4.535
+    },
+    {
+      "w": "timeout.",
+      "s": 4.55,
+      "e": 5.305,
+      "key": true
+    },
+    {
+      "w": "Coach",
+      "s": 5.424,
+      "e": 5.669
+    },
+    {
+      "w": "alecks",
+      "s": 5.684,
+      "e": 6.099,
+      "key": true
+    },
+    {
+      "w": "calls",
+      "s": 6.114,
+      "e": 6.359
+    },
+    {
+      "w": "an",
+      "s": 6.374,
+      "e": 6.609
+    },
+    {
+      "w": "illegal",
+      "s": 6.624,
+      "e": 7.219,
+      "key": true
+    },
+    {
+      "w": "Omen",
+      "s": 7.234,
+      "e": 7.599
+    },
+    {
+      "w": "lurk",
+      "s": 7.614,
+      "e": 7.839
+    },
+    {
+      "w": "as",
+      "s": 7.854,
+      "e": 8.039
+    },
+    {
+      "w": "NRG",
+      "s": 8.054,
+      "e": 8.269
+    },
+    {
+      "w": "stack",
+      "s": 8.284,
+      "e": 8.539
+    },
+    {
+      "w": "Mid",
+      "s": 8.554,
+      "e": 8.769
+    },
+    {
+      "w": "and",
+      "s": 8.784,
+      "e": 9.029
+    },
+    {
+      "w": "C.",
+      "s": 9.044,
+      "e": 9.396
+    },
+    {
+      "w": "Nobody",
+      "s": 9.697,
+      "e": 10.172,
+      "key": true
+    },
+    {
+      "w": "clears",
+      "s": 10.187,
+      "e": 10.432
+    },
+    {
+      "w": "Lobby's",
+      "s": 10.447,
+      "e": 10.802
+    },
+    {
+      "w": "corner",
+      "s": 10.817,
+      "e": 11.192
+    },
+    {
+      "w": "f0rsakeN",
+      "s": 11.207,
+      "e": 12.082,
+      "key": true
+    },
+    {
+      "w": "creeps",
+      "s": 12.097,
+      "e": 12.372
+    },
+    {
+      "w": "silently",
+      "s": 12.387,
+      "e": 12.872
+    },
+    {
+      "w": "behind",
+      "s": 12.887,
+      "e": 13.262
+    },
+    {
+      "w": "them",
+      "s": 13.277,
+      "e": 13.452
+    },
+    {
+      "w": "all.",
+      "s": 13.467,
+      "e": 13.798
+    },
+    {
+      "w": "Window",
+      "s": 13.926,
+      "e": 14.251
+    },
+    {
+      "w": "explodes!",
+      "s": 14.266,
+      "e": 14.821
+    },
+    {
+      "w": "mada",
+      "s": 14.836,
+      "e": 15.091
+    },
+    {
+      "w": "deletes",
+      "s": 15.106,
+      "e": 15.571
+    },
+    {
+      "w": "d4v41",
+      "s": 15.586,
+      "e": 16.131,
+      "key": true
+    },
+    {
+      "w": "as",
+      "s": 16.146,
+      "e": 16.331
+    },
+    {
+      "w": "f0rsakeN",
+      "s": 16.346,
+      "e": 17.211,
+      "key": true
+    },
+    {
+      "w": "backstabs",
+      "s": 17.226,
+      "e": 17.621
+    },
+    {
+      "w": "Ethan!",
+      "s": 17.636,
+      "e": 18.074
+    },
+    {
+      "w": "45",
+      "s": 18.177,
+      "e": 18.542,
+      "key": true
+    },
+    {
+      "w": "HP!",
+      "s": 18.557,
+      "e": 19.044
+    },
+    {
+      "w": "He",
+      "s": 19.097,
+      "e": 19.332
+    },
+    {
+      "w": "swings",
+      "s": 19.347,
+      "e": 19.682
+    },
+    {
+      "w": "two",
+      "s": 19.697,
+      "e": 19.962
+    },
+    {
+      "w": "rifles,",
+      "s": 19.977,
+      "e": 20.524
+    },
+    {
+      "w": "dropping",
+      "s": 20.517,
+      "e": 20.982
+    },
+    {
+      "w": "skuba",
+      "s": 20.997,
+      "e": 21.392,
+      "key": true
+    },
+    {
+      "w": "and",
+      "s": 21.407,
+      "e": 21.652
+    },
+    {
+      "w": "Spike-carrier",
+      "s": 21.667,
+      "e": 22.382
+    },
+    {
+      "w": "brawk!",
+      "s": 22.397,
+      "e": 22.813,
+      "key": true
+    },
+    {
+      "w": "Neon",
+      "s": 23.009,
+      "e": 23.224
+    },
+    {
+      "w": "sprints",
+      "s": 23.239,
+      "e": 23.504
+    },
+    {
+      "w": "to",
+      "s": 23.519,
+      "e": 23.704
+    },
+    {
+      "w": "trade,",
+      "s": 23.719,
+      "e": 24.186
+    },
+    {
+      "w": "expecting",
+      "s": 24.409,
+      "e": 24.914
+    },
+    {
+      "w": "Omen",
+      "s": 24.929,
+      "e": 25.254
+    },
+    {
+      "w": "to",
+      "s": 25.269,
+      "e": 25.424
+    },
+    {
+      "w": "ult",
+      "s": 25.439,
+      "e": 25.594,
+      "key": true
+    },
+    {
+      "w": "home",
+      "s": 25.609,
+      "e": 25.884,
+      "key": true
+    },
+    {
+      "w": "safe.",
+      "s": 25.899,
+      "e": 26.325
+    },
+    {
+      "w": "Not",
+      "s": 26.508,
+      "e": 26.663
+    },
+    {
+      "w": "f0rsakeN!",
+      "s": 26.678,
+      "e": 27.462,
+      "key": true
+    },
+    {
+      "w": "He",
+      "s": 27.638,
+      "e": 27.873
+    },
+    {
+      "w": "ults",
+      "s": 27.888,
+      "e": 28.163
+    },
+    {
+      "w": "backward",
+      "s": 28.178,
+      "e": 28.673
+    },
+    {
+      "w": "straight",
+      "s": 28.688,
+      "e": 29.013
+    },
+    {
+      "w": "into",
+      "s": 29.028,
+      "e": 29.403
+    },
+    {
+      "w": "NRG'S",
+      "s": 29.418,
+      "e": 29.653,
+      "key": true
+    },
+    {
+      "w": "OWN",
+      "s": 29.668,
+      "e": 29.873,
+      "key": true
+    },
+    {
+      "w": "SPAWN!",
+      "s": 29.888,
+      "e": 30.337,
+      "key": true
+    },
+    {
+      "w": "Look",
+      "s": 30.652,
+      "e": 30.737
+    },
+    {
+      "w": "at",
+      "s": 30.752,
+      "e": 30.837
+    },
+    {
+      "w": "the",
+      "s": 30.852,
+      "e": 30.927
+    },
+    {
+      "w": "trap!",
+      "s": 30.942,
+      "e": 31.14,
+      "key": true
+    },
+    {
+      "w": "mada",
+      "s": 31.362,
+      "e": 31.677
+    },
+    {
+      "w": "chases",
+      "s": 31.692,
+      "e": 32.027
+    },
+    {
+      "w": "a",
+      "s": 32.042,
+      "e": 32.157
+    },
+    {
+      "w": "ghost",
+      "s": 32.172,
+      "e": 32.377
+    },
+    {
+      "w": "and",
+      "s": 32.392,
+      "e": 32.547
+    },
+    {
+      "w": "gets",
+      "s": 32.562,
+      "e": 32.787
+    },
+    {
+      "w": "erased!",
+      "s": 32.802,
+      "e": 33.363,
+      "key": true
+    },
+    {
+      "w": "Final",
+      "s": 33.578,
+      "e": 33.923
+    },
+    {
+      "w": "1v1",
+      "s": 33.938,
+      "e": 34.283,
+      "key": true
+    },
+    {
+      "w": "keiko",
+      "s": 34.298,
+      "e": 34.703
+    },
+    {
+      "w": "holds",
+      "s": 34.718,
+      "e": 35.013
+    },
+    {
+      "w": "the",
+      "s": 35.028,
+      "e": 35.263
+    },
+    {
+      "w": "Operator",
+      "s": 35.278,
+      "e": 35.913,
+      "key": true
+    },
+    {
+      "w": "at",
+      "s": 35.928,
+      "e": 36.093
+    },
+    {
+      "w": "Garden.",
+      "s": 36.108,
+      "e": 36.662
+    },
+    {
+      "w": "f0rsakeN",
+      "s": 36.857,
+      "e": 37.822,
+      "key": true
+    },
+    {
+      "w": "baits",
+      "s": 37.837,
+      "e": 38.112
+    },
+    {
+      "w": "the",
+      "s": 38.127,
+      "e": 38.362
+    },
+    {
+      "w": "shot,",
+      "s": 38.377,
+      "e": 38.717
+    },
+    {
+      "w": "swings",
+      "s": 38.737,
+      "e": 39.092
+    },
+    {
+      "w": "clean",
+      "s": 39.107,
+      "e": 39.372
+    },
+    {
+      "w": "sealing",
+      "s": 39.387,
+      "e": 39.832
+    },
+    {
+      "w": "a",
+      "s": 39.847,
+      "e": 40.042
+    },
+    {
+      "w": "13\u201311",
+      "s": 40.057,
+      "e": 40.622,
+      "key": true
+    },
+    {
+      "w": "ACE!",
+      "s": 40.637,
+      "e": 41.191,
+      "key": true
+    }
+  ]
+}
