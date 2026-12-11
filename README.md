@@ -1,84 +1,80 @@
-# Valorant Minimap Reels Engine
+# Valorant VCT Minimap Animation Engine
 
-A pure top-down **SVG + JSON + Remotion** vertical shorts engine (`1080 × 1920 @ 30fps`) built for high-intensity Valorant tactical breakdowns — **zero gameplay footage**, just crisp animated minimaps, blueprint diagrams, gunfire tracers, screen shakes, live killfeeds, voiceover, and battle music.
+A pure top-down **SVG/PNG + JSON + Remotion** vertical shorts engine (`1080 × 1920 @ 30fps`) designed to explain **crazy VCT pro Valorant rounds purely in animated tactical style** — zero raw gameplay cutaways, just pixel-accurate animated minimaps, tactical blueprint breakdowns, real Valorant Standard Vandal & Phantom gunfire, screen shakes, live killfeeds, **your voiceover**, and **trending no-lyric instrumental music**.
 
 ---
 
-## How to Prompt the AI Agent to Make a Video
+## How to Use It (What You Need to Provide)
 
-You **do not** need to write JSON, coordinates, or keyframes yourself. Just give the AI agent any of these **3 simple inputs**:
+Just prompt the AI agent and provide these **3 things**:
 
-1. **A Pro Match or Round**
-   > *"Make a 30s minimap short of PRX vs EG on Lotus Round 11 — explain how the flank broke the hold."*
-2. **A Simple Script or Rough Beats (with Valorant Callouts)**
-   > *"Map: Icebox. 2 attackers fake A with a Viper smoke, pull the Mid defender over, then 3 attackers burst B Main onto the solo anchor and plant."*
-   *(Just name the map, teams/agents, and what happens — no coordinates needed.)*
-3. **A VOD Link or Gameplay/Minimap Recording**
-   > *"Watch this clip from `04:10` to `04:55` and turn the play into a 25s minimap breakdown."*
+1. **A Video Clip of the Whole Round** *(Required)*
+   Give the AI agent a video file (`.mp4`/`.mkv`/`.mov`) or VOD link + timestamps covering the **entire round** you want explained. The agent reads player coordinates, utility, and kill timings straight from the in-game observer minimap and automatically snaps/routes paths inside playable corridors (`0` out-of-bounds movement).
+2. **Your Voiceover Recording** *(Required — No Local/AI TTS)*
+   The agent will draft a tight narration script first and ask you to send your voiceover recording (`.wav`, `.mp3`, or `.m4a`). It then automatically aligns **PeakCut Hype** word-by-word captions, combat SFX, and ducked music directly to your voice.
+3. **Music Preference (Optional)**
+   By default, the agent sources **trending high-energy no-lyric instrumental music** (no vocals, **no phonk**, no calm bells/chimes), or you can hand it any specific non-vocal track.
 
-> **For AI Agents:** See [setup_instructions.md](setup_instructions.md) for full environment setup, audio synthesis, asset calibration, and timeline rules.
+> **For AI Agents & Fresh PCs:**
+> - **Brand-new PC (even with no Python, Node, or FFmpeg installed)?** Follow [INSTALL.md](INSTALL.md) from start to finish (includes automated `winget` / `brew` / `apt` setup and avoids Windows 11 Smart App Control `uv` / `meson.exe` issues).
+> - **Full AI production workflow:** Read [setup_instructions.md](setup_instructions.md).
 
 ---
 
 ## Ready-to-Use Maps (All 13 Current Valorant Maps)
 
-Every map in Valorant right now is **already measured pixel-by-pixel** from Riot's official geometry, oriented Attackers-at-Bottom, and ready to pick directly (`minimap.png`, `blueprint.png`, and exact callout coordinates in `public/assets/maps/<mapId>/manifest.json`):
+Every current Valorant map is **already measured pixel-by-pixel** (`2048×2048`) from Riot's official geometry, oriented Attackers-at-Bottom, and verified (`<= 0.01px` registration residual) in `public/assets/maps/<mapId>/`:
 
 `abyss` · `ascent` · `bind` · `breeze` · `corrode` · `fracture` · `haven` · `icebox` · `lotus` · `pearl` · `split` · `summit` · `sunset`
 
-Just pick the map you want in your prompt — no extra map setup needed.
+Plus automatic **`snap-and-route-tracks.py`** A* walkable corridor routing ensures players stay inside the map and never walk through walls.
 
 ---
 
 ## What the Engine Renders
 
-- **Pixel-Accurate Minimaps & Blueprints:** All 13 maps (`2048×2048`) derived pixel-for-pixel from Riot's official map geometry, with sequential `mintLine`, `blueCurve`, and `redArrow` overlays.
-- **Dynamic Combat Visuals:** Muzzle flashes, glowing bullet tracers, armor sparks, shooter recoil kicks, radial kill shatters, permanent `X` death markers, and a live Valorant-style killfeed.
-- **Snappy Camera, Trauma Shakes & Hype Subtitles:** `0.10–0.14s` whip-snap camera zooms, feathered spotlights, crimson impact vignettes, and PeakCut **Hype** subtitles (`Anton` uppercase, 1–2 word pop, zero box).
-- **48 kHz Combat Audio:** Local Kokoro-82M voiceover, sidechained **140 BPM dark battle beat**, real Valorant **Standard Vandal & Phantom** gunfire, headshot crunches, and mechanical spike slams.
+- **Pure Top-Down Minimap & Blueprint Style:** Crisp 2048px Riot-calibrated minimaps and dark Blueprint schematics with sequential `mintLine`, `blueCurve`, and `redArrow` overlays.
+- **Violent Gunfire & Combat Visuals:** Muzzle flashes, bullet tracers, armor sparks, shooter recoil kicks, lethal kill crosshairs, permanent `X` markers, trauma shakes, and a live killfeed.
+- **Snappy Motion & PeakCut Hype Captions:** `0.11–0.14s` whip-snap camera zooms, feathered spotlights, `Anton` uppercase Hype captions (1–2 words pop in crimson `#FF3C3C` and gold `*` highlights, no box).
+- **48 kHz User-Voiceover Combat Mix (`tools/mix-user-reel.py`):** Your voiceover + sidechain-ducked trending instrumental music + real Valorant **Standard Vandal & Phantom** shots, headshot crunches, whip-zoom whooshes, and mechanical slams.
 
 ---
 
-## Quick Start
+## Quick Start (Once Tools Are Installed via [INSTALL.md](INSTALL.md))
 
-```bash
-# 1. Install dependencies
+```powershell
+# 1. Install Node deps & create clean Python 3.12 binary-wheel venv
 npm install
-npm run typecheck
+py -3.12 -m venv .venv
+.\.venv\Scripts\pip.exe install --upgrade pip
+.\.venv\Scripts\pip.exe install --only-binary=:all: -r requirements.txt
 
-# 2. Verify 3-landmark map registration
+# 2. Verify TypeScript & 13-map calibration
+npm run typecheck
 npm run calibrate
 
-# 3. Preview & scrub timelines in Remotion Studio
+# 3. Preview or render included animated examples
 npm run studio
-
-# 4. Render included 1080x1920 H.264 MP4 shorts
-npm run render:pilot      # FNATIC vs. LOUD LOCK//IN Icebox R15
+npm run render:haven      # PRX vs NRG Haven R24 Omen Spawn-Ult Ace
+npm run render:pilot      # FNATIC vs LOUD LOCK//IN Icebox R15
 npm run render:teaching   # Icebox A-Fake-Into-B Playbook
 ```
-
-### Regenerating Audio (Optional)
-Pre-mixed `48 kHz` WAV files are already included in `public/audio/`. To re-synthesize voiceover, battle music, and gunfire SFX locally:
-```bash
-pip install -r requirements.txt
-python tools/build-combat-reels.py
-```
-*(Requires Kokoro-82M ONNX models in `~/.faceless-shorts/kokoro/` — see [setup_instructions.md](setup_instructions.md).)*
 
 ---
 
 ## Project Structure
 
 ```text
-data/rounds/          # Factual round timelines (player waypoints, utility, gunfire, kills, spike)
+INSTALL.md            # From-zero installation guide for blank PCs (Windows/macOS/Linux + Python 3.12 binary fix)
+setup_instructions.md # Mandatory production rules & workflow for AI agents
+data/rounds/          # Factual round timelines (A*-verified waypoints, utility, gunfire, kills, spike)
 data/reels/           # Edit timelines (timeRemap, whip-zoom camera, shakes, spotlights, captions)
-public/assets/        # Cached Valorant-API icons + pixel-accurate maps (all 13 Valorant maps)
-public/audio/         # Mastered 48kHz stereo combat audio + real Valorant Vandal/Phantom SFX
-public/fonts/         # Anton font for PeakCut Hype subtitles
-src/engine/           # 3-point affine registration, coordinate space, timeline & shake solvers
-src/components/       # Remotion minimap, blueprint, gunfire, markers, spotlight & HUD layers
-tools/                # Asset fetcher, 13-map pixel builder, landmark calibrator, audio mixer, QA sheet
-docs/                 # Production Guide PDF
+public/assets/        # Cached 28 agents, 114 abilities, and all 13 pixel-accurate maps
+public/audio/         # Mastered 48kHz stereo mixes + real Valorant Standard Vandal/Phantom SFX
+public/fonts/         # Anton-Regular.ttf (PeakCut Hype captions)
+src/engine/           # 3-point affine registration, coordinates, whip camera & trauma shake solvers
+src/components/       # Minimap, blueprint, utility, gunfire, markers, spotlight & HUD layers
+tools/                # snap-and-route-tracks.py, mix-user-reel.py, qa-sheet.py, calibrate-landmarks.py, build-all-maps.py
 ```
 
 ---

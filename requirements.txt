@@ -1,4 +1,4 @@
-# Required for tools/build-combat-reels.py (48kHz voiceover + acoustic word alignment + battle music + combat SFX mixer)
-numpy>=1.26.0
+# Clean binary-wheel Python dependencies (install on 64-bit Python 3.11 or 3.12 with: pip install --only-binary=:all: -r requirements.txt)
+numpy>=1.26.0,<2.3
 scipy>=1.12.0
-kokoro-onnx>=0.4.0
+av>=12.0.0

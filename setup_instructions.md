@@ -1,165 +1,205 @@
 # AI Agent Setup & Production Instructions
 
-This document tells another AI agent everything needed to set up, operate, extend, and render **1080×1920 @ 30fps** pure top-down Valorant Minimap Reels from this repository.
-
-> **Core Rule:** Zero gameplay footage. Every frame is pure top-down SVG minimap + tactical blueprint animation driven by JSON timelines and Remotion. Audio must be punchy and combat-driven (battle music, rifle gunfire, headshot crunches, whip-zooms, mechanical spike slams) — **never** use bell chimes or calm/peaceful sound effects.
+This manual tells an AI agent **everything from zero**—how to install every tool on a brand-new PC (even one without Python, Node.js, or FFmpeg), how to extract exact minimap movement from a full-round VCT clip, how to ask the user for their voiceover, and how to render **1080×1920 @ 30fps pure animated Valorant VCT tactical shorts**.
 
 ---
 
-## 1. Environment Prerequisites & First-Time Setup
+## 0. Non-Negotiable Production Rules (READ FIRST)
 
-### Required System Tools
-1. **Node.js 22+** and `npm`
-2. **FFmpeg** on `PATH` (used by Remotion for H.264/AAC encoding and `tools/qa-sheet.py`)
-3. **Python 3.10+**
+Follow these five rules on **every** video you create:
 
-### Install Node Dependencies
-```bash
+1. **Pure Top-Down Animation Style ONLY (No Gameplay Footage):**
+   Every frame must be pure animated top-down SVG/PNG minimap + tactical Blueprint breakdown rendered in Remotion. Do **not** cut to raw first-person gameplay video (ignore experimental `clipCutaway` unless explicitly requested by the user).
+2. **Whole-Round Video Clip Is Mandatory Input:**
+   The user **MUST provide a video clip (or VOD URL + timestamps) covering the entire round** you are explaining.
+   - **Never guess or invent player paths from memory or a text summary.**
+   - If the user asks you to make a short *without* giving you the clip of the whole round, **STOP and ask the user to provide the full-round clip first** so you can read the exact in-game observer minimap and killfeed frame-by-frame.
+3. **Ask the User for Voiceover — NO Local TTS:**
+   **Never** use Kokoro or any local/AI text-to-speech engine to generate narration.
+   - First extract the exact round play-by-play, decide the tight pacing, and write the **spoken script** for the user.
+   - **Present the script to the user and ask them to record/send their voiceover file** (`.wav`, `.mp3`, `.m4a`, etc.). Wait until they provide the voiceover audio before mixing and rendering.
+4. **Trending No-Lyric Instrumental Music ONLY (NO Phonk, NO Vocals, NO Chimes):**
+   Pick a **trending, high-energy instrumental track with zero lyrics/vocals** (cinematic esports tension, modern electronic/hybrid/trap/rock instrumental).
+   - **NO phonk tracks.**
+   - **NO tracks with singing or rap vocals** (lyrics clash with the user's voiceover).
+   - **NO peaceful bells, soft chimes, or calm spa audio.** Layer crisp Valorant Standard Vandal & Phantom gunfire, headshot crunches, whip-zoom whooshes, and mechanical slams from `public/audio/sfx/`.
+5. **Zero Out-of-Bounds / Wall-Walking Players:**
+   Every authored `data/rounds/<roundId>.json` **MUST** pass `python tools/snap-and-route-tracks.py data/rounds/<roundId>.json` so every player's waypoints snap inside playable map pixels and wall-crossing segments automatically A*-route inside corridors.
+
+---
+
+## 1. Clean-PC From-Scratch Installation (Even Without Python Installed)
+
+> **See [INSTALL.md](INSTALL.md) for detailed OS troubleshooting.** Follow these steps in order if the user's machine is blank or missing tools:
+
+### Step 1A: Check What Is Already Installed
+Run in PowerShell (`Windows`) or shell (`macOS`/`Linux`):
+```powershell
+node -v
+npm -v
+py -0p          # Windows: lists official python.org installs
+python --version
+ffmpeg -version
+yt-dlp --version
+```
+
+### Step 1B: Critical Windows Rule (`uv` & `meson.exe` Warning)
+- **NEVER use `uv` or `uv`-downloaded Python builds on Windows 11.** Windows Smart App Control blocks `uv`'s unsigned `python.exe`.
+- **NEVER use Python 3.13 / 3.14+ or 32-bit Python.** `numpy`/`scipy` fall back to compiling from source via **`meson.exe`**, which Windows Smart App Control blocks or fails without C/Fortran compilers.
+- **ALWAYS** install **official digitally signed 64-bit Python 3.12** (or **3.11**) and pass **`--only-binary=:all:`** to `pip install`.
+
+### Step 1C: Install Missing Prerequisites
+**On Windows (PowerShell via `winget`):**
+```powershell
+winget install --id OpenJS.NodeJS.LTS -e --accept-package-agreements --accept-source-agreements
+winget install --id Python.Python.3.12 -e --accept-package-agreements --accept-source-agreements
+winget install --id Gyan.FFmpeg -e --accept-package-agreements --accept-source-agreements
+winget install --id yt-dlp.yt-dlp -e --accept-package-agreements --accept-source-agreements
+```
+*(Restart the shell or refresh `$env:Path` so `node`, `py`, `ffmpeg`, and `yt-dlp` resolve.)*
+
+**On macOS (`brew`):** `brew install node@22 python@3.12 ffmpeg yt-dlp`
+**On Ubuntu/Debian:** Install `ffmpeg`, `python3.12`, `python3.12-venv`, `nodejs` (v22+), and `yt-dlp`.
+
+### Step 1D: Install Node Dependencies & Python Binary-Only Venv
+```powershell
+# 1. Node + Remotion dependencies
 npm install
 npm run typecheck
+
+# 2. Isolated 64-bit Python 3.12 venv + pre-built binary wheels ONLY (no source compiling!)
+py -3.12 -m venv .venv
+.\.venv\Scripts\pip.exe install --upgrade pip
+.\.venv\Scripts\pip.exe install --only-binary=:all: -r requirements.txt
 ```
-*(Note: On the first Remotion render, `@remotion/cli` automatically downloads Chrome Headless Shell.)*
+*(macOS/Linux: use `python3.12 -m venv .venv && ./.venv/bin/pip install --upgrade pip && ./.venv/bin/pip install --only-binary=:all: -r requirements.txt`.)*
 
-### Install Python Audio Dependencies & Kokoro-82M Voice Models
-`tools/build-combat-reels.py` synthesizes local neural voiceover + 48 kHz stereo battle music + rifle gunfire without paid APIs.
-
-```bash
-python -m venv .venv
-# Windows PowerShell: .\.venv\Scripts\Activate.ps1
-# macOS/Linux:       source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-Download the Kokoro-82M ONNX voice files once into `~/.faceless-shorts/kokoro/` (or set `FACELESS_HOME=/custom/path` so models live at `$FACELESS_HOME/kokoro/`):
-- `kokoro-v1.0.onnx` (~310 MB): `https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx`
-- `voices-v1.0.bin` (~27 MB): `https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin`
-
-### Verify Existing Setup Out-of-the-Box
-All cached agent/ability icons (`public/assets/`), Icebox Patch `6.02` SVGs, and pre-mixed WAV audio (`public/audio/`) are included in the repo. Run:
-```bash
+### Step 1E: Verify Calibration & Tools
+```powershell
 npm run typecheck
 npm run calibrate
-npm run render:pilot
+.\.venv\Scripts\python.exe -c "import numpy, scipy, av; print('PYTHON_OK')"
 ```
-Expected `npm run calibrate` result: `Registration Status: PASS` (verification landmark error `< 0.003`).
+Expected `npm run calibrate` output: `All maps registered and verified: PASS` (all 13 maps `< 0.01px` residual). Note that the very first `remotion render` run downloads Remotion's headless Chrome shell automatically (~150 MB).
 
 ---
 
-## 2. Repository Map
+## 2. Repository Structure & Built-In Assets
 
 ```text
-├── docs/
-│   └── Valorant_Minimap_Reel_Production_Guide.pdf   # Original format & visual specification
+├── INSTALL.md                         # Clean-PC installation & Windows Smart App Control guide
+├── setup_instructions.md              # This AI agent manual
+├── README.md                          # User-facing overview & prompt instructions
+├── requirements.txt                   # Binary-only Python deps: numpy, scipy, av
+├── package.json                       # Scripts: studio, typecheck, calibrate, render:*
 ├── data/
-│   ├── rounds/*.json            # Factual round timelines (tracks, headings, utility, gunfire, kills, spike)
-│   └── reels/*.json             # Edit timelines (timeRemap, whip camera, shakes, spotlights, blueprint, captions)
+│   ├── rounds/*.json                  # Factual round timelines (tracks, utility, gunfire, kills, spike)
+│   └── reels/*.json                   # Edit timelines (timeRemap, camera, shakes, spotlights, blueprint, captions)
 ├── public/
-│   ├── fonts/                   # Anton-Regular.ttf (PeakCut Hype subtitle font)
+│   ├── fonts/Anton-Regular.ttf        # PeakCut "Hype" uppercase caption font
 │   ├── assets/
-│   │   ├── agents/              # Cached /v1/agents portraits + manifest.json
-│   │   ├── abilities/           # Cached ability icons + manifest.json
-│   │   └── maps/                # Pixel-accurate 2048x2048 maps for ALL 13 Valorant maps!
-│   │       ├── registry.json    # Master index of all 13 maps + A/B/C site coordinates
-│   │       └── <mapId>/         # minimap.png, blueprint.png, manifest.json (all callouts + landmarks)
+│   │   ├── agents/                    # 28 cached Valorant agent portraits + manifest.json
+│   │   ├── abilities/                 # 114 cached ability PNGs + manifest.json
+│   │   └── maps/                      # Pixel-accurate 2048x2048 maps for ALL 13 Valorant maps!
+│   │       ├── registry.json          # Master index + calibrated site/landmark coordinates
+│   │       └── <mapId>/               # minimap.png, blueprint.png, manifest.json (callouts & landmarks)
 │   └── audio/
-│       ├── sfx/                 # Real Valorant Standard Vandal & Phantom one-shot WAV bank
-│       └── *.wav                # 48kHz stereo mastered VO + 140 BPM battle music + combat SFX
+│       ├── sfx/                       # Real Valorant Standard Vandal & Phantom one-shot WAV bank
+│       └── *.wav                      # 48kHz mastered output WAVs
 ├── src/
-│   ├── types/schema.ts          # Full TypeScript schema for RoundData & ReelEditData
+│   ├── types/schema.ts                # TypeScript definitions for RoundData & ReelEditData
 │   ├── engine/
-│   │   ├── coordinates.ts       # 1080x1920 viewport focus (540, 830), world transform + shake CSS
-│   │   ├── registration.ts      # 3-landmark 2x3 affine solver + verification checker
-│   │   └── timeline.ts          # timeRemap, waypoint interpolation, whip-snap camera, trauma shake
+│   │   ├── coordinates.ts             # 1080x1920 vertical canvas focus (540, 830) & camera math
+│   │   ├── registration.ts            # 3-landmark 2x3 affine observer-to-map solver
+│   │   └── timeline.ts                # timeRemap, keyframe interpolation, whip-snap camera, trauma shakes
 │   ├── components/
-│   │   ├── MinimapReel.tsx          # Master Remotion composition
-│   │   ├── BaseMapLayer.tsx         # Renders minimap.svg
-│   │   ├── BlueprintLayer.tsx       # Dissolves blueprint.svg + mintLine / blueCurve / redArrow overlays
-│   │   ├── UtilityLayer.tsx         # Smokes, Viper/Harbor walls, Sage barriers, mollies, recon, turrets
-│   │   ├── SpikeAndEventsLayer.tsx  # Spike carry / drop / pulsing plant marker
-│   │   ├── AgentMarkersLayer.tsx    # 58px agent portraits, team rings, heading wedges, recoil kick, kill X
-│   │   ├── GunfireAndCombatLayer.tsx# Muzzle flashes, bullet tracers, armor sparks, lethal kill shatters
-│   │   ├── SpotlightLayer.tsx       # Feathered radial spotlight (~16-19% outside luma) + count digits
-│   │   └── CaptionsAndHudLayer.tsx  # Top scoreboard, live killfeed stack, edge flash, *accent captions
-│   ├── Root.tsx                 # Registers Remotion <Composition> entries
+│   │   ├── MinimapReel.tsx            # Master Remotion composition
+│   │   ├── BaseMapLayer.tsx           # Renders public/assets/maps/<mapId>/minimap.png + site badges
+│   │   ├── BlueprintLayer.tsx         # Tactical blueprint + sequential mintLine / blueCurve / redArrow
+│   │   ├── UtilityLayer.tsx           # Smokes, Viper/Harbor walls, Sage barriers, mollies, recon, turrets
+│   │   ├── SpikeAndEventsLayer.tsx    # Spike carry / drop (explicit spikeDrop event required!) / plant
+│   │   ├── AgentMarkersLayer.tsx      # Agent tokens, team rings, heading cones, recoil kick, kill X
+│   │   ├── GunfireAndCombatLayer.tsx  # Muzzle flashes, bullet tracers, armor sparks, kill crosshairs
+│   │   ├── SpotlightLayer.tsx         # Radial dim spotlight (~16% luma outside) + count badges
+│   │   └── CaptionsAndHudLayer.tsx    # Scoreboard header, live killfeed, PeakCut Hype captions
+│   ├── Root.tsx                       # Registers Remotion <Composition> entries
 │   └── index.ts
-├── tools/
-│   ├── fetch-assets.py          # Pulls/refreshes Valorant-API agent & ability PNGs
-│   ├── build-all-maps.py        # Builds pixel-accurate 2048x2048 minimap, blueprint & manifest for ALL Valorant maps
-│   ├── calibrate-landmarks.py   # Validates 3-point affine registration across all 13 maps in registry.json
-│   ├── build-combat-reels.py    # Synthesizes Kokoro VO, 140 BPM battle beat, gunfire SFX & synced JSONs
-│   └── qa-sheet.py              # Builds timestamped phone-size contact_sheet.jpg via FFmpeg
-├── renders/                     # Output directory for rendered .mp4 files (gitignored)
-├── package.json
-├── requirements.txt
-└── setup_instructions.md
+└── tools/
+    ├── fetch-assets.py                # Refreshes cached /v1/agents portraits & abilities
+    ├── build-all-maps.py              # Builds all Valorant minimaps/blueprints from riot /v1/maps
+    ├── calibrate-landmarks.py         # Verifies 3-landmark registration across all 13 maps
+    ├── snap-and-route-tracks.py       # Snaps waypoints to walkable pixels & A*-routes around walls (0 OOB!)
+    ├── mix-user-reel.py               # Mixes user VO + trending no-lyric music + Vandal/Phantom SFX + captions
+    └── qa-sheet.py                    # Builds timestamped phone-size contact_sheet.jpg via FFmpeg
 ```
+
+### Pre-Built Maps (`public/assets/maps/<mapId>/`)
+All 13 current Valorant maps are already measured pixel-for-pixel, oriented **Attackers at Bottom / Defenders at Top**, and ready to use directly by `meta.mapId`:
+- `abyss`, `ascent`, `bind`, `breeze`, `corrode`, `fracture`, `haven`, `icebox`, `lotus`, `pearl`, `split`, `summit`, `sunset`
+
+Always inspect `public/assets/maps/<mapId>/manifest.json` before placing waypoints to see exact `sites` and `callouts` (`x, y` in `[0..1]`). *(If Riot releases a future new map, run `python tools/build-all-maps.py` and `npm run calibrate`.)*
 
 ---
 
-## 3. How to Build a New Video (Agent Workflow)
+## 3. End-to-End Workflow: Turning a Whole-Round Clip + User Voiceover Into a VCT Animated Short
 
-A user may give you **any** of these 3 input types:
-1. **A pro match/round reference** (e.g., *"PRX vs EG Lotus R11"* or a YouTube/VLR link + timestamp) — look up roster/agents/round facts (`vlr.gg` or VOD minimap frames), trace positions, write the script.
-2. **A script or rough tactical beats** (e.g., callouts + agent names + what happens per beat) — map callouts directly onto normalized `[0..1]` map coordinates.
-3. **A VOD/screen recording** — extract frames with `ffmpeg` (`fps=1` or `fps=2`), crop the observer minimap corner, register 3 non-collinear landmarks against `minimap.svg`, and log player paths & event timestamps.
+### Step 1: Collect the Whole-Round Clip
+- Confirm you have the **entire round clip** (local video file or YouTube/VOD URL + round timestamps). If not provided, **ask the user before continuing**.
+- Extract 1–2 fps frames + tight minimap & killfeed crops using FFmpeg:
+  ```powershell
+  ffmpeg -y -i "<whole_round_clip.mp4>" -vf "fps=1,crop=300:260:30:10,drawtext=text='%{n}':x=6:y=6:fontsize=18:fontcolor=yellow:box=1:boxcolor=black@0.8,tile=6x6" -frames:v 1 -update 1 mm_sheet.jpg
+  ffmpeg -y -i "<whole_round_clip.mp4>" -vf "fps=1,crop=320:260:960:40,drawtext=text='%{pts\:hms}':x=6:y=6:fontsize=18:fontcolor=yellow:box=1:boxcolor=black@0.8,tile=6x6" -frames:v 1 -update 1 kf_sheet.jpg
+  ```
+  *(Adjust crop coordinates for 1080p/1440p captures as needed.)*
 
-### Step 1: Just Pick the Needed Map (All 13 Maps Ready!)
-**Every current Valorant map is already built, oriented (Attackers at Bottom, Defenders at Top), and measured down to every pixel** from Riot's official `1024×1024` `/v1/maps` geometry (`0.00–0.01 px` calibration residual).
+### Step 2: Trace Accurate Tracks & Guarantee Zero Out-of-Bounds
+1. Read `public/assets/maps/<mapId>/manifest.json` and plot exact positions of all 10 agents, headings, utility (`smokeOn`, `wallOn`, `mollyOn`, `reconOn`, `turretOn`, `barrierOn`, `flash`), `gunfire`, `kill`, `spikeCarry`, `spikeDrop` *(emit explicit `spikeDrop` on carrier death so the dropped Spike stays visible!)*, and `spikePlant` into `data/rounds/<roundId>.json`.
+2. Ensure all 10 agents exist in `public/assets/agents/` (run `python tools/fetch-assets.py` if Riot adds a brand-new agent).
+3. **MANDATORY — Prevent players from walking outside the map:**
+   ```powershell
+   .\.venv\Scripts\python.exe tools/snap-and-route-tracks.py data/rounds/<roundId>.json
+   ```
+   Wait until it reports snapped waypoints & routed wall-crossing segments, guaranteeing 100% of player movement stays strictly inside walkable floor.
 
-You do **not** need to trace or rebuild maps—just pick the needed `mapId` in `round.meta.mapId`:
-- `abyss`, `ascent`, `bind`, `breeze`, `corrode`, `fracture`, `haven`, `icebox`, `lotus`, `pearl`, `split`, `summit`, `sunset`
+### Step 3: Draft Script & Ask the User for Voiceover (NO Local TTS)
+1. Write a punchy, high-stakes narration script synced to the round's key tactical beats (include PeakCut `*gold` emphasis markers on key numbers/names/terms, e.g. `"Down *12–11, *f0rsakeN lurks *behind the push!"`).
+2. **Send the exact script + estimated target pacing to the user and ask them to record and supply their voiceover file** (`.wav`, `.mp3`, `.m4a`).
+   - Save your segment caption list as a JSON file, e.g. `scratch/<roundId>_script.json`:
+     ```json
+     [
+       { "caption": "Down *12–11, PRX call an *illegal Omen lurk." },
+       { "caption": "Nobody clears the corner — *f0rsakeN creeps behind them all!" }
+     ]
+     ```
 
-**Before placing any waypoints, read `public/assets/maps/<mapId>/manifest.json`** (and optionally inspect `public/assets/maps/<mapId>/minimap.png`). It contains:
-- Exact `activeBounds` (`[minX, minY, maxX, maxY]`)
-- Exact `sites` (`A`, `B`, `C` coordinates)
-- Every official Riot `callouts` entry (`{ label, x, y, onPlayablePixel }`) pre-projected into the exact `[0..1]` space of `minimap.png` and `blueprint.png`!
+### Step 4: Author `data/reels/<roundId>-reel.json` & Mix User VO + Trending No-Lyric Music
+1. Build `data/reels/<roundId>-reel.json` following `ReelEditData` in [schema.ts](src/types/schema.ts):
+   - Fast **whip-snap camera keyframes** (`transitionDuration: 0.11–0.14`, `easing: "whip"` / `"expo"`).
+   - **Trauma screen shakes** (`shakes`) locked onto kills, utility slams, and Spike plants.
+   - **Tactical Blueprint Mode** (`visualModes: [{ mode: "blueprint", ... }]`) + sequential `mintLine` / `blueCurve` / `redArrow` + `zonePulse` diagrams explaining the High-IQ read.
+   - **Spotlights & Callouts** isolating the star player / clutch angle.
+2. Source a **trending, energetic NO-LYRIC instrumental track** (zero vocals/lyrics, NO phonk, NO calm chimes) and save it locally (e.g. via `yt-dlp -f bestaudio -x --audio-format wav` into a scratch path).
+3. Mix everything cleanly with `tools/mix-user-reel.py` (uses PyAV + NumPy/SciPy — zero TTS, zero `meson.exe`):
+   ```powershell
+   .\.venv\Scripts\python.exe tools/mix-user-reel.py `
+     --round data/rounds/<roundId>.json `
+     --reel data/reels/<roundId>-reel.json `
+     --vo path/to/user_voiceover.wav `
+     --music path/to/trending_no_lyric_instrumental.wav `
+     --script path/to/script_segments.json `
+     --music-offset 0.0
+   ```
+   This aligns PeakCut **Hype** `wordCaptions` (`Anton`, max 2 words, red active pop + gold `*key` highlight, no black box) to the user's actual spoken timing, sidechain-ducks the instrumental cleanly under voiceover, and layers Standard Vandal/Phantom gunfire + headshot crunches + whip-zooms into `public/audio/<reelId>.wav`.
 
-If Riot ever releases a **brand-new map** or updates a map in a future patch, simply run:
-```bash
-python tools/build-all-maps.py
-npm run calibrate
-```
-If new agents are released that aren't in `public/assets/agents/`, add them to `TARGET_AGENTS` in `tools/fetch-assets.py` and run `python tools/fetch-assets.py`.
-
-### Step 2: Author `data/rounds/<slug>.json` (`RoundData`)
-Follow `src/types/schema.ts`:
-- **Coordinates:** Normalized `[0..1]` across the `1000×1000` map viewBox (`[0,0]` top-left, `[1,1]` bottom-right).
-- **Heading:** Degrees (`0` = East/Right, `-90` = North/Up, `90` = South/Down, `180` = West/Left).
-- **Corridor waypoints:** Add intermediate waypoints at turns/stops in `tracks[].keys` so interpolated markers stay inside corridors instead of cutting through walls.
-- **Combat events:**
-  - `gunfire`: `{ kind: "gunfire", t, actor, targetActor (or x2/y2), weapon: "vandal"|"phantom", shots: 2..5, x, y }` — drives muzzle flashes, glowing tracers, recoil kicks, and synced rifle audio.
-  - `kill`: `{ kind: "kill", t, actor, victim, headshot: true|false, shots, x, y }` — triggers lethal tracer burst, explosive red shatter, permanent `X` death marker, live killfeed toast, screen shake, crimson edge flash, and headshot crunch audio.
-  - `wallOn`, `smokeOn`, `reconOn`, `turretOn`, `barrierOn`, `mollyOn`, `flash`, `spikeCarry`, `spikeDrop`, `spikePickup`, `spikePlant`.
-
-### Step 3: Synthesize Voiceover + Battle Audio First (`tools/build-combat-reels.py`)
-**Always generate the voiceover before locking edit keyframes** so every camera snap and caption matches spoken words:
-- Use `kokoro` voice `am_fenrir` at `speed=1.16` (or similar crisp, urgent cadence) with tight gaps (`0.10–0.16s`).
-- Mix at `48 kHz` stereo with:
-  - **140 BPM dark battle music** sidechain-ducked under VO (`0.25` gain while speaking, `0.56` in action gaps).
-  - **Whip-zoom air rips** aligned to `camera` transitions.
-  - **Spatial Vandal/Phantom shots + headshot crunches** mapped via `round_time_to_edit_time(ev["t"], timeRemap)`.
-  - **Heavy mechanical spike slam** on `spikePlant` — **never** bells or chimes.
-
-### Step 4: Lock `data/reels/<slug>-reel.json` (`ReelEditData`)
-- **`timeRemap`**: Map `editT` $\to$ `roundT` (fast-forward dead rotations, slow down key duels).
-- **`camera`**: Use `zoom: 1.0–1.05` for full overview and `zoom: 1.75–2.08` for site punch-ins. Use `transitionDuration: 0.10–0.14` with `"easing": "whip"` or `"expo"` for snappy movement.
-- **`shakes`**: Add explicit trauma shakes on wall slams, breach cuts, etc. (`kill` and `spikePlant` auto-inject hard shakes).
-- **`blueprintOverlays`**: Reveal tactical overlays sequentially (`mintLine`, `blueCurve`, `redArrow`, `zonePulse`, `diamondMarker`) with fast `drawDuration` (`0.12–0.24s`).
-- **`captions` & `wordCaptions`**: `tools/build-combat-reels.py` automatically outputs `wordCaptions` (`[{w, s, e, key?}]`) aligned to the Kokoro audio using acoustic pauses + RMS-valley snapping. Wrap key words in `*word` to give them `#FFD700` gold emphasis; `CaptionsAndHudLayer.tsx` renders them in PeakCut's **Hype** style (`Anton` uppercase, max 2 words at a time, zero box, `#FF3C3C` active pop `0.94 -> 1.14 -> 1.09`).
-
-### Step 5: Register in `src/Root.tsx`, Render, and Run Visual + Audio QA
-1. Import the new round + reel JSON in `src/Root.tsx` and add a `<Composition id="..." ... />`.
-2. Add a render script in `package.json` or run:
-   ```bash
+### Step 5: Register, Render, & Visually + Aurally QA
+1. Register `<Composition id="..." ... />` in [src/Root.tsx](src/Root.tsx) and add a `"render:<name>"` script to [package.json](package.json).
+2. Run:
+   ```powershell
    npm run typecheck
-   npx remotion render src/index.ts <CompositionId> renders/<output>.mp4 --codec=h264 --crf=18
+   npm run calibrate
+   npm run render:<name>
    ```
-3. **Mandatory QA before handing off:**
-   ```bash
-   python tools/qa-sheet.py renders/<output>.mp4 /tmp/qa_check
-   ffmpeg -i renders/<output>.mp4 -af volumedetect -f null -
-   ```
-   Inspect `/tmp/qa_check/contact_sheet.jpg` (plus key full-res stills via `npx remotion still`) to verify:
-   - Markers stay inside walkable corridors and match the voiceover beat.
-   - No collisions between portraits, count badges, top HUD, killfeed, or bottom captions.
-   - `mean_volume` sits cleanly around `-14 dB` to `-16 dB` with zero clipping (`max_volume <= -0.5 dB`).
+3. **Mandatory QA Verification before finishing:**
+   - Generate contact sheet: `.\.venv\Scripts\python.exe tools/qa-sheet.py renders/<reelId>.mp4 scratch/qa_<name>`
+   - Extract full-res `1080×1920` frames of spotlights, Blueprint diagrams, and combat kills and inspect visually (confirming zero OOB dots, zero cropped text, crisp PeakCut Hype captions, and clean Blueprint camera framing).
+   - Run `ffmpeg -i renders/<reelId>.mp4 -af volumedetect -vn -f null NUL` and verify punchy loudness (`mean_volume` roughly `-16 dB` to `-11 dB`, zero clipping `max_volume <= -0.5 dB`).
