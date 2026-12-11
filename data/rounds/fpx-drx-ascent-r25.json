@@ -1,0 +1,559 @@
+{
+  "meta": {
+    "roundId": "fpx-drx-ascent-r25",
+    "match": "DRX vs FPX",
+    "event": "VCT Masters Copenhagen 2022",
+    "mapId": "ascent",
+    "mapPatch": "live",
+    "roundNumber": 25,
+    "scoreBefore": "12\u201312",
+    "scoreAfter": "12\u201313",
+    "vodUrl": "local://Most-Iconic-Clips-in-VCT-History",
+    "vodTimecode": "00:00",
+    "decisionSummary": "Locked 12\u201312 in Overtime, SUYGETSU falls leaving ardiis (46 HP) 1v3 on A. ardiis forces the Generator plant, shoots updrafting Jett BuZz out of the air, drops to 1 HP against MaKo, and clutches MaKo + stax to seal Ascent 13\u201312."
+  },
+  "teams": {
+    "attacker": {
+      "name": "FPX",
+      "code": "FPX",
+      "color": "#ef5350"
+    },
+    "defender": {
+      "name": "DRX",
+      "code": "DRX",
+      "color": "#3dd9b6"
+    }
+  },
+  "tracks": [
+    {
+      "actor": "a1",
+      "player": "ardiis",
+      "agent": "chamber",
+      "team": "attacker",
+      "featured": true,
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.745,
+          "y": 0.375,
+          "heading": -20,
+          "level": "ground"
+        },
+        {
+          "t": 1.22,
+          "x": 0.7646,
+          "y": 0.3838,
+          "level": "ground"
+        },
+        {
+          "t": 1.68,
+          "x": 0.7725,
+          "y": 0.3818,
+          "level": "ground"
+        },
+        {
+          "t": 3.5,
+          "x": 0.79,
+          "y": 0.355,
+          "heading": -15,
+          "level": "ground"
+        },
+        {
+          "t": 7.5,
+          "x": 0.842,
+          "y": 0.335,
+          "heading": -85,
+          "level": "ground"
+        },
+        {
+          "t": 10.5,
+          "x": 0.842,
+          "y": 0.295,
+          "heading": 15,
+          "level": "ground"
+        },
+        {
+          "t": 14.5,
+          "x": 0.84,
+          "y": 0.275,
+          "heading": 45,
+          "level": "ground"
+        },
+        {
+          "t": 17.6,
+          "x": 0.842,
+          "y": 0.29,
+          "heading": 55,
+          "level": "ground"
+        },
+        {
+          "t": 18.9,
+          "x": 0.842,
+          "y": 0.295,
+          "heading": 45,
+          "level": "ground"
+        },
+        {
+          "t": 19.6,
+          "x": 0.845,
+          "y": 0.3,
+          "heading": 65,
+          "level": "ground"
+        },
+        {
+          "t": 21.5,
+          "x": 0.848,
+          "y": 0.305,
+          "heading": 65,
+          "level": "ground"
+        }
+      ]
+    },
+    {
+      "actor": "a2",
+      "player": "SUYGETSU",
+      "agent": "sage",
+      "team": "attacker",
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.855,
+          "y": 0.375,
+          "heading": -90,
+          "level": "ground"
+        },
+        {
+          "t": 0.6,
+          "x": 0.855,
+          "y": 0.37,
+          "heading": -90,
+          "level": "ground"
+        }
+      ]
+    },
+    {
+      "actor": "a3",
+      "player": "ANGE1",
+      "agent": "omen",
+      "team": "attacker",
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.7852,
+          "y": 0.4282,
+          "heading": -85,
+          "level": "ground"
+        },
+        {
+          "t": 0.1,
+          "x": 0.7852,
+          "y": 0.4282,
+          "heading": -85,
+          "level": "ground"
+        }
+      ]
+    },
+    {
+      "actor": "a4",
+      "player": "Shao",
+      "agent": "fade",
+      "team": "attacker",
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.82,
+          "y": 0.415,
+          "heading": -90,
+          "level": "ground"
+        },
+        {
+          "t": 0.1,
+          "x": 0.82,
+          "y": 0.415,
+          "heading": -90,
+          "level": "ground"
+        }
+      ]
+    },
+    {
+      "actor": "a5",
+      "player": "Zyppan",
+      "agent": "kayo",
+      "team": "attacker",
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.7466,
+          "y": 0.46,
+          "heading": -75,
+          "level": "ground"
+        },
+        {
+          "t": 0.1,
+          "x": 0.7466,
+          "y": 0.46,
+          "heading": -75,
+          "level": "ground"
+        }
+      ]
+    },
+    {
+      "actor": "d1",
+      "player": "BuZz",
+      "agent": "jett",
+      "team": "defender",
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.805,
+          "y": 0.235,
+          "heading": 35,
+          "level": "ground"
+        },
+        {
+          "t": 5.56,
+          "x": 0.833,
+          "y": 0.2666,
+          "level": "ground"
+        },
+        {
+          "t": 8.0,
+          "x": 0.835,
+          "y": 0.285,
+          "heading": 65,
+          "level": "ground"
+        },
+        {
+          "t": 14.0,
+          "x": 0.855,
+          "y": 0.335,
+          "heading": -145,
+          "level": "ground"
+        },
+        {
+          "t": 17.6,
+          "x": 0.855,
+          "y": 0.325,
+          "heading": -135,
+          "level": "air"
+        }
+      ]
+    },
+    {
+      "actor": "d2",
+      "player": "MaKo",
+      "agent": "astra",
+      "team": "defender",
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.865,
+          "y": 0.348,
+          "heading": -170,
+          "level": "ground"
+        },
+        {
+          "t": 6.0,
+          "x": 0.89,
+          "y": 0.345,
+          "heading": -140,
+          "level": "ground"
+        },
+        {
+          "t": 15.0,
+          "x": 0.875,
+          "y": 0.345,
+          "heading": -135,
+          "level": "ground"
+        },
+        {
+          "t": 18.9,
+          "x": 0.862,
+          "y": 0.34,
+          "heading": -135,
+          "level": "ground"
+        }
+      ]
+    },
+    {
+      "actor": "d3",
+      "player": "stax",
+      "agent": "fade",
+      "team": "defender",
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.6948,
+          "y": 0.2295,
+          "heading": 90,
+          "level": "ground"
+        },
+        {
+          "t": 3.77,
+          "x": 0.71,
+          "y": 0.2646,
+          "level": "ground"
+        },
+        {
+          "t": 4.34,
+          "x": 0.71,
+          "y": 0.2705,
+          "level": "ground"
+        },
+        {
+          "t": 5.0,
+          "x": 0.705,
+          "y": 0.275,
+          "heading": 90,
+          "level": "ground"
+        },
+        {
+          "t": 11.0,
+          "x": 0.715,
+          "y": 0.355,
+          "heading": 45,
+          "level": "ground"
+        },
+        {
+          "t": 12.54,
+          "x": 0.7373,
+          "y": 0.376,
+          "level": "ground"
+        },
+        {
+          "t": 13.97,
+          "x": 0.7646,
+          "y": 0.3838,
+          "level": "ground"
+        },
+        {
+          "t": 14.38,
+          "x": 0.7725,
+          "y": 0.3818,
+          "level": "ground"
+        },
+        {
+          "t": 16.5,
+          "x": 0.805,
+          "y": 0.355,
+          "heading": -15,
+          "level": "ground"
+        },
+        {
+          "t": 19.6,
+          "x": 0.855,
+          "y": 0.348,
+          "heading": -125,
+          "level": "ground"
+        }
+      ]
+    },
+    {
+      "actor": "d4",
+      "player": "Zest",
+      "agent": "sova",
+      "team": "defender",
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.265,
+          "y": 0.38,
+          "heading": 0,
+          "level": "ground"
+        },
+        {
+          "t": 0.1,
+          "x": 0.265,
+          "y": 0.38,
+          "heading": 0,
+          "level": "ground"
+        }
+      ]
+    },
+    {
+      "actor": "d5",
+      "player": "Rb",
+      "agent": "kayo",
+      "team": "defender",
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.52,
+          "y": 0.225,
+          "heading": 90,
+          "level": "ground"
+        },
+        {
+          "t": 0.1,
+          "x": 0.52,
+          "y": 0.225,
+          "heading": 90,
+          "level": "ground"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "spike-carry-ardiis",
+      "t": 0.0,
+      "kind": "spikeCarry",
+      "actor": "a1",
+      "x": 0.745,
+      "y": 0.375
+    },
+    {
+      "id": "ange1-down",
+      "t": 0.1,
+      "kind": "kill",
+      "actor": "d1",
+      "victim": "a3",
+      "weapon": "vandal",
+      "headshot": true,
+      "shots": 1,
+      "x": 0.785,
+      "y": 0.44
+    },
+    {
+      "id": "shao-down",
+      "t": 0.1,
+      "kind": "kill",
+      "actor": "d2",
+      "victim": "a4",
+      "weapon": "phantom",
+      "headshot": true,
+      "shots": 1,
+      "x": 0.82,
+      "y": 0.415
+    },
+    {
+      "id": "zyppan-down",
+      "t": 0.1,
+      "kind": "kill",
+      "actor": "d3",
+      "victim": "a5",
+      "weapon": "vandal",
+      "headshot": true,
+      "shots": 1,
+      "x": 0.75,
+      "y": 0.46
+    },
+    {
+      "id": "zest-down",
+      "t": 0.1,
+      "kind": "kill",
+      "actor": "a1",
+      "victim": "d4",
+      "weapon": "vandal",
+      "headshot": true,
+      "shots": 1,
+      "x": 0.265,
+      "y": 0.38
+    },
+    {
+      "id": "rb-down",
+      "t": 0.1,
+      "kind": "kill",
+      "actor": "a2",
+      "victim": "d5",
+      "weapon": "vandal",
+      "headshot": true,
+      "shots": 1,
+      "x": 0.52,
+      "y": 0.225
+    },
+    {
+      "id": "mako-kills-suygetsu",
+      "t": 0.6,
+      "kind": "kill",
+      "actor": "d2",
+      "victim": "a2",
+      "weapon": "phantom",
+      "headshot": true,
+      "shots": 2,
+      "x": 0.855,
+      "y": 0.37
+    },
+    {
+      "id": "astra-site-smoke",
+      "t": 2.0,
+      "endT": 14.0,
+      "kind": "smokeOn",
+      "actor": "d2",
+      "team": "defender",
+      "abilityIcon": "astra_nebula",
+      "x": 0.855,
+      "y": 0.365,
+      "radius": 0.045,
+      "color": "#818cf8"
+    },
+    {
+      "id": "plant-generator",
+      "t": 13.5,
+      "kind": "spikePlant",
+      "actor": "a1",
+      "x": 0.842,
+      "y": 0.295
+    },
+    {
+      "id": "stax-fade-haunt",
+      "t": 14.5,
+      "endT": 17.5,
+      "kind": "reconOn",
+      "actor": "d3",
+      "team": "defender",
+      "abilityIcon": "fade_haunt",
+      "x": 0.842,
+      "y": 0.29,
+      "radius": 0.075,
+      "color": "#3dd9b6"
+    },
+    {
+      "id": "k1-buzz-air",
+      "t": 17.6,
+      "kind": "kill",
+      "actor": "a1",
+      "victim": "d1",
+      "weapon": "vandal",
+      "headshot": true,
+      "shots": 2,
+      "x": 0.855,
+      "y": 0.325
+    },
+    {
+      "id": "mako-tags-to-1hp",
+      "t": 18.4,
+      "kind": "gunfire",
+      "actor": "d2",
+      "targetActor": "a1",
+      "weapon": "phantom",
+      "shots": 3,
+      "x": 0.842,
+      "y": 0.295
+    },
+    {
+      "id": "k2-mako-1hp",
+      "t": 18.9,
+      "kind": "kill",
+      "actor": "a1",
+      "victim": "d2",
+      "weapon": "vandal",
+      "headshot": true,
+      "shots": 2,
+      "x": 0.862,
+      "y": 0.34
+    },
+    {
+      "id": "k3-stax-clutch",
+      "t": 19.6,
+      "kind": "kill",
+      "actor": "a1",
+      "victim": "d3",
+      "weapon": "vandal",
+      "headshot": true,
+      "shots": 2,
+      "x": 0.855,
+      "y": 0.348
+    }
+  ]
+}

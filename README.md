@@ -1,19 +1,21 @@
 # Valorant VCT Minimap Animation Engine
 
-A pure top-down **SVG/PNG + JSON + Remotion** vertical shorts engine (`1080 × 1920 @ 30fps`) designed to explain **crazy VCT pro Valorant rounds purely in animated tactical style** — zero raw gameplay cutaways, just pixel-accurate animated minimaps, tactical blueprint breakdowns, real Valorant Standard Vandal & Phantom gunfire, screen shakes, live killfeeds, **your voiceover**, and **trending no-lyric instrumental music**.
+A hybrid **Minimap Animation + Tactical Short** vertical video engine (`1080 × 1920 @ 30fps`) designed to explain **crazy VCT pro Valorant rounds in ~60 seconds** (`<= 30s` animated breakdown with smart 3D inline clip moments + `~30s` full round clip attached at the end), powered by **your voiceover** and **trending no-lyric instrumental music**.
 
 ---
 
-## How to Use It (What You Need to Provide)
+## How the Format & Inputs Work
 
-Just prompt the AI agent and provide these **3 things**:
+1. **Part 1 (`0s – <=30s` Animated Explainer):** Crisp pixel-accurate top-down minimap + Blueprint breakdown, automatically jumping for 1.5–2.5s into real clip snippets (`inlineClips`) whenever your voiceover describes a **3D / aerial / crucial moment** (e.g., an agent updrafting mid-air), while PeakCut Hype captions keep rolling. Music stays lowered under your voice.
+2. **Part 2 (`~30s – ~60s` Full Clip Showcase):** Hands off cleanly into the full ~30s round clip at the end (darkish cinematic grade, zero text overlays above/below, trending no-lyric music at normal volume).
 
+### What You Provide the AI Agent
 1. **A Video Clip of the Whole Round** *(Required)*
-   Give the AI agent a video file (`.mp4`/`.mkv`/`.mov`) or VOD link + timestamps covering the **entire round** you want explained. The agent reads player coordinates, utility, and kill timings straight from the in-game observer minimap and automatically snaps/routes paths inside playable corridors (`0` out-of-bounds movement).
+   Give the AI agent a video file (`.mp4`/`.mkv`/`.mov`) or VOD link + timestamps covering the **entire round**. The agent reads player coordinates, utility, and kill timings straight from the in-game observer minimap and automatically snaps/routes paths inside playable corridors (`0` out-of-bounds movement).
 2. **Your Voiceover Recording** *(Required — No Local/AI TTS)*
-   The agent will draft a tight narration script first and ask you to send your voiceover recording (`.wav`, `.mp3`, or `.m4a`). It then automatically aligns **PeakCut Hype** word-by-word captions, combat SFX, and ducked music directly to your voice.
+   The agent drafts a `<= 30s` narration script first and asks you to send your voiceover recording (`.wav`, `.mp3`, or `.m4a`).
 3. **Music Preference (Optional)**
-   By default, the agent sources **trending high-energy no-lyric instrumental music** (no vocals, **no phonk**, no calm bells/chimes), or you can hand it any specific non-vocal track.
+   By default, the agent sources **trending high-energy no-lyric instrumental music** (no vocals, **no phonk**, no calm bells/chimes), lowered under your voice and normal-volume on the ending clip.
 
 > **For AI Agents & Fresh PCs:**
 > - **Brand-new PC (even with no Python, Node, or FFmpeg installed)?** Follow [INSTALL.md](INSTALL.md) from start to finish (includes automated `winget` / `brew` / `apt` setup and avoids Windows 11 Smart App Control `uv` / `meson.exe` issues).

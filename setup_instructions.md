@@ -8,8 +8,9 @@ This manual tells an AI agent **everything from zero**—how to install every to
 
 Follow these five rules on **every** video you create:
 
-1. **Pure Top-Down Animation Style ONLY (No Gameplay Footage):**
-   Every frame must be pure animated top-down SVG/PNG minimap + tactical Blueprint breakdown rendered in Remotion. Do **not** cut to raw first-person gameplay video (ignore experimental `clipCutaway` unless explicitly requested by the user).
+1. **30s Animated Explainer + ~30s Attached Ending Clip (~60s Total Short):**
+   - **Section 1 (`0.00s` to `<= 30.00s`):** Top-down animated minimap + Blueprint tactical explanation with **short 1.5–2.5s `inlineClips` inserts** whenever the voiceover describes a **3D / vertical / aerial moment** (e.g., an agent updrafting onto Generator and getting snapped mid-air) or a crucial POV skill moment while Hype captions keep running. **Strictly cap the animation section at `<= 30.0s`.**
+   - **Section 2 (`~28–30s` to `~55–60s`):** Attach the full `~25–30s` round clip cleanly right after the animation completes (`clipCutaway`), bringing the whole YouTube Short / Reel to **~60 seconds**. Gameplay renders with a moody darkish filter and **no text above or below**, while music ramps up cleanly to normal full volume!
 2. **Whole-Round Video Clip Is Mandatory Input:**
    The user **MUST provide a video clip (or VOD URL + timestamps) covering the entire round** you are explaining.
    - **Never guess or invent player paths from memory or a text summary.**
@@ -174,6 +175,8 @@ Always inspect `public/assets/maps/<mapId>/manifest.json` before placing waypoin
 
 ### Step 4: Author `data/reels/<roundId>-reel.json` & Mix User VO + Trending No-Lyric Music
 1. Build `data/reels/<roundId>-reel.json` following `ReelEditData` in [schema.ts](src/types/schema.ts):
+   - Keep the **animation section strictly `<= 30.0 seconds`**, handing off to `clipCutaway` (`~25–30s` clip) at the end so the complete Short totals **~55–60 seconds**.
+   - **Inline 3D/Action Clip Inserts (`inlineClips`):** Whenever the script explains a vertical/3D event (e.g. a Jett updraft aerial kill, Raze satchel flight, Omen TP blind) or critical mechanical moment, add a tight `1.4–2.4s` `{ id, startT, endT, src, clipOffsetS }` entry in `inlineClips`. It snaps directly to that exact moment inside the animation while **PeakCut Hype captions continue smoothly underneath**, then cuts back to the minimap/blueprint!
    - Fast **whip-snap camera keyframes** (`transitionDuration: 0.11–0.14`, `easing: "whip"` / `"expo"`).
    - **Trauma screen shakes** (`shakes`) locked onto kills, utility slams, and Spike plants.
    - **Tactical Blueprint Mode** (`visualModes: [{ mode: "blueprint", ... }]`) + sequential `mintLine` / `blueCurve` / `redArrow` + `zonePulse` diagrams explaining the High-IQ read.
@@ -187,9 +190,10 @@ Always inspect `public/assets/maps/<mapId>/manifest.json` before placing waypoin
      --vo path/to/user_voiceover.wav `
      --music path/to/trending_no_lyric_instrumental.wav `
      --script path/to/script_segments.json `
+     --clip-audio public/video/<clip>.mp4 `
      --music-offset 0.0
    ```
-   This aligns PeakCut **Hype** `wordCaptions` (`Anton`, max 2 words, red active pop + gold `*key` highlight, no black box) to the user's actual spoken timing, sidechain-ducks the instrumental cleanly under voiceover, and layers Standard Vandal/Phantom gunfire + headshot crunches + whip-zooms into `public/audio/<reelId>.wav`.
+   This aligns PeakCut **Hype** `wordCaptions` (`Anton`, max 2 words, red active pop + gold `*key` highlight, no black box) to the user's actual spoken timing inside the `<= 30s` animation window, keeps the instrumental music lowered under narration (`~0.18–0.36`) and ramps it to full normal volume (`~0.80`) when the attached ending clip starts, and layers Standard Vandal/Phantom gunfire + headshot crunches + whip-zooms into `public/audio/<reelId>.wav`.
 
 ### Step 5: Register, Render, & Visually + Aurally QA
 1. Register `<Composition id="..." ... />` in [src/Root.tsx](src/Root.tsx) and add a `"render:<name>"` script to [package.json](package.json).

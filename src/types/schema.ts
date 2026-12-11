@@ -249,11 +249,24 @@ export interface ClipCutawayTag {
   gold?: boolean;
 }
 
-export interface ClipCutaway {
-  /** Exact editT timestamp where the Phonk beat drops and cuts to the Ace clip */
+export interface InlineClipInsert {
+  id: string;
+  /** Edit timeline start/end during the <=30s animated explainer */
   startT: number;
-  /** Video asset path inside public/, e.g. video/prx-split-ace-clip.mp4 */
+  endT: number;
+  /** Clip file path under public/, e.g. video/fpx-drx-ascent-clip.mp4 */
   src: string;
+  /** Seconds offset inside src clip where the crucial 3D/vertical/mechanical scene happens */
+  clipOffsetS: number;
+}
+
+export interface ClipCutaway {
+  /** Edit timeline start where the <=30s animation hands off to the attached full round clip */
+  startT: number;
+  /** Video asset path inside public/, e.g. video/fpx-drx-ascent-clip.mp4 */
+  src: string;
+  /** Offset (seconds) inside src if trimming the attached ending clip */
+  clipOffsetS?: number;
   topTag?: string;
   bpm?: number;
   killTags?: ClipCutawayTag[];
@@ -279,5 +292,8 @@ export interface ReelEditData {
   blueprintOverlays: BlueprintOverlay[];
   captions: CaptionSegment[];
   wordCaptions?: WordTiming[];
+  /** Short 1-3s mid-animation clip inserts for 3D/vertical scenes explained in VO */
+  inlineClips?: InlineClipInsert[];
+  /** Full clip attached after the <=30s animation completes */
   clipCutaway?: ClipCutaway;
 }

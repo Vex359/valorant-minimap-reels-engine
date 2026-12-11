@@ -9,6 +9,7 @@
     "render:teaching": "remotion render src/index.ts TeachingAFakeIntoB renders/teaching-a-fake-into-b.mp4 --codec=h264 --crf=18",
     "render:haven": "remotion render src/index.ts PrxHavenOmenAce renders/prx-haven-omen-ace.mp4 --codec=h264 --crf=18",
     "render:split": "remotion render src/index.ts PrxSplitYoruAce renders/prx-split-yoru-ace.mp4 --codec=h264 --crf=18",
+    "render:ascent": "remotion render src/index.ts FpxDrxAscentClutch renders/fpx-drx-ascent-r25.mp4 --codec=h264 --crf=18",
     "typecheck": "tsc --noEmit",
     "calibrate": "python tools/calibrate-landmarks.py"
   },

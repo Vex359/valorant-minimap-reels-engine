@@ -128,6 +128,11 @@ export const MinimapReel: React.FC<MinimapReelProps> = ({round, reel}) => {
     }
   }
 
+  const inlineClips = reel.inlineClips ?? [];
+  const activeInline = !inCutaway
+    ? inlineClips.find((ic) => editT >= ic.startT && editT < ic.endT)
+    : undefined;
+
   const aliveAttackers = actorList.filter(
     (a) => a.team === 'attacker' && a.alive
   ).length;
@@ -146,73 +151,132 @@ export const MinimapReel: React.FC<MinimapReelProps> = ({round, reel}) => {
     >
       {reel.audioSrc && <Audio src={staticFile(reel.audioSrc)} />}
 
-      {/* Shared World Camera Group with Whip-Zoom & Impact Shake */}
+      {/* Animated Minimap + Mid-Animation 3D Inline Clip Inserts (<=30s section) */}
       {!inCutaway && (
         <>
-          <div
-            style={{
-              position: 'absolute',
-              left: 0,
-              top: 0,
-              width: WORLD_WIDTH,
-              height: WORLD_HEIGHT,
-              transformOrigin: '0 0',
-              transform: getCameraTransformCss(camera, shake),
-              willChange: 'transform',
-            }}
-          >
-            <svg
-              viewBox={`0 0 ${WORLD_WIDTH} ${WORLD_HEIGHT}`}
-              width={WORLD_WIDTH}
-              height={WORLD_HEIGHT}
-              style={{overflow: 'visible', display: 'block'}}
+          {!activeInline && (
+            <div
+              style={{
+                position: 'absolute',
+                left: 0,
+                top: 0,
+                width: WORLD_WIDTH,
+                height: WORLD_HEIGHT,
+                transformOrigin: '0 0',
+                transform: getCameraTransformCss(camera, shake),
+                willChange: 'transform',
+              }}
             >
-              <BaseMapLayer mapId={round.meta.mapId} />
+              <svg
+                viewBox={`0 0 ${WORLD_WIDTH} ${WORLD_HEIGHT}`}
+                width={WORLD_WIDTH}
+                height={WORLD_HEIGHT}
+                style={{overflow: 'visible', display: 'block'}}
+              >
+                <BaseMapLayer mapId={round.meta.mapId} />
 
-              <UtilityLayer
-                events={round.events}
-                roundT={roundT}
-                attackerColor={round.teams.attacker.color}
-                defenderColor={round.teams.defender.color}
-                opacity={markerOpacity}
-              />
+                <UtilityLayer
+                  events={round.events}
+                  roundT={roundT}
+                  attackerColor={round.teams.attacker.color}
+                  defenderColor={round.teams.defender.color}
+                  opacity={markerOpacity}
+                />
 
-              <BlueprintLayer
-                mapId={round.meta.mapId}
-                blend={blueprintBlend}
-                overlays={blueprintOverlays}
-              />
+                <BlueprintLayer
+                  mapId={round.meta.mapId}
+                  blend={blueprintBlend}
+                  overlays={blueprintOverlays}
+                />
 
-              <SpikeAndEventsLayer
-                events={round.events}
-                actors={actorMap}
-                roundT={roundT}
-                opacity={markerOpacity}
-              />
+                <SpikeAndEventsLayer
+                  events={round.events}
+                  actors={actorMap}
+                  roundT={roundT}
+                  opacity={markerOpacity}
+                />
 
-              <AgentMarkersLayer
-                actors={actorList}
-                roundT={roundT}
-                attackerColor={round.teams.attacker.color}
-                defenderColor={round.teams.defender.color}
-                subjectCallouts={subjectCallouts}
-                combatKicks={combatKicks}
-                opacity={markerOpacity}
-              />
+                <AgentMarkersLayer
+                  actors={actorList}
+                  roundT={roundT}
+                  attackerColor={round.teams.attacker.color}
+                  defenderColor={round.teams.defender.color}
+                  subjectCallouts={subjectCallouts}
+                  combatKicks={combatKicks}
+                  opacity={markerOpacity}
+                />
 
-              <GunfireAndCombatLayer
-                events={round.events}
-                actors={actorMap}
-                editT={editT}
-                timeRemap={reel.timeRemap}
-                attackerColor={round.teams.attacker.color}
-                defenderColor={round.teams.defender.color}
-                opacity={markerOpacity}
-              />
+                <GunfireAndCombatLayer
+                  events={round.events}
+                  actors={actorMap}
+                  editT={editT}
+                  timeRemap={reel.timeRemap}
+                  attackerColor={round.teams.attacker.color}
+                  defenderColor={round.teams.defender.color}
+                  opacity={markerOpacity}
+                />
 
-              <SpotlightLayer spotlight={spotlight} countBadges={countBadges} />
-            </svg>
-          </div>
+                <SpotlightLayer spotlight={spotlight} countBadges={countBadges} />
+              </svg>
+            </div>
+          )}
+
+          {/* Inline 3D / Vertical Scene Cutaways synced to narration */}
+          {inlineClips.map((ic) => {
+            const fromF = Math.round(ic.startT * fps);
+            const durF = Math.max(1, Math.round((ic.endT - ic.startT) * fps));
+            const clipFromF = Math.max(0, Math.round(ic.clipOffsetS * fps));
+            return (
+              <Sequence key={ic.id} from={fromF} durationInFrames={durF}>
+                <AbsoluteFill
+                  style={{
+                    backgroundColor: '#05080f',
+                    transform: `translate(${shake.dx.toFixed(1)}px, ${shake.dy.toFixed(1)}px)`,
+                  }}
+                >
+                  <OffthreadVideo
+                    src={staticFile(ic.src)}
+                    startFrom={clipFromF}
+                    muted
+                    style={{
+                      position: 'absolute',
+                      left: '50%',
+                      top: '50%',
+                      height: '100%',
+                      width: 'auto',
+                      minWidth: '100%',
+                      transform: 'translate(-50%, -50%) scale(1.15)',
+                      filter: 'blur(26px) brightness(0.28) saturate(1.15)',
+                      objectFit: 'cover',
+                    }}
+                  />
+                  <div
+                    style={{
+                      position: 'absolute',
+                      left: 0,
+                      top: 520,
+                      width: CANVAS_WIDTH,
+                      height: 608,
+                      overflow: 'hidden',
+                      boxShadow: '0 0 36px rgba(0,0,0,0.85)',
+                    }}
+                  >
+                    <OffthreadVideo
+                      src={staticFile(ic.src)}
+                      startFrom={clipFromF}
+                      muted
+                      style={{
+                        width: '100%',
+                        height: '100%',
+                        objectFit: 'cover',
+                        filter: 'brightness(0.82) contrast(1.16) saturate(1.12)',
+                      }}
+                    />
+                  </div>
+                </AbsoluteFill>
+              </Sequence>
+            );
+          })}
 
           {/* Screen-space HUD, Live Killfeed, Impact Edge Flash, and Hype Subtitles */}
           <CaptionsAndHudLayer
@@ -245,6 +309,7 @@ export const MinimapReel: React.FC<MinimapReelProps> = ({round, reel}) => {
             {/* Blurred dark ambient full-height backdrop */}
             <OffthreadVideo
               src={staticFile(cutaway.src)}
+              startFrom={Math.max(0, Math.round((cutaway.clipOffsetS ?? 0) * fps))}
               muted
               style={{
                 position: 'absolute',
@@ -273,6 +338,7 @@ export const MinimapReel: React.FC<MinimapReelProps> = ({round, reel}) => {
             >
               <OffthreadVideo
                 src={staticFile(cutaway.src)}
+                startFrom={Math.max(0, Math.round((cutaway.clipOffsetS ?? 0) * fps))}
                 muted
                 style={{
                   width: '100%',

@@ -1,0 +1,72 @@
+{
+  "reelId": "fpx-drx-ascent-r25",
+  "title": "FPX ardiis — 1 HP 1v3 Overtime Clutch",
+  "subtitle": "VCT Copenhagen · Ascent R25",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationSeconds": 51.4,
+  "hidePortraitsInBlueprint": true,
+  "timeRemap": [
+    { "editT": 0.0, "roundT": 0.0 },
+    { "editT": 5.0, "roundT": 6.5 },
+    { "editT": 9.8, "roundT": 13.5 },
+    { "editT": 14.2, "roundT": 16.5 },
+    { "editT": 19.2, "roundT": 18.2 },
+    { "editT": 26.0, "roundT": 21.5 }
+  ],
+  "camera": [
+    { "editT": 0.0, "x": 0.78, "y": 0.34, "zoom": 1.85, "transitionDuration": 0 },
+    { "editT": 5.0, "x": 0.83, "y": 0.31, "zoom": 2.25, "transitionDuration": 0.13, "easing": "whip" },
+    { "editT": 9.8, "x": 0.82, "y": 0.32, "zoom": 1.95, "transitionDuration": 0.13, "easing": "expo" },
+    { "editT": 19.2, "x": 0.85, "y": 0.32, "zoom": 2.30, "transitionDuration": 0.12, "easing": "whip" }
+  ],
+  "shakes": [
+    { "id": "sh-plant", "editT": 9.8, "duration": 0.20, "intensityPx": 16, "rotationDeg": 0.7 },
+    { "id": "sh-buzz-air", "editT": 17.5, "duration": 0.24, "intensityPx": 20, "rotationDeg": 0.9, "flashColor": "#3dd9b6" },
+    { "id": "sh-handoff", "editT": 26.0, "duration": 0.30, "intensityPx": 26, "rotationDeg": 1.1, "flashColor": "#ef4444" },
+    { "id": "sh-clip-k3", "editT": 45.6, "duration": 0.30, "intensityPx": 24, "rotationDeg": 1.1, "flashColor": "#facc15" }
+  ],
+  "visualModes": [
+    { "startT": 9.8, "endT": 14.2, "mode": "blueprint", "dissolveIn": 0.14, "dissolveOut": 0.12 }
+  ],
+  "spotlights": [
+    { "id": "spot-ardiis-1v3", "startT": 1.2, "endT": 4.8, "fadeIn": 0.10, "fadeOut": 0.10, "dimLuma": 0.16, "targetActor": "a1", "radius": 0.085 }
+  ],
+  "subjectCallouts": [
+    { "startT": 1.2, "endT": 4.8, "actor": "a1", "label": "46 HP 1v3" },
+    { "startT": 19.2, "endT": 25.8, "actor": "a1", "label": "1 HP Clutch" }
+  ],
+  "countBadges": [
+    {
+      "startT": 1.2,
+      "endT": 4.8,
+      "badges": [
+        { "x": 0.745, "y": 0.335, "text": "1" },
+        { "x": 0.855, "y": 0.275, "text": "3" }
+      ]
+    }
+  ],
+  "blueprintOverlays": [
+    { "id": "drx-pinch-buzz", "kind": "redArrow", "startT": 10.0, "endT": 14.1, "drawDuration": 0.20, "points": [[0.855, 0.335], [0.855, 0.325], [0.845, 0.300]], "color": "#3dd9b6" },
+    { "id": "drx-pinch-mako", "kind": "redArrow", "startT": 10.2, "endT": 14.1, "drawDuration": 0.20, "points": [[0.890, 0.345], [0.862, 0.340], [0.845, 0.305]], "color": "#3dd9b6" },
+    { "id": "drx-pinch-stax", "kind": "redArrow", "startT": 10.4, "endT": 14.1, "drawDuration": 0.20, "points": [[0.715, 0.355], [0.805, 0.355], [0.842, 0.305]], "color": "#3dd9b6" },
+    { "id": "gen-plant-pulse", "kind": "zonePulse", "startT": 10.6, "endT": 14.1, "drawDuration": 0.22, "points": [[0.842, 0.295]], "color": "#ef5350" }
+  ],
+  "inlineClips": [
+    { "id": "inline-gen-plant", "startT": 6.4, "endT": 8.4, "src": "video/fpx-drx-ascent-clip.mp4", "clipOffsetS": 10.0 },
+    { "id": "inline-buzz-midair", "startT": 15.8, "endT": 18.2, "src": "video/fpx-drx-ascent-clip.mp4", "clipOffsetS": 16.3 }
+  ],
+  "captions": [
+    { "startT": 0.2, "endT": 4.9, "text": "*12–12 Overtime — SUYGETSU falls, leaving *ardiis in a *1v3!" },
+    { "startT": 5.0, "endT": 9.7, "text": "He sticks the plant *wide *open right in front of Generator!" },
+    { "startT": 9.8, "endT": 14.1, "text": "Haunted by Fade, DRX close in from *every *angle." },
+    { "startT": 14.2, "endT": 19.1, "text": "BuZz *updrafts over Generator — and gets deleted *MID-AIR!" },
+    { "startT": 19.2, "endT": 25.5, "text": "Dropped to *1 *HP — watch how *ardiis *CLUTCHES the round!" }
+  ],
+  "clipCutaway": {
+    "startT": 26.0,
+    "src": "video/fpx-drx-ascent-clip.mp4",
+    "clipOffsetS": 0.0
+  }
+}

@@ -15,6 +15,9 @@ import havenReelJson from '../data/reels/prx-haven-omen-ace-reel.json';
 import splitRoundJson from '../data/rounds/prx-split-yoru-ace.json';
 import splitReelJson from '../data/reels/prx-split-yoru-ace-reel.json';
 
+import ascentRoundJson from '../data/rounds/fpx-drx-ascent-r25.json';
+import ascentReelJson from '../data/reels/fpx-drx-ascent-r25-reel.json';
+
 const pilotRound = pilotRoundJson as unknown as RoundData;
 const pilotReel = pilotReelJson as unknown as ReelEditData;
 
@@ -26,6 +29,9 @@ const havenReel = havenReelJson as unknown as ReelEditData;
 
 const splitRound = splitRoundJson as unknown as RoundData;
 const splitReel = splitReelJson as unknown as ReelEditData;
+
+const ascentRound = ascentRoundJson as unknown as RoundData;
+const ascentReel = ascentReelJson as unknown as ReelEditData;
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -82,6 +88,20 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{
           round: splitRound,
           reel: splitReel,
+        }}
+      />
+      <Composition
+        id="FpxDrxAscentClutch"
+        component={MinimapReel as unknown as React.FC<Record<string, unknown>>}
+        durationInFrames={Math.round(
+          ascentReel.durationSeconds * ascentReel.fps
+        )}
+        fps={ascentReel.fps}
+        width={ascentReel.width}
+        height={ascentReel.height}
+        defaultProps={{
+          round: ascentRound,
+          reel: ascentReel,
         }}
       />
     </>

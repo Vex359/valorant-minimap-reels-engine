@@ -265,6 +265,7 @@ def main() -> None:
     ap.add_argument("--music", required=True, help="Path to trending no-lyric instrumental music track")
     ap.add_argument("--script", required=True, help="Path to captions/script JSON list: [{caption, startT?, endT?}, ...]")
     ap.add_argument("--music-offset", type=float, default=0.0, help="Start offset inside instrumental track (seconds)")
+    ap.add_argument("--clip-audio", default=None, help="Optional ending clip video/audio file attached right after <=30s animation")
     args = ap.parse_args()
 
     round_path = Path(args.round)
@@ -280,17 +281,36 @@ def main() -> None:
     vo_peak = np.max(np.abs(vo_comp)) or 1.0
     vo_comp = (vo_comp / vo_peak) * 0.78
 
-    total_dur = round(max(float(reel_data.get("durationSeconds", 0.0)), len(vo_comp) / SR + 0.8), 2)
+    vo_dur = len(vo_comp) / SR
+    cutaway = reel_data.get("clipCutaway")
+    drop_t: float | None = None
+    clip_audio: np.ndarray | None = None
+
+    if args.clip_audio or cutaway:
+        clip_src = Path(args.clip_audio) if args.clip_audio else (ROOT / "public" / cutaway["src"])
+        raw_clip = decode_audio(clip_src, stereo=True)
+        off_s = float((cutaway or {}).get("clipOffsetS", 0.0))
+        clip_audio = raw_clip[int(round(off_s * SR)) :]
+        anim_cap = min(30.0, max(vo_dur + 0.35, float((cutaway or {}).get("startT", min(30.0, vo_dur + 0.35)))))
+        drop_t = round(anim_cap, 2)
+        if cutaway is not None:
+            cutaway["startT"] = drop_t
+        total_dur = round(drop_t + len(clip_audio) / SR, 2)
+    else:
+        total_dur = round(min(30.0, max(float(reel_data.get("durationSeconds", 0.0)), vo_dur + 0.6)), 2)
+
     target_n = int(round(total_dur * SR))
-    vo_padded = np.pad(vo_comp, (0, max(0, target_n - len(vo_comp))))[:target_n]
+    max_vo_n = int(round((drop_t - 0.1) * SR)) if drop_t else target_n
+    vo_trimmed = vo_comp[:max_vo_n]
+    vo_padded = np.pad(vo_trimmed, (0, max(0, target_n - len(vo_trimmed))))[:target_n]
 
     abs_env = np.abs(vo_padded)
     win = int(0.06 * SR)
     vo_env = np.convolve(abs_env, np.ones(win) / win, mode="same")
     vo_env = np.clip(vo_env / (np.max(vo_env) * 0.35 + 1e-6), 0.0, 1.0)
 
-    # 2. Align PeakCut Hype captions to user's real voiceover
-    caps, word_caps = align_user_vo_words(vo_padded, total_dur, script_segments)
+    # 2. Align PeakCut Hype captions to user's real voiceover (inside <=30s explainer window)
+    caps, word_caps = align_user_vo_words(vo_padded, drop_t or total_dur, script_segments)
     reel_data["durationSeconds"] = total_dur
     reel_data["captions"] = caps
     reel_data["wordCaptions"] = word_caps
@@ -298,35 +318,50 @@ def main() -> None:
     reel_data["audioSrc"] = f"audio/{reel_id}.wav"
     reel_path.write_text(json.dumps(reel_data, indent=2), encoding="utf-8")
 
-    # 3. Decode & duck trending NO-LYRIC instrumental track cleanly
+    # 3. Decode trending NO-LYRIC instrumental track (lowered during <=30s VO, normal volume during ending clip!)
     music = decode_audio(Path(args.music), stereo=True)
     m0 = int(round(args.music_offset * SR))
     music = music[m0 : m0 + target_n]
     if len(music) < target_n:
-        # Loop tail gently if needed
         reps = (target_n // max(1, len(music))) + 1
         music = np.tile(music, (reps, 1))[:target_n]
     m_peak = np.max(np.abs(music)) or 1.0
     music = music / m_peak
     t_arr = np.linspace(0, total_dur, target_n, endpoint=False)
     fade = np.minimum(1.0, t_arr / 0.15) * np.minimum(1.0, np.maximum(0.0, (total_dur - t_arr) / 0.65))
-    duck_gain = (0.54 - 0.34 * vo_env) * fade
+    pre_duck = 0.36 - 0.18 * vo_env
+    if drop_t is not None:
+        ramp = np.clip((t_arr - (drop_t - 0.08)) / 0.14, 0.0, 1.0)
+        duck_gain = (pre_duck * (1.0 - ramp) + 0.80 * ramp) * fade
+    else:
+        duck_gain = pre_duck * fade
 
     mix = np.zeros((target_n, 2), dtype=np.float64)
-    mix[:, 0] += vo_padded
-    mix[:, 1] += vo_padded
+    mix[:, 0] += vo_padded * 0.96
+    mix[:, 1] += vo_padded * 0.96
     mix += music * duck_gain[:, None]
 
-    # 4. Layer frame-synced Valorant Vandal/Phantom combat SFX, crunches, whip-whooshes, spikes
+    # Blend high-passed real ending clip audio cleanly alongside full instrumental
+    if clip_audio is not None and drop_t is not None and len(clip_audio) > 0:
+        clip_hp = np.stack([
+            butter_filter(clip_audio[:, 0], "highpass", 210.0, order=2),
+            butter_filter(clip_audio[:, 1], "highpass", 210.0, order=2),
+        ], axis=1)
+        c_pk = np.max(np.abs(clip_hp)) or 1.0
+        mix_stereo(mix, (clip_hp / c_pk) * 0.45, drop_t)
+
+    # 4. Layer frame-synced Valorant Vandal/Phantom combat SFX during animated explanation (< drop_t)
     rng = np.random.default_rng(1337)
     remap = reel_data["timeRemap"]
     for cam in reel_data.get("camera", [])[1:]:
+        if drop_t is not None and cam["editT"] >= drop_t - 0.1:
+            continue
         dur = cam.get("transitionDuration", 0.13)
         mix_stereo(mix, make_whip_whoosh(rng), max(0.0, cam["editT"] - dur * 0.8))
 
     for ev in round_data.get("events", []):
         et = round_time_to_edit_time(ev["t"], remap)
-        if et is None or et < 0.05:
+        if et is None or et < 0.05 or (drop_t is not None and et >= drop_t - 0.1):
             continue
         kind = ev["kind"]
         pan = (ev.get("x", 0.5) - 0.5) * 1.35
