@@ -242,7 +242,7 @@ export const MinimapReel: React.FC<MinimapReelProps> = ({round, reel}) => {
               transform: `translate(${shake.dx.toFixed(1)}px, ${shake.dy.toFixed(1)}px) scale(${(1 + beatPulse * 0.016).toFixed(4)})`,
             }}
           >
-            {/* Blurred ambient full-height backdrop */}
+            {/* Blurred dark ambient full-height backdrop */}
             <OffthreadVideo
               src={staticFile(cutaway.src)}
               muted
@@ -254,39 +254,12 @@ export const MinimapReel: React.FC<MinimapReelProps> = ({round, reel}) => {
                 width: 'auto',
                 minWidth: '100%',
                 transform: 'translate(-50%, -50%) scale(1.15)',
-                filter: 'blur(26px) brightness(0.42) saturate(1.25)',
+                filter: 'blur(30px) brightness(0.28) contrast(1.18) saturate(1.15)',
                 objectFit: 'cover',
               }}
             />
 
-            {/* Top Phonk Drop Header */}
-            <div
-              style={{
-                position: 'absolute',
-                top: 230,
-                left: 0,
-                right: 0,
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                gap: 10,
-              }}
-            >
-              <div
-                style={{
-                  fontFamily: 'Anton, Impact, sans-serif',
-                  fontSize: 64,
-                  letterSpacing: 2,
-                  color: '#ffffff',
-                  textShadow:
-                    '0 4px 0 #000, -3px -3px 0 #000, 3px -3px 0 #000, -3px 3px 0 #000, 3px 3px 0 #000, 0 0 24px rgba(255,60,60,0.65)',
-                }}
-              >
-                {cutaway.topTag ?? 'WATCH THE ACE'}
-              </div>
-            </div>
-
-            {/* Razor-sharp uncropped 16:9 gameplay hero */}
+            {/* Gameplay only (no text above/below) with moody darkish Phonk filter */}
             <div
               style={{
                 position: 'absolute',
@@ -295,9 +268,7 @@ export const MinimapReel: React.FC<MinimapReelProps> = ({round, reel}) => {
                 width: CANVAS_WIDTH,
                 height: 608,
                 overflow: 'hidden',
-                borderTop: `4px solid rgba(255,60,60,${0.55 + beatPulse * 0.45})`,
-                borderBottom: `4px solid rgba(61,217,182,${0.55 + beatPulse * 0.45})`,
-                boxShadow: `0 0 ${28 + beatPulse * 28}px rgba(255,60,60,${0.32 + beatPulse * 0.35})`,
+                boxShadow: `0 0 ${32 + beatPulse * 26}px rgba(0,0,0,0.85)`,
               }}
             >
               <OffthreadVideo
@@ -307,53 +278,20 @@ export const MinimapReel: React.FC<MinimapReelProps> = ({round, reel}) => {
                   width: '100%',
                   height: '100%',
                   objectFit: 'cover',
+                  filter: 'brightness(0.76) contrast(1.18) saturate(1.12)',
                 }}
               />
-            </div>
-
-            {/* Bottom Live Kill Counter Badge */}
-            {activeKillTag && (
+              {/* Darkish moody vignette overlay */}
               <div
                 style={{
                   position: 'absolute',
-                  top: 1360,
-                  left: 0,
-                  right: 0,
-                  display: 'flex',
-                  flexDirection: 'column',
-                  alignItems: 'center',
-                  gap: 6,
+                  inset: 0,
+                  background:
+                    'radial-gradient(circle at 50% 48%, rgba(0,0,0,0.06) 32%, rgba(0,0,0,0.48) 100%)',
+                  pointerEvents: 'none',
                 }}
-              >
-                <div
-                  style={{
-                    fontFamily: 'Anton, Impact, sans-serif',
-                    fontSize: 82,
-                    lineHeight: 1.0,
-                    letterSpacing: 2,
-                    color: activeKillTag.gold ? '#FFD700' : '#FF3C3C',
-                    textShadow:
-                      '0 5px 0 #000, -4px -4px 0 #000, 4px -4px 0 #000, -4px 4px 0 #000, 4px 4px 0 #000',
-                    transform: `scale(${(1 + beatPulse * 0.05).toFixed(4)})`,
-                  }}
-                >
-                  {activeKillTag.title}
-                </div>
-                {activeKillTag.subtitle && (
-                  <div
-                    style={{
-                      fontFamily: 'Anton, Impact, sans-serif',
-                      fontSize: 40,
-                      letterSpacing: 1.5,
-                      color: '#f8fafc',
-                      textShadow: '0 3px 0 #000, -2px -2px 0 #000, 2px 2px 0 #000',
-                    }}
-                  >
-                    {activeKillTag.subtitle}
-                  </div>
-                )}
-              </div>
-            )}
+              />
+            </div>
 
             {/* White-Crimson Beat Drop Impact Flash */}
             {cutawayFlash > 0 && (

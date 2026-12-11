@@ -1519,12 +1519,22 @@ def make_phonk_music(total_dur: float, drop_t: float, rng: np.random.Generator) 
 def build_prx_split_ace(kokoro: Kokoro) -> None:
     """
     Builds PRX vs EDG Split R4 (f0rsakeN 1v5 3 HP Yoru Ace):
-    - 0.00 .. 14.12s: Fast pixel-accurate minimap/blueprint explanation + Kokoro VO + Phonk buildup
-    - 14.12 .. 29.68s: EXACT Beat Drop into actual gameplay Ace clip + Phonk 808 drop
+    - 0.00 .. 14.10s: Fast pixel-accurate minimap/blueprint explanation + Kokoro VO
+      with real trending Phonk ("Kordhell - Murder In My Mind") lowered cleanly behind VO
+    - 14.10 .. 29.66s: EXACT real song beat drop -> full normal Phonk volume + dark-filtered
+      gameplay-only Ace clip (zero text overlays)
     """
-    bpm = 136.0
-    beat_s = 60.0 / bpm
-    drop_t = round(32 * beat_s, 3)  # 14.118s (Bar 8 downbeat!)
+    phonk_wav = Path(r"C:\Users\Admin\.gemini\antigravity\brain\90a512f3-b534-478d-9baa-1d447e70af2f\scratch\phonk\murder.wav")
+    p_sr, p_raw = wavfile.read(str(phonk_wav))
+    p_f = p_raw.astype(np.float64) / 32768.0
+    if p_f.ndim == 1:
+        p_f = np.stack([p_f, p_f], axis=1)
+    if p_sr != SR:
+        p_f = signal.resample_poly(p_f, SR, p_sr, axis=0)
+
+    # Kordhell drop hits at 17.010s -> slicing from 2.910s aligns exact beat drop @ 14.100s!
+    song_offset_s = 2.910
+    drop_t = 14.100
 
     segments = [
         {
@@ -1540,7 +1550,7 @@ def build_prx_split_ace(kokoro: Kokoro) -> None:
         {
             "tts": "Dropped to three H-P as three push together — watch this Ace!",
             "caption": "Dropped to *3 *HP — *WATCH *THIS *ACE!",
-            "gap": 0.18,
+            "gap": 0.14,
         },
     ]
 
@@ -1554,9 +1564,8 @@ def build_prx_split_ace(kokoro: Kokoro) -> None:
     clip_dur = len(cut_f) / SR
     total_dur = round(drop_t + clip_dur, 2)
 
-    # Pad VO mono up to total_dur cleanly (finishes before drop_t so beat drop hits in silence/snare breath!)
     target_n = int(round(total_dur * SR))
-    max_vo_n = int(round((drop_t - 0.18) * SR))
+    max_vo_n = int(round((drop_t - 0.08) * SR))
     if len(vo_raw) > max_vo_n:
         vo_raw = vo_raw[:max_vo_n]
     vo_mono = np.pad(vo_raw, (0, max(0, target_n - len(vo_raw))))[:target_n]
@@ -1576,11 +1585,9 @@ def build_prx_split_ace(kokoro: Kokoro) -> None:
         {"id": "screens-smoke", "t": 0.0, "endT": 8.0, "kind": "smokeOn", "actor": "d1", "team": "defender", "abilityIcon": "omen_dark_cover", "x": 0.795, "y": 0.225, "radius": 0.040, "color": "#3dd9b6"},
         {"id": "mindfreak-down", "t": 1.8, "kind": "kill", "actor": "d4", "victim": "a3", "weapon": "vandal", "headshot": True, "shots": 2, "x": 0.755, "y": 0.455},
         {"id": "monyet-down", "t": 4.0, "kind": "kill", "actor": "d3", "victim": "a2", "weapon": "vandal", "headshot": True, "shots": 2, "x": 0.795, "y": 0.375},
-        # Stinger 2K!
         {"id": "stinger-burst", "t": 8.2, "kind": "gunfire", "actor": "a1", "targetActor": "d1", "weapon": "phantom", "shots": 5, "x": 0.835, "y": 0.228},
         {"id": "k1-haodong", "t": 8.5, "kind": "kill", "actor": "a1", "victim": "d1", "weapon": "phantom", "headshot": True, "shots": 2, "x": 0.835, "y": 0.228},
         {"id": "k2-smoggy", "t": 9.0, "kind": "kill", "actor": "a1", "victim": "d2", "weapon": "phantom", "headshot": True, "shots": 2, "x": 0.832, "y": 0.242},
-        # Vandal pickup & 3K sweep on 3 HP!
         {"id": "k3-nobody", "t": 12.5, "kind": "kill", "actor": "a1", "victim": "d3", "weapon": "vandal", "headshot": True, "shots": 2, "x": 0.865, "y": 0.335},
         {"id": "edg-tag-to-3hp", "t": 14.3, "kind": "gunfire", "actor": "d4", "targetActor": "a1", "weapon": "phantom", "shots": 3, "x": 0.880, "y": 0.268},
         {"id": "k4-zmjjkk", "t": 14.8, "kind": "kill", "actor": "a1", "victim": "d4", "weapon": "vandal", "headshot": True, "shots": 1, "x": 0.855, "y": 0.330},
@@ -1621,9 +1628,9 @@ def build_prx_split_ace(kokoro: Kokoro) -> None:
             {"id": "sh-stinger1", "editT": et_at(8.5), "duration": 0.18, "intensityPx": 16, "rotationDeg": 0.7},
             {"id": "sh-stinger2", "editT": et_at(9.0), "duration": 0.20, "intensityPx": 18, "rotationDeg": 0.8},
             {"id": "sh-ace-map", "editT": et_at(16.8), "duration": 0.22, "intensityPx": 20, "rotationDeg": 0.9, "flashColor": "#facc15"},
-            {"id": "sh-beat-drop", "editT": round(drop_t, 2), "duration": 0.34, "intensityPx": 30, "rotationDeg": 1.4, "flashColor": "#ef4444"},
-            {"id": "sh-clip-k4", "editT": round(drop_t + 7.2, 2), "duration": 0.22, "intensityPx": 20, "rotationDeg": 0.9},
-            {"id": "sh-clip-ace", "editT": round(drop_t + 9.5, 2), "duration": 0.34, "intensityPx": 28, "rotationDeg": 1.3, "flashColor": "#facc15"},
+            {"id": "sh-beat-drop", "editT": round(drop_t, 2), "duration": 0.34, "intensityPx": 28, "rotationDeg": 1.2, "flashColor": "#ef4444"},
+            {"id": "sh-clip-k4", "editT": round(drop_t + 7.2, 2), "duration": 0.20, "intensityPx": 18, "rotationDeg": 0.8},
+            {"id": "sh-clip-ace", "editT": round(drop_t + 9.5, 2), "duration": 0.32, "intensityPx": 24, "rotationDeg": 1.1, "flashColor": "#facc15"},
         ],
         "visualModes": [
             {
@@ -1671,16 +1678,7 @@ def build_prx_split_ace(kokoro: Kokoro) -> None:
         "clipCutaway": {
             "startT": round(drop_t, 3),
             "src": "video/prx-split-ace-clip.mp4",
-            "topTag": "PRX f0rsakeN · 1v5 ON 3 HP",
-            "bpm": 136,
-            "killTags": [
-                {"t": round(drop_t, 2), "title": "STINGER SWING", "subtitle": "1v5 vs EDG"},
-                {"t": round(drop_t + 1.0, 2), "title": "1 / 5 · HAODONG", "subtitle": "STINGER SPRAY"},
-                {"t": round(drop_t + 1.5, 2), "title": "2 / 5 · SMOGGY", "subtitle": "VANDAL PICKUP"},
-                {"t": round(drop_t + 5.0, 2), "title": "3 / 5 · NOBODY", "subtitle": "VANDAL LOCK-IN"},
-                {"t": round(drop_t + 7.2, 2), "title": "4 / 5 · 3 HP!", "subtitle": "ZMJJKK DOWN"},
-                {"t": round(drop_t + 9.5, 2), "title": "5 / 5 · ACE!!", "subtitle": "1V5 CLUTCH · MASTERS MADRID", "gold": True},
-            ],
+            "bpm": 124,
         },
     }
 
@@ -1688,29 +1686,37 @@ def build_prx_split_ace(kokoro: Kokoro) -> None:
         json.dumps(reel_data, indent=2), encoding="utf-8"
     )
 
-    # Master Phonk + VO + Minimap Gunfire SFX + Beat-Drop Clip Audio Mix!
-    rng = np.random.default_rng(777)
-    mix = np.zeros((target_n, 2), dtype=np.float64)
-    mix[:, 0] += vo_mono
-    mix[:, 1] += vo_mono
-
-    phonk = make_phonk_music(total_dur, drop_t, rng)[:target_n]
+    # Slice real Phonk track from `song_offset_s` so real beat drop sits dead on `drop_t`!
+    s0 = int(round(song_offset_s * SR))
+    phonk = p_f[s0 : s0 + target_n]
     if len(phonk) < target_n:
         phonk = np.pad(phonk, ((0, target_n - len(phonk)), (0, 0)))
-    # Sidechain Phonk ducked gently under explanation VO, FULL BLAST at Beat Drop!
-    duck_gain = np.where(np.arange(target_n) / SR >= drop_t - 0.05, 0.88, 0.72 - 0.44 * vo_env)
-    mix += phonk * duck_gain[:, None]
+    # Normalize phonk smoothly without crushing dynamics; tail fade-out on last 0.6s
+    t_arr = np.linspace(0, total_dur, target_n, endpoint=False)
+    tail_fade = np.minimum(1.0, np.maximum(0.0, (total_dur - t_arr) / 0.55))
+    intro_fade = np.minimum(1.0, t_arr / 0.12)
 
-    # Blend captured in-game Stinger/Vandal/crowd audio from drop_t onward (high-passed >210Hz so 808 Phonk sub hits clean!)
+    # Lower Phonk cleanly while explaining (0.16 under voice / 0.26 in gaps), then ramp right at drop_t to 0.85 normal volume!
+    drop_ramp = np.clip((t_arr - (drop_t - 0.04)) / 0.06, 0.0, 1.0)
+    pre_gain = 0.25 - 0.09 * vo_env
+    phonk_gain = (pre_gain * (1.0 - drop_ramp) + 0.85 * drop_ramp) * tail_fade * intro_fade
+
+    rng = np.random.default_rng(777)
+    mix = np.zeros((target_n, 2), dtype=np.float64)
+    mix[:, 0] += vo_mono * 0.96
+    mix[:, 1] += vo_mono * 0.96
+    mix += phonk * phonk_gain[:, None]
+
+    # Blend captured in-game gunshots & crowd hype cleanly from drop_t (HPF > 220 Hz so Kordhell 808 bass slams clean!)
     cut_hp = np.stack([
-        butter_filter(cut_f[:, 0], "highpass", 210.0, order=2),
-        butter_filter(cut_f[:, 1], "highpass", 210.0, order=2),
+        butter_filter(cut_f[:, 0], "highpass", 220.0, order=2),
+        butter_filter(cut_f[:, 1], "highpass", 220.0, order=2),
     ], axis=1)
     cut_peak = np.max(np.abs(cut_hp)) or 1.0
-    cut_hp = (cut_hp / cut_peak) * 0.56
+    cut_hp = (cut_hp / cut_peak) * 0.44
     mix_stereo(mix, cut_hp, drop_t)
 
-    # Minimap gunfire & headshot SFX ONLY during Part 1 (< drop_t)
+    # Minimap gunfire & whip SFX during Part 1 explanation (< drop_t)
     remap = reel_data["timeRemap"]
     for cam in reel_data["camera"][1:]:
         dur = cam.get("transitionDuration", 0.12)
@@ -1718,7 +1724,7 @@ def build_prx_split_ace(kokoro: Kokoro) -> None:
 
     for ev in round_data["events"]:
         et = round_time_to_edit_time(ev["t"], remap)
-        if et is None or et < 0.05 or et >= drop_t - 0.1:
+        if et is None or et < 0.05 or et >= drop_t - 0.15:
             continue
         kind = ev["kind"]
         pan = (ev.get("x", 0.5) - 0.5) * 1.2
@@ -1733,11 +1739,14 @@ def build_prx_split_ace(kokoro: Kokoro) -> None:
                 mix_stereo(mix, st, max(0.02, et + (i - 1) * 0.075))
             mix_stereo(mix, make_headshot_crunch(rng, pan=pan), et + 0.015)
 
-    master = np.tanh(mix * 1.15) * 0.94
-    pcm16 = (np.clip(master, -0.99, 0.99) * 32767).astype(np.int16)
+    # Gentle soft limiter so full-volume Kordhell 808 + voice stay punchy without clipping
+    pk = np.max(np.abs(mix)) or 1.0
+    if pk > 0.96:
+        mix = np.tanh(mix * (0.98 / pk) * 1.15) * 0.94
+    pcm16 = (np.clip(mix, -0.99, 0.99) * 32767).astype(np.int16)
     out_wav = AUDIO_DIR / "prx-split-yoru-ace.wav"
     wavfile.write(str(out_wav), SR, pcm16)
-    print(f"Mastered 48kHz Phonk + Ace mix -> {out_wav} ({total_dur:.2f}s, drop @ {drop_t:.2f}s)")
+    print(f"Mastered 48kHz Real Phonk (Kordhell) + Ace mix -> {out_wav} ({total_dur:.2f}s, drop @ {drop_t:.2f}s)")
 
 
 def main() -> None:
