@@ -1,72 +1,787 @@
 {
   "reelId": "fpx-drx-ascent-r25",
-  "title": "FPX ardiis — 1 HP 1v3 Overtime Clutch",
-  "subtitle": "VCT Copenhagen · Ascent R25",
+  "title": "FPX ardiis \u2014 1 HP 1v3 Overtime Clutch",
+  "subtitle": "VCT Copenhagen \u00b7 Ascent R25",
   "fps": 30,
   "width": 1080,
   "height": 1920,
-  "durationSeconds": 51.4,
+  "durationSeconds": 55.32,
   "hidePortraitsInBlueprint": true,
   "timeRemap": [
-    { "editT": 0.0, "roundT": 0.0 },
-    { "editT": 5.0, "roundT": 6.5 },
-    { "editT": 9.8, "roundT": 13.5 },
-    { "editT": 14.2, "roundT": 16.5 },
-    { "editT": 19.2, "roundT": 18.2 },
-    { "editT": 26.0, "roundT": 21.5 }
+    {
+      "editT": 0.0,
+      "roundT": 0.0
+    },
+    {
+      "editT": 5.5,
+      "roundT": 6.5
+    },
+    {
+      "editT": 10.1,
+      "roundT": 13.5
+    },
+    {
+      "editT": 13.6,
+      "roundT": 16.8
+    },
+    {
+      "editT": 16.1,
+      "roundT": 17.8
+    },
+    {
+      "editT": 19.6,
+      "roundT": 19.1
+    },
+    {
+      "editT": 25.0,
+      "roundT": 20.8
+    },
+    {
+      "editT": 30.0,
+      "roundT": 21.5
+    }
   ],
   "camera": [
-    { "editT": 0.0, "x": 0.78, "y": 0.34, "zoom": 1.85, "transitionDuration": 0 },
-    { "editT": 5.0, "x": 0.83, "y": 0.31, "zoom": 2.25, "transitionDuration": 0.13, "easing": "whip" },
-    { "editT": 9.8, "x": 0.82, "y": 0.32, "zoom": 1.95, "transitionDuration": 0.13, "easing": "expo" },
-    { "editT": 19.2, "x": 0.85, "y": 0.32, "zoom": 2.30, "transitionDuration": 0.12, "easing": "whip" }
+    {
+      "editT": 0.0,
+      "x": 0.78,
+      "y": 0.34,
+      "zoom": 1.85,
+      "transitionDuration": 0
+    },
+    {
+      "editT": 5.6,
+      "x": 0.83,
+      "y": 0.31,
+      "zoom": 2.25,
+      "transitionDuration": 0.13,
+      "easing": "whip"
+    },
+    {
+      "editT": 10.1,
+      "x": 0.82,
+      "y": 0.32,
+      "zoom": 1.98,
+      "transitionDuration": 0.13,
+      "easing": "expo"
+    },
+    {
+      "editT": 16.2,
+      "x": 0.85,
+      "y": 0.32,
+      "zoom": 2.35,
+      "transitionDuration": 0.12,
+      "easing": "whip"
+    },
+    {
+      "editT": 25.1,
+      "x": 0.83,
+      "y": 0.32,
+      "zoom": 1.75,
+      "transitionDuration": 0.14,
+      "easing": "expo"
+    }
   ],
   "shakes": [
-    { "id": "sh-plant", "editT": 9.8, "duration": 0.20, "intensityPx": 16, "rotationDeg": 0.7 },
-    { "id": "sh-buzz-air", "editT": 17.5, "duration": 0.24, "intensityPx": 20, "rotationDeg": 0.9, "flashColor": "#3dd9b6" },
-    { "id": "sh-handoff", "editT": 26.0, "duration": 0.30, "intensityPx": 26, "rotationDeg": 1.1, "flashColor": "#ef4444" },
-    { "id": "sh-clip-k3", "editT": 45.6, "duration": 0.30, "intensityPx": 24, "rotationDeg": 1.1, "flashColor": "#facc15" }
+    {
+      "id": "sh-plant",
+      "editT": 10.1,
+      "duration": 0.2,
+      "intensityPx": 16,
+      "rotationDeg": 0.7
+    },
+    {
+      "id": "sh-buzz-air",
+      "editT": 15.2,
+      "duration": 0.24,
+      "intensityPx": 20,
+      "rotationDeg": 0.9,
+      "flashColor": "#3dd9b6"
+    },
+    {
+      "id": "sh-mako-1hp",
+      "editT": 18.8,
+      "duration": 0.26,
+      "intensityPx": 22,
+      "rotationDeg": 1.0,
+      "flashColor": "#ef4444"
+    },
+    {
+      "id": "sh-stax-win",
+      "editT": 21.4,
+      "duration": 0.3,
+      "intensityPx": 26,
+      "rotationDeg": 1.1,
+      "flashColor": "#facc15"
+    },
+    {
+      "id": "sh-handoff",
+      "editT": 30.0,
+      "duration": 0.32,
+      "intensityPx": 26,
+      "rotationDeg": 1.1,
+      "flashColor": "#ef4444"
+    },
+    {
+      "id": "sh-clip-k3",
+      "editT": 49.6,
+      "duration": 0.28,
+      "intensityPx": 22,
+      "rotationDeg": 1.0,
+      "flashColor": "#facc15"
+    }
   ],
   "visualModes": [
-    { "startT": 9.8, "endT": 14.2, "mode": "blueprint", "dissolveIn": 0.14, "dissolveOut": 0.12 }
+    {
+      "startT": 10.1,
+      "endT": 13.6,
+      "mode": "blueprint",
+      "dissolveIn": 0.14,
+      "dissolveOut": 0.12
+    }
   ],
   "spotlights": [
-    { "id": "spot-ardiis-1v3", "startT": 1.2, "endT": 4.8, "fadeIn": 0.10, "fadeOut": 0.10, "dimLuma": 0.16, "targetActor": "a1", "radius": 0.085 }
+    {
+      "id": "spot-ardiis-1v3",
+      "startT": 7.5,
+      "endT": 10.0,
+      "fadeIn": 0.1,
+      "fadeOut": 0.1,
+      "dimLuma": 0.16,
+      "targetActor": "a1",
+      "radius": 0.085
+    }
   ],
   "subjectCallouts": [
-    { "startT": 1.2, "endT": 4.8, "actor": "a1", "label": "46 HP 1v3" },
-    { "startT": 19.2, "endT": 25.8, "actor": "a1", "label": "1 HP Clutch" }
+    {
+      "startT": 7.5,
+      "endT": 10.0,
+      "actor": "a1",
+      "label": "46 HP 1v3"
+    },
+    {
+      "startT": 16.3,
+      "endT": 19.6,
+      "actor": "a1",
+      "label": "1 HP!"
+    },
+    {
+      "startT": 19.8,
+      "endT": 28.0,
+      "actor": "a1",
+      "label": "13\u201312 CLUTCH"
+    }
   ],
   "countBadges": [
     {
-      "startT": 1.2,
-      "endT": 4.8,
+      "startT": 7.5,
+      "endT": 10.0,
       "badges": [
-        { "x": 0.745, "y": 0.335, "text": "1" },
-        { "x": 0.855, "y": 0.275, "text": "3" }
+        {
+          "x": 0.815,
+          "y": 0.26,
+          "text": "1"
+        },
+        {
+          "x": 0.875,
+          "y": 0.365,
+          "text": "3"
+        }
       ]
     }
   ],
   "blueprintOverlays": [
-    { "id": "drx-pinch-buzz", "kind": "redArrow", "startT": 10.0, "endT": 14.1, "drawDuration": 0.20, "points": [[0.855, 0.335], [0.855, 0.325], [0.845, 0.300]], "color": "#3dd9b6" },
-    { "id": "drx-pinch-mako", "kind": "redArrow", "startT": 10.2, "endT": 14.1, "drawDuration": 0.20, "points": [[0.890, 0.345], [0.862, 0.340], [0.845, 0.305]], "color": "#3dd9b6" },
-    { "id": "drx-pinch-stax", "kind": "redArrow", "startT": 10.4, "endT": 14.1, "drawDuration": 0.20, "points": [[0.715, 0.355], [0.805, 0.355], [0.842, 0.305]], "color": "#3dd9b6" },
-    { "id": "gen-plant-pulse", "kind": "zonePulse", "startT": 10.6, "endT": 14.1, "drawDuration": 0.22, "points": [[0.842, 0.295]], "color": "#ef5350" }
+    {
+      "id": "drx-pinch-buzz",
+      "kind": "redArrow",
+      "startT": 10.3,
+      "endT": 13.55,
+      "drawDuration": 0.2,
+      "points": [
+        [
+          0.855,
+          0.335
+        ],
+        [
+          0.855,
+          0.325
+        ],
+        [
+          0.845,
+          0.3
+        ]
+      ],
+      "color": "#3dd9b6"
+    },
+    {
+      "id": "drx-pinch-mako",
+      "kind": "redArrow",
+      "startT": 10.5,
+      "endT": 13.55,
+      "drawDuration": 0.2,
+      "points": [
+        [
+          0.89,
+          0.345
+        ],
+        [
+          0.862,
+          0.34
+        ],
+        [
+          0.845,
+          0.305
+        ]
+      ],
+      "color": "#3dd9b6"
+    },
+    {
+      "id": "drx-pinch-stax",
+      "kind": "redArrow",
+      "startT": 10.7,
+      "endT": 13.55,
+      "drawDuration": 0.2,
+      "points": [
+        [
+          0.715,
+          0.355
+        ],
+        [
+          0.805,
+          0.355
+        ],
+        [
+          0.842,
+          0.305
+        ]
+      ],
+      "color": "#3dd9b6"
+    },
+    {
+      "id": "gen-plant-pulse",
+      "kind": "zonePulse",
+      "startT": 10.9,
+      "endT": 13.55,
+      "drawDuration": 0.22,
+      "points": [
+        [
+          0.842,
+          0.295
+        ]
+      ],
+      "color": "#ef5350"
+    }
   ],
   "inlineClips": [
-    { "id": "inline-gen-plant", "startT": 6.4, "endT": 8.4, "src": "video/fpx-drx-ascent-clip.mp4", "clipOffsetS": 10.0 },
-    { "id": "inline-buzz-midair", "startT": 15.8, "endT": 18.2, "src": "video/fpx-drx-ascent-clip.mp4", "clipOffsetS": 16.3 }
+    {
+      "id": "inline-gen-plant",
+      "startT": 5.65,
+      "endT": 7.35,
+      "src": "video/fpx-drx-ascent-clip.mp4",
+      "clipOffsetS": 10.0
+    },
+    {
+      "id": "inline-buzz-midair",
+      "startT": 13.7,
+      "endT": 16.1,
+      "src": "video/fpx-drx-ascent-clip.mp4",
+      "clipOffsetS": 16.3
+    }
   ],
   "captions": [
-    { "startT": 0.2, "endT": 4.9, "text": "*12–12 Overtime — SUYGETSU falls, leaving *ardiis in a *1v3!" },
-    { "startT": 5.0, "endT": 9.7, "text": "He sticks the plant *wide *open right in front of Generator!" },
-    { "startT": 9.8, "endT": 14.1, "text": "Haunted by Fade, DRX close in from *every *angle." },
-    { "startT": 14.2, "endT": 19.1, "text": "BuZz *updrafts over Generator — and gets deleted *MID-AIR!" },
-    { "startT": 19.2, "endT": 25.5, "text": "Dropped to *1 *HP — watch how *ardiis *CLUTCHES the round!" }
+    {
+      "startT": 0.14,
+      "endT": 5.54,
+      "text": "Champions *2022 \u2014 DRX vs *FPX, *12\u201312 Overtime on Ascent!"
+    },
+    {
+      "startT": 5.635,
+      "endT": 10.075,
+      "text": "*ardiis plants A, then his whole team falls \u2014 *46 *HP!"
+    },
+    {
+      "startT": 10.17,
+      "endT": 13.53,
+      "text": "Marked by Fade, decayed by Viper \u2014 three DRX *close *in."
+    },
+    {
+      "startT": 13.625,
+      "endT": 16.095,
+      "text": "*BuZz *updrafts \u2014 ardiis clips him out of the *sky!"
+    },
+    {
+      "startT": 16.19,
+      "endT": 19.56,
+      "text": "MaKo swings, ardiis wins the duel \u2014 *1 *HP *LEFT!"
+    },
+    {
+      "startT": 19.655,
+      "endT": 24.995,
+      "text": "stax drops in \u2014 *DELETED! 1 HP, three kills, *13\u201312!"
+    },
+    {
+      "startT": 25.09,
+      "endT": 29.27,
+      "text": "The greatest clutch in *VCT *history \u2014 the man can do *NO *WRONG!"
+    }
   ],
   "clipCutaway": {
-    "startT": 26.0,
+    "startT": 30.0,
     "src": "video/fpx-drx-ascent-clip.mp4",
-    "clipOffsetS": 0.0
-  }
+    "clipOffsetS": 0.0,
+    "bpm": 127
+  },
+  "wordCaptions": [
+    {
+      "w": "Champions",
+      "s": 0.14,
+      "e": 0.78,
+      "key": false
+    },
+    {
+      "w": "2022",
+      "s": 0.78,
+      "e": 1.464,
+      "key": true
+    },
+    {
+      "w": "\u2014",
+      "s": 1.464,
+      "e": 1.842,
+      "key": false
+    },
+    {
+      "w": "DRX",
+      "s": 1.842,
+      "e": 2.153,
+      "key": false
+    },
+    {
+      "w": "vs",
+      "s": 2.153,
+      "e": 2.434,
+      "key": false
+    },
+    {
+      "w": "FPX,",
+      "s": 2.434,
+      "e": 2.901,
+      "key": true
+    },
+    {
+      "w": "12\u201312",
+      "s": 2.901,
+      "e": 3.586,
+      "key": true
+    },
+    {
+      "w": "Overtime",
+      "s": 3.586,
+      "e": 4.495,
+      "key": false
+    },
+    {
+      "w": "on",
+      "s": 4.495,
+      "e": 4.776,
+      "key": false
+    },
+    {
+      "w": "Ascent!",
+      "s": 4.776,
+      "e": 5.54,
+      "key": false
+    },
+    {
+      "w": "ardiis",
+      "s": 5.635,
+      "e": 6.183,
+      "key": true
+    },
+    {
+      "w": "plants",
+      "s": 6.183,
+      "e": 6.582,
+      "key": false
+    },
+    {
+      "w": "A,",
+      "s": 6.582,
+      "e": 6.989,
+      "key": false
+    },
+    {
+      "w": "then",
+      "s": 6.989,
+      "e": 7.328,
+      "key": false
+    },
+    {
+      "w": "his",
+      "s": 7.328,
+      "e": 7.638,
+      "key": false
+    },
+    {
+      "w": "whole",
+      "s": 7.638,
+      "e": 8.156,
+      "key": false
+    },
+    {
+      "w": "team",
+      "s": 8.156,
+      "e": 8.496,
+      "key": false
+    },
+    {
+      "w": "falls",
+      "s": 8.496,
+      "e": 8.865,
+      "key": false
+    },
+    {
+      "w": "\u2014",
+      "s": 8.865,
+      "e": 9.241,
+      "key": false
+    },
+    {
+      "w": "46",
+      "s": 9.241,
+      "e": 9.582,
+      "key": true
+    },
+    {
+      "w": "HP!",
+      "s": 9.582,
+      "e": 10.075,
+      "key": true
+    },
+    {
+      "w": "Marked",
+      "s": 10.17,
+      "e": 10.545,
+      "key": false
+    },
+    {
+      "w": "by",
+      "s": 10.545,
+      "e": 10.736,
+      "key": false
+    },
+    {
+      "w": "Fade,",
+      "s": 10.736,
+      "e": 11.177,
+      "key": false
+    },
+    {
+      "w": "decayed",
+      "s": 11.177,
+      "e": 11.572,
+      "key": false
+    },
+    {
+      "w": "by",
+      "s": 11.572,
+      "e": 11.763,
+      "key": false
+    },
+    {
+      "w": "Viper",
+      "s": 11.763,
+      "e": 12.117,
+      "key": false
+    },
+    {
+      "w": "\u2014",
+      "s": 12.117,
+      "e": 12.375,
+      "key": false
+    },
+    {
+      "w": "three",
+      "s": 12.375,
+      "e": 12.627,
+      "key": false
+    },
+    {
+      "w": "DRX",
+      "s": 12.627,
+      "e": 12.839,
+      "key": false
+    },
+    {
+      "w": "close",
+      "s": 12.839,
+      "e": 13.193,
+      "key": true
+    },
+    {
+      "w": "in.",
+      "s": 13.193,
+      "e": 13.53,
+      "key": true
+    },
+    {
+      "w": "BuZz",
+      "s": 13.625,
+      "e": 13.836,
+      "key": true
+    },
+    {
+      "w": "updrafts",
+      "s": 13.836,
+      "e": 14.214,
+      "key": true
+    },
+    {
+      "w": "\u2014",
+      "s": 14.214,
+      "e": 14.448,
+      "key": false
+    },
+    {
+      "w": "ardiis",
+      "s": 14.448,
+      "e": 14.789,
+      "key": false
+    },
+    {
+      "w": "clips",
+      "s": 14.789,
+      "e": 15.019,
+      "key": false
+    },
+    {
+      "w": "him",
+      "s": 15.019,
+      "e": 15.211,
+      "key": false
+    },
+    {
+      "w": "out",
+      "s": 15.211,
+      "e": 15.404,
+      "key": false
+    },
+    {
+      "w": "of",
+      "s": 15.404,
+      "e": 15.578,
+      "key": false
+    },
+    {
+      "w": "the",
+      "s": 15.578,
+      "e": 15.77,
+      "key": false
+    },
+    {
+      "w": "sky!",
+      "s": 15.77,
+      "e": 16.095,
+      "key": true
+    },
+    {
+      "w": "MaKo",
+      "s": 16.19,
+      "e": 16.598,
+      "key": false
+    },
+    {
+      "w": "swings,",
+      "s": 16.598,
+      "e": 17.061,
+      "key": false
+    },
+    {
+      "w": "ardiis",
+      "s": 17.061,
+      "e": 17.519,
+      "key": false
+    },
+    {
+      "w": "wins",
+      "s": 17.519,
+      "e": 17.802,
+      "key": false
+    },
+    {
+      "w": "the",
+      "s": 17.802,
+      "e": 18.061,
+      "key": false
+    },
+    {
+      "w": "duel",
+      "s": 18.061,
+      "e": 18.344,
+      "key": false
+    },
+    {
+      "w": "\u2014",
+      "s": 18.344,
+      "e": 18.658,
+      "key": false
+    },
+    {
+      "w": "1",
+      "s": 18.658,
+      "e": 18.865,
+      "key": true
+    },
+    {
+      "w": "HP",
+      "s": 18.865,
+      "e": 19.099,
+      "key": true
+    },
+    {
+      "w": "LEFT!",
+      "s": 19.099,
+      "e": 19.56,
+      "key": true
+    },
+    {
+      "w": "stax",
+      "s": 19.655,
+      "e": 20.052,
+      "key": false
+    },
+    {
+      "w": "drops",
+      "s": 20.052,
+      "e": 20.484,
+      "key": false
+    },
+    {
+      "w": "in",
+      "s": 20.484,
+      "e": 20.811,
+      "key": false
+    },
+    {
+      "w": "\u2014",
+      "s": 20.811,
+      "e": 21.251,
+      "key": false
+    },
+    {
+      "w": "DELETED!",
+      "s": 21.251,
+      "e": 22.351,
+      "key": true
+    },
+    {
+      "w": "1",
+      "s": 22.351,
+      "e": 22.641,
+      "key": false
+    },
+    {
+      "w": "HP,",
+      "s": 22.641,
+      "e": 23.151,
+      "key": false
+    },
+    {
+      "w": "three",
+      "s": 23.151,
+      "e": 23.583,
+      "key": false
+    },
+    {
+      "w": "kills,",
+      "s": 23.583,
+      "e": 24.198,
+      "key": false
+    },
+    {
+      "w": "13\u201312!",
+      "s": 24.198,
+      "e": 24.995,
+      "key": true
+    },
+    {
+      "w": "The",
+      "s": 25.09,
+      "e": 25.345,
+      "key": false
+    },
+    {
+      "w": "greatest",
+      "s": 25.345,
+      "e": 25.845,
+      "key": false
+    },
+    {
+      "w": "clutch",
+      "s": 25.845,
+      "e": 26.173,
+      "key": false
+    },
+    {
+      "w": "in",
+      "s": 26.173,
+      "e": 26.403,
+      "key": false
+    },
+    {
+      "w": "VCT",
+      "s": 26.403,
+      "e": 26.658,
+      "key": true
+    },
+    {
+      "w": "history",
+      "s": 26.658,
+      "e": 27.257,
+      "key": true
+    },
+    {
+      "w": "\u2014",
+      "s": 27.257,
+      "e": 27.566,
+      "key": false
+    },
+    {
+      "w": "the",
+      "s": 27.566,
+      "e": 27.821,
+      "key": false
+    },
+    {
+      "w": "man",
+      "s": 27.821,
+      "e": 28.076,
+      "key": false
+    },
+    {
+      "w": "can",
+      "s": 28.076,
+      "e": 28.33,
+      "key": false
+    },
+    {
+      "w": "do",
+      "s": 28.33,
+      "e": 28.561,
+      "key": false
+    },
+    {
+      "w": "NO",
+      "s": 28.561,
+      "e": 28.791,
+      "key": true
+    },
+    {
+      "w": "WRONG!",
+      "s": 28.791,
+      "e": 29.27,
+      "key": true
+    }
+  ],
+  "audioSrc": "audio/fpx-drx-ascent-r25.wav"
 }

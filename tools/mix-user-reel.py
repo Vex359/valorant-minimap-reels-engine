@@ -36,7 +36,7 @@ SR = 48000
 def decode_audio(path: Path, stereo: bool = False) -> np.ndarray:
     """Decodes any audio/video container to normalized 48kHz float64 numpy array via PyAV."""
     layout = "stereo" if stereo else "mono"
-    resampler = av.AudioResampler(format="s16", layout=layout, rate=SR)
+    resampler = av.AudioResampler(format="s16p", layout=layout, rate=SR)
     chunks: list[np.ndarray] = []
     with av.open(str(path)) as container:
         stream = next((s for s in container.streams if s.type == "audio"), None)
