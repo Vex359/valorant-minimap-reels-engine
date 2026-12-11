@@ -12,6 +12,9 @@ import teachingReelJson from '../data/reels/teaching-a-fake-into-b-reel.json';
 import havenRoundJson from '../data/rounds/prx-haven-omen-ace.json';
 import havenReelJson from '../data/reels/prx-haven-omen-ace-reel.json';
 
+import splitRoundJson from '../data/rounds/prx-split-yoru-ace.json';
+import splitReelJson from '../data/reels/prx-split-yoru-ace-reel.json';
+
 const pilotRound = pilotRoundJson as unknown as RoundData;
 const pilotReel = pilotReelJson as unknown as ReelEditData;
 
@@ -20,6 +23,9 @@ const teachingReel = teachingReelJson as unknown as ReelEditData;
 
 const havenRound = havenRoundJson as unknown as RoundData;
 const havenReel = havenReelJson as unknown as ReelEditData;
+
+const splitRound = splitRoundJson as unknown as RoundData;
+const splitReel = splitReelJson as unknown as ReelEditData;
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -62,6 +68,20 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{
           round: havenRound,
           reel: havenReel,
+        }}
+      />
+      <Composition
+        id="PrxSplitYoruAce"
+        component={MinimapReel as unknown as React.FC<Record<string, unknown>>}
+        durationInFrames={Math.round(
+          splitReel.durationSeconds * splitReel.fps
+        )}
+        fps={splitReel.fps}
+        width={splitReel.width}
+        height={splitReel.height}
+        defaultProps={{
+          round: splitRound,
+          reel: splitReel,
         }}
       />
     </>

@@ -1,0 +1,448 @@
+{
+  "reelId": "prx-split-yoru-ace",
+  "title": "PRX f0rsakeN \u2014 3 HP 1v5 Yoru Ace",
+  "subtitle": "Masters Madrid \u00b7 Split R4",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationSeconds": 29.65,
+  "audioSrc": "audio/prx-split-yoru-ace.wav",
+  "hidePortraitsInBlueprint": true,
+  "timeRemap": [
+    {
+      "editT": 0.0,
+      "roundT": 0.0
+    },
+    {
+      "editT": 6.243,
+      "roundT": 5.5
+    },
+    {
+      "editT": 10.706,
+      "roundT": 10.6
+    },
+    {
+      "editT": 13.97,
+      "roundT": 17.5
+    },
+    {
+      "editT": 29.65,
+      "roundT": 18.0
+    }
+  ],
+  "camera": [
+    {
+      "editT": 0.0,
+      "x": 0.8,
+      "y": 0.34,
+      "zoom": 1.82,
+      "transitionDuration": 0
+    },
+    {
+      "editT": 6.383,
+      "x": 0.84,
+      "y": 0.25,
+      "zoom": 2.35,
+      "transitionDuration": 0.13,
+      "easing": "whip"
+    },
+    {
+      "editT": 10.846,
+      "x": 0.84,
+      "y": 0.29,
+      "zoom": 2.15,
+      "transitionDuration": 0.12,
+      "easing": "whip"
+    }
+  ],
+  "shakes": [
+    {
+      "id": "sh-stinger1",
+      "editT": 8.87,
+      "duration": 0.18,
+      "intensityPx": 16,
+      "rotationDeg": 0.7
+    },
+    {
+      "id": "sh-stinger2",
+      "editT": 9.31,
+      "duration": 0.2,
+      "intensityPx": 18,
+      "rotationDeg": 0.8
+    },
+    {
+      "id": "sh-ace-map",
+      "editT": 13.64,
+      "duration": 0.22,
+      "intensityPx": 20,
+      "rotationDeg": 0.9,
+      "flashColor": "#facc15"
+    },
+    {
+      "id": "sh-beat-drop",
+      "editT": 14.12,
+      "duration": 0.34,
+      "intensityPx": 30,
+      "rotationDeg": 1.4,
+      "flashColor": "#ef4444"
+    },
+    {
+      "id": "sh-clip-k4",
+      "editT": 21.32,
+      "duration": 0.22,
+      "intensityPx": 20,
+      "rotationDeg": 0.9
+    },
+    {
+      "id": "sh-clip-ace",
+      "editT": 23.62,
+      "duration": 0.34,
+      "intensityPx": 28,
+      "rotationDeg": 1.3,
+      "flashColor": "#facc15"
+    }
+  ],
+  "visualModes": [
+    {
+      "startT": 10.81,
+      "endT": 14.12,
+      "mode": "blueprint",
+      "dissolveIn": 0.14,
+      "dissolveOut": 0.0
+    }
+  ],
+  "spotlights": [
+    {
+      "id": "spot-1v5-corner",
+      "startT": 1.94,
+      "endT": 6.243,
+      "fadeIn": 0.1,
+      "fadeOut": 0.1,
+      "dimLuma": 0.16,
+      "targetActor": "a1",
+      "radius": 0.085
+    }
+  ],
+  "subjectCallouts": [
+    {
+      "startT": 1.94,
+      "endT": 6.243,
+      "actor": "a1",
+      "label": "1v5 Stinger"
+    },
+    {
+      "startT": 6.383,
+      "endT": 10.706,
+      "actor": "a1",
+      "label": "2K -> Vandal"
+    }
+  ],
+  "countBadges": [
+    {
+      "startT": 1.94,
+      "endT": 6.243,
+      "badges": [
+        {
+          "x": 0.915,
+          "y": 0.225,
+          "text": "1"
+        },
+        {
+          "x": 0.785,
+          "y": 0.285,
+          "text": "5"
+        }
+      ]
+    }
+  ],
+  "blueprintOverlays": [
+    {
+      "id": "edg-pinch-1",
+      "kind": "redArrow",
+      "startT": 10.846,
+      "endT": 14.12,
+      "drawDuration": 0.2,
+      "points": [
+        [
+          0.825,
+          0.335
+        ],
+        [
+          0.865,
+          0.335
+        ],
+        [
+          0.875,
+          0.275
+        ]
+      ],
+      "color": "#3dd9b6"
+    },
+    {
+      "id": "edg-pinch-2",
+      "kind": "redArrow",
+      "startT": 11.03,
+      "endT": 14.12,
+      "drawDuration": 0.2,
+      "points": [
+        [
+          0.805,
+          0.355
+        ],
+        [
+          0.855,
+          0.33
+        ],
+        [
+          0.875,
+          0.28
+        ]
+      ],
+      "color": "#3dd9b6"
+    },
+    {
+      "id": "edg-pinch-3",
+      "kind": "redArrow",
+      "startT": 11.21,
+      "endT": 14.12,
+      "drawDuration": 0.2,
+      "points": [
+        [
+          0.815,
+          0.375
+        ],
+        [
+          0.86,
+          0.345
+        ],
+        [
+          0.88,
+          0.285
+        ]
+      ],
+      "color": "#3dd9b6"
+    },
+    {
+      "id": "yoru-3hp-zone",
+      "kind": "zonePulse",
+      "startT": 11.4,
+      "endT": 14.12,
+      "drawDuration": 0.22,
+      "points": [
+        [
+          0.88,
+          0.268
+        ]
+      ],
+      "color": "#ef5350"
+    }
+  ],
+  "captions": [
+    {
+      "startT": 0.14,
+      "endT": 6.243,
+      "text": "Down *3\u20130 on Split \u2014 *f0rsakeN is trapped in a *1v5!"
+    },
+    {
+      "startT": 6.383,
+      "endT": 10.706,
+      "text": "With just a *Stinger, he melts two and steals a *Vandal!"
+    },
+    {
+      "startT": 10.846,
+      "endT": 14.03,
+      "text": "Dropped to *3 *HP \u2014 *WATCH *THIS *ACE!"
+    }
+  ],
+  "wordCaptions": [
+    {
+      "w": "Down",
+      "s": 0.14,
+      "e": 0.575
+    },
+    {
+      "w": "3\u20130",
+      "s": 0.59,
+      "e": 1.055,
+      "key": true
+    },
+    {
+      "w": "on",
+      "s": 1.07,
+      "e": 1.455
+    },
+    {
+      "w": "Split",
+      "s": 1.47,
+      "e": 1.955
+    },
+    {
+      "w": "f0rsakeN",
+      "s": 1.97,
+      "e": 3.735,
+      "key": true
+    },
+    {
+      "w": "is",
+      "s": 3.75,
+      "e": 4.115
+    },
+    {
+      "w": "trapped",
+      "s": 4.13,
+      "e": 4.915
+    },
+    {
+      "w": "in",
+      "s": 4.93,
+      "e": 5.265
+    },
+    {
+      "w": "a",
+      "s": 5.28,
+      "e": 5.605
+    },
+    {
+      "w": "1v5!",
+      "s": 5.62,
+      "e": 6.285,
+      "key": true
+    },
+    {
+      "w": "With",
+      "s": 6.383,
+      "e": 6.658
+    },
+    {
+      "w": "just",
+      "s": 6.673,
+      "e": 6.938
+    },
+    {
+      "w": "a",
+      "s": 6.953,
+      "e": 7.168
+    },
+    {
+      "w": "Stinger,",
+      "s": 7.183,
+      "e": 7.746,
+      "key": true
+    },
+    {
+      "w": "he",
+      "s": 7.783,
+      "e": 8.078
+    },
+    {
+      "w": "melts",
+      "s": 8.093,
+      "e": 8.488
+    },
+    {
+      "w": "two",
+      "s": 8.503,
+      "e": 8.838
+    },
+    {
+      "w": "and",
+      "s": 8.853,
+      "e": 9.158
+    },
+    {
+      "w": "steals",
+      "s": 9.173,
+      "e": 9.628
+    },
+    {
+      "w": "a",
+      "s": 9.643,
+      "e": 9.928
+    },
+    {
+      "w": "Vandal!",
+      "s": 9.943,
+      "e": 10.759,
+      "key": true
+    },
+    {
+      "w": "Dropped",
+      "s": 10.846,
+      "e": 11.531
+    },
+    {
+      "w": "to",
+      "s": 11.546,
+      "e": 11.881
+    },
+    {
+      "w": "3",
+      "s": 11.896,
+      "e": 12.141,
+      "key": true
+    },
+    {
+      "w": "HP",
+      "s": 12.156,
+      "e": 12.431,
+      "key": true
+    },
+    {
+      "w": "WATCH",
+      "s": 12.446,
+      "e": 12.851,
+      "key": true
+    },
+    {
+      "w": "THIS",
+      "s": 12.866,
+      "e": 13.231,
+      "key": true
+    },
+    {
+      "w": "ACE!",
+      "s": 13.246,
+      "e": 14.004,
+      "key": true
+    }
+  ],
+  "clipCutaway": {
+    "startT": 14.118,
+    "src": "video/prx-split-ace-clip.mp4",
+    "topTag": "PRX f0rsakeN \u00b7 1v5 ON 3 HP",
+    "bpm": 136,
+    "killTags": [
+      {
+        "t": 14.12,
+        "title": "STINGER SWING",
+        "subtitle": "1v5 vs EDG"
+      },
+      {
+        "t": 15.12,
+        "title": "1 / 5 \u00b7 HAODONG",
+        "subtitle": "STINGER SPRAY"
+      },
+      {
+        "t": 15.62,
+        "title": "2 / 5 \u00b7 SMOGGY",
+        "subtitle": "VANDAL PICKUP"
+      },
+      {
+        "t": 19.12,
+        "title": "3 / 5 \u00b7 NOBODY",
+        "subtitle": "VANDAL LOCK-IN"
+      },
+      {
+        "t": 21.32,
+        "title": "4 / 5 \u00b7 3 HP!",
+        "subtitle": "ZMJJKK DOWN"
+      },
+      {
+        "t": 23.62,
+        "title": "5 / 5 \u00b7 ACE!!",
+        "subtitle": "1V5 CLUTCH \u00b7 MASTERS MADRID",
+        "gold": true
+      }
+    ]
+  }
+}

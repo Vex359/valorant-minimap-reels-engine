@@ -1382,8 +1382,366 @@ def build_prx_haven_ace(kokoro: Kokoro) -> None:
     render_combat_mix("prx-haven-omen-ace", vo_mono, vo_env, round_data, reel_data)
 
 
+def make_phonk_music(total_dur: float, drop_t: float, rng: np.random.Generator) -> np.ndarray:
+    """
+    136 BPM Aggressive Memphis / Drift Phonk instrumental synced to `drop_t`:
+    - 0 .. drop_t: Iconic 808 Memphis cowbell riff + filtered thump + accelerating snare buildup + pre-drop inhale
+    - drop_t .. end: Massive waveshaped Phonk 808 sub-bass + slamming kick + trap clap/snare + full cowbell lead
+    """
+    n_total = int(np.ceil((total_dur + 0.8) * SR))
+    music = np.zeros((n_total, 2), dtype=np.float64)
+
+    bpm = 136.0
+    beat_s = 60.0 / bpm         # 0.441176s
+    step_s = beat_s / 4.0       # 16th note = 0.110294s
+    n_steps = int(total_dur / step_s) + 4
+
+    # Punchy Phonk Kick
+    kn = int(0.22 * SR)
+    kt = np.linspace(0, 0.22, kn, endpoint=False)
+    kf = 48.0 + 145.0 * np.exp(-kt * 68.0)
+    kick_body = np.tanh(np.sin(2 * np.pi * np.cumsum(kf) / SR) * np.exp(-kt * 14.0) * 2.1) * 0.92
+    kick_click = butter_filter(rng.normal(0, 1, kn), "bandpass", [1600, 5800], order=2) * np.exp(-kt * 240.0) * 0.45
+    kick_st = stereo_pan(kick_body + kick_click, 0.0)
+
+    # Crunchy Memphis Snare + Clap
+    sn = int(0.18 * SR)
+    st_t = np.linspace(0, 0.18, sn, endpoint=False)
+    sn_body = np.sin(2 * np.pi * np.cumsum(175 + 95 * np.exp(-st_t * 65)) / SR) * np.exp(-st_t * 25.0)
+    sn_noise = butter_filter(rng.normal(0, 1, sn), "bandpass", [1200, 9200], order=2) * np.exp(-st_t * 20.0)
+    snare_st = stereo_pan(np.tanh((sn_body * 0.85 + sn_noise * 2.0) * 1.65) * 0.72, 0.0)
+
+    # Trap Hi-Hats
+    hn = int(0.048 * SR)
+    ht = np.linspace(0, 0.048, hn, endpoint=False)
+    hat_raw = butter_filter(rng.normal(0, 1, hn), "highpass", 7400, order=3)
+    hat_c = stereo_pan(hat_raw * np.exp(-ht * 110.0) * 0.26, 0.24)
+    hat_o = stereo_pan(hat_raw * np.exp(-ht * 45.0) * 0.40, -0.24)
+
+    # Memphis 808 Cowbell synthesizer helper (classic ~1.481 inharmonic dual-square oscillator!)
+    def make_cowbell(freq: float, dur: float = 0.22) -> np.ndarray:
+        cn = int(dur * SR)
+        ct = np.linspace(0, dur, cn, endpoint=False)
+        osc1 = np.sign(np.sin(2 * np.pi * freq * ct))
+        osc2 = np.sign(np.sin(2 * np.pi * (freq * 1.481) * ct))
+        raw = osc1 * 0.65 + osc2 * 0.50
+        bp = butter_filter(raw, "bandpass", [max(250, freq * 0.9), min(6500, freq * 5.2)], order=2)
+        env = np.minimum(1.0, ct / 0.003) * np.exp(-ct * 13.5)
+        sig = np.tanh(bp * 2.4) * env * 0.34
+        return np.stack([sig * 1.05, sig * 0.95], axis=1)
+
+    # F#m dark Phrygian Memphis cowbell hook (16-step pattern)
+    # Roots around F#4 (369.99), A4 (440.0), G4 (392.0), D4 (293.66), C#4 (277.18), B3 (246.94)
+    cowbell_seq = {
+        0: 369.99, 2: 369.99, 4: 440.00, 6: 392.00,
+        8: 369.99, 10: 293.66, 12: 277.18, 14: 293.66,
+    }
+    # Distorted Phonk 808 sub bassline after drop_t (Hz: F#1=46.25, D1=36.71, C#1=34.65, B0=30.87)
+    bass_808 = {
+        0: (46.25, 0.42), 3: (46.25, 0.22), 6: (36.71, 0.32),
+        8: (46.25, 0.32), 10: (34.65, 0.24), 12: (30.87, 0.32), 14: (34.65, 0.22),
+    }
+
+    kick_steps_pre = {0, 8}
+    kick_steps_drop = {0, 3, 6, 10, 12}
+    snare_steps = {4, 12}
+
+    drop_step = int(round(drop_t / step_s))
+    suck_start = drop_t - 0.36
+
+    for step in range(n_steps):
+        t0 = step * step_s
+        s16 = step % 16
+
+        if t0 < suck_start:
+            # PRE-DROP BUILDUP
+            if step >= drop_step - 24:
+                # Last 1.5 bars: escalating snare buildup roll (every step, double in final bar!)
+                roll_gain = 0.25 + 0.55 * ((t0 - (drop_t - 24 * step_s)) / max(0.1, 24 * step_s))
+                mix_stereo(music, snare_st * roll_gain, t0)
+                if step >= drop_step - 12:
+                    mix_stereo(music, snare_st * (roll_gain * 0.78), t0 + step_s * 0.5)
+            else:
+                if s16 in kick_steps_pre:
+                    mix_stereo(music, kick_st * 0.62, t0)
+                if s16 in snare_steps:
+                    mix_stereo(music, snare_st * 0.58, t0)
+                if s16 % 2 == 0:
+                    mix_stereo(music, hat_c * 0.65, t0)
+
+            if s16 in cowbell_seq and step < drop_step - 8:
+                mix_stereo(music, make_cowbell(cowbell_seq[s16]) * 0.72, t0)
+
+        elif t0 >= drop_t - 0.005:
+            # NUCLEAR PHONK BEAT DROP!
+            if s16 in kick_steps_drop:
+                mix_stereo(music, kick_st * 1.15, t0)
+            if s16 in snare_steps:
+                mix_stereo(music, snare_st * 1.08, t0)
+
+            mix_stereo(music, hat_o if s16 in {2, 10} else hat_c, t0)
+            if s16 in {7, 15}:
+                mix_stereo(music, hat_c * 0.72, t0 + step_s * 0.5)
+
+            if s16 in cowbell_seq:
+                mix_stereo(music, make_cowbell(cowbell_seq[s16], dur=0.25) * 1.12, t0)
+
+            if s16 in bass_808:
+                f0, bdur = bass_808[s16]
+                bn = int(bdur * SR)
+                bt = np.linspace(0, bdur, bn, endpoint=False)
+                pf = f0 + (f0 * 2.2) * np.exp(-bt * 42.0)
+                sub = np.sin(2 * np.pi * np.cumsum(pf) / SR)
+                env = np.minimum(1.0, bt / 0.004) * np.exp(-bt * 4.5)
+                b_sat = np.tanh(sub * 3.8) * env * 0.66
+                mix_stereo(music, stereo_pan(b_sat, 0.0), t0)
+
+    # Reverse tension riser & sub drop impact right into `drop_t`
+    r_dur = 1.65
+    rn = int(r_dur * SR)
+    rt = np.linspace(0, r_dur, rn, endpoint=False)
+    riser_noise = butter_filter(rng.normal(0, 1, rn), "bandpass", [600, 4600], order=2) * (rt / r_dur) ** 2.4 * 0.45
+    riser_sweep = np.sin(2 * np.pi * np.cumsum(np.linspace(140, 920, rn)) / SR) * (rt / r_dur) ** 2.2 * 0.22
+    mix_stereo(music, stereo_pan(np.tanh(riser_noise + riser_sweep), 0.0), max(0.0, suck_start - 1.35))
+
+    # Drop slam boom
+    dn = int(0.55 * SR)
+    dt = np.linspace(0, 0.55, dn, endpoint=False)
+    slam = np.tanh(np.sin(2 * np.pi * np.cumsum(38 + 110 * np.exp(-dt * 28)) / SR) * 2.5) * np.exp(-dt * 5.2) * 0.75
+    mix_stereo(music, stereo_pan(slam, 0.0), drop_t)
+
+    out = music[: int(round(total_dur * SR))]
+    t_all = np.linspace(0, total_dur, len(out), endpoint=False)
+    fade = np.minimum(1.0, t_all / 0.08) * np.minimum(1.0, np.maximum(0.0, (total_dur - t_all) / 0.45))
+    return out * fade[:, None]
+
+
+def build_prx_split_ace(kokoro: Kokoro) -> None:
+    """
+    Builds PRX vs EDG Split R4 (f0rsakeN 1v5 3 HP Yoru Ace):
+    - 0.00 .. 14.12s: Fast pixel-accurate minimap/blueprint explanation + Kokoro VO + Phonk buildup
+    - 14.12 .. 29.68s: EXACT Beat Drop into actual gameplay Ace clip + Phonk 808 drop
+    """
+    bpm = 136.0
+    beat_s = 60.0 / bpm
+    drop_t = round(32 * beat_s, 3)  # 14.118s (Bar 8 downbeat!)
+
+    segments = [
+        {
+            "tts": "Down three zero on Split, PRX lose four on A, leaving For-say-ken in a hopeless one vee five!",
+            "caption": "Down *3–0 on Split — *f0rsakeN is trapped in a *1v5!",
+            "gap": 0.14,
+        },
+        {
+            "tts": "With just a Stinger, he shreds Haodong and Smoggy in Screens, then steals a Vandal!",
+            "caption": "With just a *Stinger, he melts two and steals a *Vandal!",
+            "gap": 0.14,
+        },
+        {
+            "tts": "Dropped to three H-P as three push together — watch this Ace!",
+            "caption": "Dropped to *3 *HP — *WATCH *THIS *ACE!",
+            "gap": 0.18,
+        },
+    ]
+
+    vo_raw, _, caps, word_caps = synthesize_vo_segments(kokoro, segments, lead=0.14)
+
+    cut_wav = Path(r"C:\Users\Admin\.gemini\antigravity\brain\90a512f3-b534-478d-9baa-1d447e70af2f\scratch\ace_cut_audio.wav")
+    cut_sr, cut_raw = wavfile.read(str(cut_wav))
+    cut_f = cut_raw.astype(np.float64) / 32768.0
+    if cut_sr != SR:
+        cut_f = signal.resample_poly(cut_f, SR, cut_sr, axis=0)
+    clip_dur = len(cut_f) / SR
+    total_dur = round(drop_t + clip_dur, 2)
+
+    # Pad VO mono up to total_dur cleanly (finishes before drop_t so beat drop hits in silence/snare breath!)
+    target_n = int(round(total_dur * SR))
+    max_vo_n = int(round((drop_t - 0.18) * SR))
+    if len(vo_raw) > max_vo_n:
+        vo_raw = vo_raw[:max_vo_n]
+    vo_mono = np.pad(vo_raw, (0, max(0, target_n - len(vo_raw))))[:target_n]
+
+    abs_env = np.abs(vo_mono)
+    win = int(0.06 * SR)
+    vo_env = np.convolve(abs_env, np.ones(win) / win, mode="same")
+    vo_env = np.clip(vo_env / (np.max(vo_env) * 0.35 + 1e-6), 0.0, 1.0)
+
+    round_path = ROUNDS_DIR / "prx-split-yoru-ace.json"
+    round_data = json.loads(round_path.read_text(encoding="utf-8"))
+    round_data["events"] = [
+        {"id": "d4v41-down", "t": 0.15, "kind": "kill", "actor": "d4", "victim": "a4", "weapon": "vandal", "headshot": True, "shots": 1, "x": 0.770, "y": 0.470},
+        {"id": "something-down", "t": 0.15, "kind": "kill", "actor": "d5", "victim": "a5", "weapon": "vandal", "headshot": True, "shots": 1, "x": 0.700, "y": 0.485},
+        {"id": "viper-toxic-wall", "t": 0.0, "endT": 18.0, "kind": "wallOn", "actor": "d5", "team": "defender", "ability": "toxic_screen", "x": 0.650, "y": 0.350, "x2": 0.875, "y2": 0.460, "color": "#3dd9b6"},
+        {"id": "rafters-smoke", "t": 0.0, "endT": 12.0, "kind": "smokeOn", "actor": "a3", "team": "attacker", "abilityIcon": "omen_dark_cover", "x": 0.765, "y": 0.335, "radius": 0.042, "color": "#ef5350"},
+        {"id": "screens-smoke", "t": 0.0, "endT": 8.0, "kind": "smokeOn", "actor": "d1", "team": "defender", "abilityIcon": "omen_dark_cover", "x": 0.795, "y": 0.225, "radius": 0.040, "color": "#3dd9b6"},
+        {"id": "mindfreak-down", "t": 1.8, "kind": "kill", "actor": "d4", "victim": "a3", "weapon": "vandal", "headshot": True, "shots": 2, "x": 0.755, "y": 0.455},
+        {"id": "monyet-down", "t": 4.0, "kind": "kill", "actor": "d3", "victim": "a2", "weapon": "vandal", "headshot": True, "shots": 2, "x": 0.795, "y": 0.375},
+        # Stinger 2K!
+        {"id": "stinger-burst", "t": 8.2, "kind": "gunfire", "actor": "a1", "targetActor": "d1", "weapon": "phantom", "shots": 5, "x": 0.835, "y": 0.228},
+        {"id": "k1-haodong", "t": 8.5, "kind": "kill", "actor": "a1", "victim": "d1", "weapon": "phantom", "headshot": True, "shots": 2, "x": 0.835, "y": 0.228},
+        {"id": "k2-smoggy", "t": 9.0, "kind": "kill", "actor": "a1", "victim": "d2", "weapon": "phantom", "headshot": True, "shots": 2, "x": 0.832, "y": 0.242},
+        # Vandal pickup & 3K sweep on 3 HP!
+        {"id": "k3-nobody", "t": 12.5, "kind": "kill", "actor": "a1", "victim": "d3", "weapon": "vandal", "headshot": True, "shots": 2, "x": 0.865, "y": 0.335},
+        {"id": "edg-tag-to-3hp", "t": 14.3, "kind": "gunfire", "actor": "d4", "targetActor": "a1", "weapon": "phantom", "shots": 3, "x": 0.880, "y": 0.268},
+        {"id": "k4-zmjjkk", "t": 14.8, "kind": "kill", "actor": "a1", "victim": "d4", "weapon": "vandal", "headshot": True, "shots": 1, "x": 0.855, "y": 0.330},
+        {"id": "k5-chichoo-ace", "t": 16.8, "kind": "kill", "actor": "a1", "victim": "d5", "weapon": "vandal", "headshot": True, "shots": 2, "x": 0.860, "y": 0.345},
+    ]
+    round_path.write_text(json.dumps(round_data, indent=2), encoding="utf-8")
+
+    c0, c1, c2 = caps
+    remap = [
+        {"editT": 0.0, "roundT": 0.0},
+        {"editT": c0["endT"], "roundT": 5.5},
+        {"editT": c1["endT"], "roundT": 10.6},
+        {"editT": round(drop_t - 0.15, 2), "roundT": 17.5},
+        {"editT": total_dur, "roundT": 18.0},
+    ]
+
+    def et_at(rt: float) -> float:
+        res = round_time_to_edit_time(rt, remap)
+        return round(res if res is not None else 0.0, 2)
+
+    reel_data = {
+        "reelId": "prx-split-yoru-ace",
+        "title": "PRX f0rsakeN — 3 HP 1v5 Yoru Ace",
+        "subtitle": "Masters Madrid · Split R4",
+        "fps": 30,
+        "width": 1080,
+        "height": 1920,
+        "durationSeconds": total_dur,
+        "audioSrc": "audio/prx-split-yoru-ace.wav",
+        "hidePortraitsInBlueprint": True,
+        "timeRemap": remap,
+        "camera": [
+            {"editT": 0.0, "x": 0.80, "y": 0.34, "zoom": 1.82, "transitionDuration": 0},
+            {"editT": c1["startT"], "x": 0.84, "y": 0.25, "zoom": 2.35, "transitionDuration": 0.13, "easing": "whip"},
+            {"editT": c2["startT"], "x": 0.84, "y": 0.29, "zoom": 2.15, "transitionDuration": 0.12, "easing": "whip"},
+        ],
+        "shakes": [
+            {"id": "sh-stinger1", "editT": et_at(8.5), "duration": 0.18, "intensityPx": 16, "rotationDeg": 0.7},
+            {"id": "sh-stinger2", "editT": et_at(9.0), "duration": 0.20, "intensityPx": 18, "rotationDeg": 0.8},
+            {"id": "sh-ace-map", "editT": et_at(16.8), "duration": 0.22, "intensityPx": 20, "rotationDeg": 0.9, "flashColor": "#facc15"},
+            {"id": "sh-beat-drop", "editT": round(drop_t, 2), "duration": 0.34, "intensityPx": 30, "rotationDeg": 1.4, "flashColor": "#ef4444"},
+            {"id": "sh-clip-k4", "editT": round(drop_t + 7.2, 2), "duration": 0.22, "intensityPx": 20, "rotationDeg": 0.9},
+            {"id": "sh-clip-ace", "editT": round(drop_t + 9.5, 2), "duration": 0.34, "intensityPx": 28, "rotationDeg": 1.3, "flashColor": "#facc15"},
+        ],
+        "visualModes": [
+            {
+                "startT": round(c2["startT"] - 0.04, 2),
+                "endT": round(drop_t, 2),
+                "mode": "blueprint",
+                "dissolveIn": 0.14,
+                "dissolveOut": 0.0,
+            }
+        ],
+        "spotlights": [
+            {
+                "id": "spot-1v5-corner",
+                "startT": round(c0["startT"] + 1.8, 2),
+                "endT": c0["endT"],
+                "fadeIn": 0.10,
+                "fadeOut": 0.10,
+                "dimLuma": 0.16,
+                "targetActor": "a1",
+                "radius": 0.085,
+            }
+        ],
+        "subjectCallouts": [
+            {"startT": round(c0["startT"] + 1.8, 2), "endT": c0["endT"], "actor": "a1", "label": "1v5 Stinger"},
+            {"startT": c1["startT"], "endT": c1["endT"], "actor": "a1", "label": "2K -> Vandal"},
+        ],
+        "countBadges": [
+            {
+                "startT": round(c0["startT"] + 1.8, 2),
+                "endT": c0["endT"],
+                "badges": [
+                    {"x": 0.915, "y": 0.225, "text": "1"},
+                    {"x": 0.785, "y": 0.285, "text": "5"},
+                ],
+            }
+        ],
+        "blueprintOverlays": [
+            {"id": "edg-pinch-1", "kind": "redArrow", "startT": c2["startT"], "endT": round(drop_t, 2), "drawDuration": 0.20, "points": [[0.825, 0.335], [0.865, 0.335], [0.875, 0.275]], "color": "#3dd9b6"},
+            {"id": "edg-pinch-2", "kind": "redArrow", "startT": round(c2["startT"] + 0.18, 2), "endT": round(drop_t, 2), "drawDuration": 0.20, "points": [[0.805, 0.355], [0.855, 0.330], [0.875, 0.280]], "color": "#3dd9b6"},
+            {"id": "edg-pinch-3", "kind": "redArrow", "startT": round(c2["startT"] + 0.36, 2), "endT": round(drop_t, 2), "drawDuration": 0.20, "points": [[0.815, 0.375], [0.860, 0.345], [0.880, 0.285]], "color": "#3dd9b6"},
+            {"id": "yoru-3hp-zone", "kind": "zonePulse", "startT": round(c2["startT"] + 0.55, 2), "endT": round(drop_t, 2), "drawDuration": 0.22, "points": [[0.880, 0.268]], "color": "#ef5350"},
+        ],
+        "captions": caps,
+        "wordCaptions": word_caps,
+        "clipCutaway": {
+            "startT": round(drop_t, 3),
+            "src": "video/prx-split-ace-clip.mp4",
+            "topTag": "PRX f0rsakeN · 1v5 ON 3 HP",
+            "bpm": 136,
+            "killTags": [
+                {"t": round(drop_t, 2), "title": "STINGER SWING", "subtitle": "1v5 vs EDG"},
+                {"t": round(drop_t + 1.0, 2), "title": "1 / 5 · HAODONG", "subtitle": "STINGER SPRAY"},
+                {"t": round(drop_t + 1.5, 2), "title": "2 / 5 · SMOGGY", "subtitle": "VANDAL PICKUP"},
+                {"t": round(drop_t + 5.0, 2), "title": "3 / 5 · NOBODY", "subtitle": "VANDAL LOCK-IN"},
+                {"t": round(drop_t + 7.2, 2), "title": "4 / 5 · 3 HP!", "subtitle": "ZMJJKK DOWN"},
+                {"t": round(drop_t + 9.5, 2), "title": "5 / 5 · ACE!!", "subtitle": "1V5 CLUTCH · MASTERS MADRID", "gold": True},
+            ],
+        },
+    }
+
+    (REELS_DIR / "prx-split-yoru-ace-reel.json").write_text(
+        json.dumps(reel_data, indent=2), encoding="utf-8"
+    )
+
+    # Master Phonk + VO + Minimap Gunfire SFX + Beat-Drop Clip Audio Mix!
+    rng = np.random.default_rng(777)
+    mix = np.zeros((target_n, 2), dtype=np.float64)
+    mix[:, 0] += vo_mono
+    mix[:, 1] += vo_mono
+
+    phonk = make_phonk_music(total_dur, drop_t, rng)[:target_n]
+    if len(phonk) < target_n:
+        phonk = np.pad(phonk, ((0, target_n - len(phonk)), (0, 0)))
+    # Sidechain Phonk ducked gently under explanation VO, FULL BLAST at Beat Drop!
+    duck_gain = np.where(np.arange(target_n) / SR >= drop_t - 0.05, 0.88, 0.72 - 0.44 * vo_env)
+    mix += phonk * duck_gain[:, None]
+
+    # Blend captured in-game Stinger/Vandal/crowd audio from drop_t onward (high-passed >210Hz so 808 Phonk sub hits clean!)
+    cut_hp = np.stack([
+        butter_filter(cut_f[:, 0], "highpass", 210.0, order=2),
+        butter_filter(cut_f[:, 1], "highpass", 210.0, order=2),
+    ], axis=1)
+    cut_peak = np.max(np.abs(cut_hp)) or 1.0
+    cut_hp = (cut_hp / cut_peak) * 0.56
+    mix_stereo(mix, cut_hp, drop_t)
+
+    # Minimap gunfire & headshot SFX ONLY during Part 1 (< drop_t)
+    remap = reel_data["timeRemap"]
+    for cam in reel_data["camera"][1:]:
+        dur = cam.get("transitionDuration", 0.12)
+        mix_stereo(mix, make_whip_whoosh(rng), max(0.0, cam["editT"] - dur * 0.8))
+
+    for ev in round_data["events"]:
+        et = round_time_to_edit_time(ev["t"], remap)
+        if et is None or et < 0.05 or et >= drop_t - 0.1:
+            continue
+        kind = ev["kind"]
+        pan = (ev.get("x", 0.5) - 0.5) * 1.2
+        if kind == "gunfire":
+            for i in range(ev.get("shots", 3)):
+                st = make_phantom_shot(rng, pan=pan) if ev.get("weapon") == "phantom" else make_vandal_shot(rng, pan=pan)
+                mix_stereo(mix, st, et + i * 0.075)
+        elif kind == "kill":
+            wep = ev.get("weapon", "vandal")
+            for i in range(ev.get("shots", 2)):
+                st = make_phantom_shot(rng, pan=pan) if wep == "phantom" else make_vandal_shot(rng, pan=pan, heavy=(i == ev.get("shots", 2) - 1))
+                mix_stereo(mix, st, max(0.02, et + (i - 1) * 0.075))
+            mix_stereo(mix, make_headshot_crunch(rng, pan=pan), et + 0.015)
+
+    master = np.tanh(mix * 1.15) * 0.94
+    pcm16 = (np.clip(master, -0.99, 0.99) * 32767).astype(np.int16)
+    out_wav = AUDIO_DIR / "prx-split-yoru-ace.wav"
+    wavfile.write(str(out_wav), SR, pcm16)
+    print(f"Mastered 48kHz Phonk + Ace mix -> {out_wav} ({total_dur:.2f}s, drop @ {drop_t:.2f}s)")
+
+
 def main() -> None:
-    targets = set(sys.argv[1:]) or {"pilot", "teaching", "haven"}
+    targets = set(sys.argv[1:]) or {"pilot", "teaching", "haven", "split"}
     kokoro = Kokoro(str(KDIR / "kokoro-v1.0.onnx"), str(KDIR / "voices-v1.0.bin"))
     if "pilot" in targets:
         build_pilot(kokoro)
@@ -1391,6 +1749,8 @@ def main() -> None:
         build_teaching(kokoro)
     if "haven" in targets:
         build_prx_haven_ace(kokoro)
+    if "split" in targets:
+        build_prx_split_ace(kokoro)
 
 
 if __name__ == "__main__":

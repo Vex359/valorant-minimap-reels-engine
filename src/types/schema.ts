@@ -242,6 +242,23 @@ export interface WordTiming {
   key?: boolean;
 }
 
+export interface ClipCutawayTag {
+  t: number;
+  title: string;
+  subtitle?: string;
+  gold?: boolean;
+}
+
+export interface ClipCutaway {
+  /** Exact editT timestamp where the Phonk beat drops and cuts to the Ace clip */
+  startT: number;
+  /** Video asset path inside public/, e.g. video/prx-split-ace-clip.mp4 */
+  src: string;
+  topTag?: string;
+  bpm?: number;
+  killTags?: ClipCutawayTag[];
+}
+
 export interface ReelEditData {
   reelId: string;
   title: string;
@@ -262,4 +279,5 @@ export interface ReelEditData {
   blueprintOverlays: BlueprintOverlay[];
   captions: CaptionSegment[];
   wordCaptions?: WordTiming[];
+  clipCutaway?: ClipCutaway;
 }
