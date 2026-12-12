@@ -2,6 +2,14 @@
 
 A hybrid **Minimap Animation + Tactical Short** vertical video engine (`1080 × 1920 @ 30fps`) designed to explain **crazy VCT pro Valorant rounds in ~60 seconds** (`<= 30s` animated breakdown with smart 3D inline clip moments + `~30s` full round clip attached at the end), powered by **your voiceover** and **trending no-lyric instrumental music**.
 
+## Example Output
+
+> **PRX vs EDG · Breeze Round 6 (ZmjjKK Sheriff + Blade Storm Ace)** — 30s animated explainer (`static minimap` -> `Blueprint` -> `inline 3D updraft insert` -> `A Main ace finish`) + 30s attached full clip with Beat-synced Valorant Vandal/Phantom combat mix & PeakCut Hype captions.
+
+[![Watch EDG vs PRX Breeze R6 Output](docs/edg-prx-breeze-preview.gif)](docs/edg-prx-breeze-r6-demo.mp4)
+
+**[▶ Watch Full Output Video with Audio (`docs/edg-prx-breeze-r6-demo.mp4`)](docs/edg-prx-breeze-r6-demo.mp4)** *(click the preview or link above, then click **View raw** on GitHub to play/download the 7.1 MB MP4 with sound)*
+
 ---
 
 ## How the Format & Inputs Work
@@ -10,8 +18,8 @@ A hybrid **Minimap Animation + Tactical Short** vertical video engine (`1080 × 
 2. **Part 2 (`~30s – ~60s` Full Clip Showcase):** Hands off cleanly into the full ~30s round clip at the end (darkish cinematic grade, zero text overlays above/below, trending no-lyric music at normal volume).
 
 ### What You Provide the AI Agent
-1. **A Video Clip of the Whole Round** *(Required)*
-   Give the AI agent a video file (`.mp4`/`.mkv`/`.mov`) or VOD link + timestamps covering the **entire round**. The agent reads player coordinates, utility, and kill timings straight from the in-game observer minimap and automatically snaps/routes paths inside playable corridors (`0` out-of-bounds movement).
+1. **A Video Clip of the Whole Round (Static Minimap Only)** *(Required)*
+   Give the AI agent a video file (`.mp4`/`.mkv`/`.mov`) or VOD link + timestamps covering the **entire round** with a **static / fixed-orientation minimap** (Observer HUD or Minimap Rotate = Fixed/Off). **Rotating 1P minimaps are NOT accepted** and are automatically rejected by `tools/track-from-minimap.py` so player paths remain unambiguous and A*-routed inside playable corridors (`0` out-of-bounds movement).
 2. **Your Voiceover Recording** *(Required — No Local/AI TTS)*
    The agent drafts a `<= 30s` narration script first and asks you to send your voiceover recording (`.wav`, `.mp3`, or `.m4a`).
 3. **Music Preference (Optional)**
@@ -57,6 +65,7 @@ npm run calibrate
 
 # 3. Preview or render included animated examples
 npm run studio
+npm run render:breeze     # EDG vs PRX Breeze R6 ZmjjKK Ace (Hybrid 30s explainer + 30s clip)
 npm run render:haven      # PRX vs NRG Haven R24 Omen Spawn-Ult Ace
 npm run render:pilot      # FNATIC vs LOUD LOCK//IN Icebox R15
 npm run render:teaching   # Icebox A-Fake-Into-B Playbook

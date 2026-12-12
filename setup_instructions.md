@@ -11,10 +11,11 @@ Follow these five rules on **every** video you create:
 1. **30s Animated Explainer + ~30s Attached Ending Clip (~60s Total Short):**
    - **Section 1 (`0.00s` to `<= 30.00s`):** Top-down animated minimap + Blueprint tactical explanation with **short 1.5–2.5s `inlineClips` inserts** whenever the voiceover describes a **3D / vertical / aerial moment** (e.g., an agent updrafting onto Generator and getting snapped mid-air) or a crucial POV skill moment while Hype captions keep running. **Strictly cap the animation section at `<= 30.0s`.**
    - **Section 2 (`~28–30s` to `~55–60s`):** Attach the full `~25–30s` round clip cleanly right after the animation completes (`clipCutaway`), bringing the whole YouTube Short / Reel to **~60 seconds**. Gameplay renders with a moody darkish filter and **no text above or below**, while music ramps up cleanly to normal full volume!
-2. **Whole-Round Video Clip Is Mandatory Input:**
-   The user **MUST provide a video clip (or VOD URL + timestamps) covering the entire round** you are explaining.
+2. **Whole-Round Video Clip with STATIC/FIXED Minimap Is Mandatory Input:**
+   The user **MUST provide a video clip (or VOD URL + timestamps) covering the entire round** with a **static / fixed-orientation minimap** (Observer HUD / non-rotating top-left minimap).
+   - **STATIC MINIMAPS ONLY — NO rotating minimaps:** If the clip uses a rotating (`1P`) player minimap (where the minimap spins with the player's camera), **STOP and reject the clip**. Ask the user for a broadcast/Observer clip or a recording with **Minimap Rotate = Fixed / Off** so player coordinates can be extracted without orientation ambiguity.
    - **Never guess or invent player paths from memory or a text summary.**
-   - If the user asks you to make a short *without* giving you the clip of the whole round, **STOP and ask the user to provide the full-round clip first** so you can read the exact in-game observer minimap and killfeed frame-by-frame.
+   - If the user asks you to make a short *without* giving you the full-round static-minimap clip, **STOP and ask the user to provide one first** so you can read the exact in-game minimap and killfeed frame-by-frame.
 3. **Ask the User for Voiceover — NO Local TTS:**
    **Never** use Kokoro or any local/AI text-to-speech engine to generate narration.
    - First extract the exact round play-by-play, decide the tight pacing, and write the **spoken script** for the user.
@@ -155,8 +156,8 @@ Always inspect `public/assets/maps/<mapId>/manifest.json` before placing waypoin
   ```
   *(Adjust crop coordinates for 1080p/1440p captures as needed.)*
 
-### Step 2: Extract Exact Coordinates via Hybrid CV Tracker & Guarantee Zero Out-of-Bounds
-1. **NEVER guess player or kill positions purely by eye.** First run the automated Computer-Vision minimap tracker (`tools/track-from-minimap.py`) — it **automatically supports BOTH fixed `0°/180°` Observer HUD minimaps AND continuous `360°` rotating `1P` player radars** in the same clip, extracting `[x, y]` positions, `povTrack` headings, and `Death X` coordinates:
+### Step 2: Extract Exact Coordinates via Static CV Tracker & Guarantee Zero Out-of-Bounds
+1. **STATIC / FIXED MINIMAPS ONLY — NEVER accept rotating minimaps, and NEVER guess positions purely by eye.** First run the automated Computer-Vision minimap tracker (`tools/track-from-minimap.py`), which strictly requires a **static / fixed-orientation (`0°`/`180°`) top-left minimap** (and exits with an error if the clip only has a rotating 1P minimap):
    ```powershell
    .\.venv\Scripts\python.exe tools/track-from-minimap.py `
      --video "<whole_round_clip.mp4>" `
@@ -166,11 +167,12 @@ Always inspect `public/assets/maps/<mapId>/manifest.json` before placing waypoin
      --fps 1 `
      --out scratch/cv_track
    ```
-   - Open `scratch/cv_track/verify_align.png` *(Observer HUD alignment)* and/or `scratch/cv_track/verify_1p_align.png` *(360° rotating `1P` radar lock)* plus `scratch/cv_track/verify_detections.png` *(tracked dots, gold `1P` POV trail, and yellow Red-team / cyan Blue-team `X` markers)*, and inspect `scratch/cv_track/tracks_detected.json` (`povTrack`, `assignedTracks`, `deathClusters`).
-2. Read `public/assets/maps/<mapId>/manifest.json` and author `data/rounds/<roundId>.json` combining the CV-verified `[x, y]` waypoints & death spots with your `kf_sheet.jpg` / `mm_sheet.jpg` utility (`smokeOn`, `wallOn`, `mollyOn`, `reconOn`, `turretOn`, `barrierOn`, `flash`), `gunfire`, `kill`, `spikeCarry`, `spikeDrop` *(emit explicit `spikeDrop` on carrier death so the dropped Spike stays visible!)*, and `spikePlant`. *(Note: on pure `1P` rotating segments where Fog of War hides enemies behind walls until peeked, also check the final line-of-sight duel frame / 1P radar edge to confirm enemy peek positions.)*
-3. **(Optional re-pin)** If you already drafted `data/rounds/<roundId>.json`, pin verified CV Death `X` coordinates (and optionally `--pov-actor a1` for featured `1P` player waypoints) directly before routing:
+   - If `track-from-minimap.py` exits with `ERROR: Static/fixed minimap required`, **DO NOT guess coordinates from a rotating minimap** — tell the user a static/fixed minimap clip is required and ask for one.
+   - Open `scratch/cv_track/verify_align.png` *(static minimap alignment onto canonical geometry)* plus `scratch/cv_track/verify_detections.png` *(tracked player dots and yellow Red-team / cyan Blue-team Death `X` markers)*, and inspect `scratch/cv_track/tracks_detected.json` (`assignedTracks`, `deathClusters`).
+2. Read `public/assets/maps/<mapId>/manifest.json` and author `data/rounds/<roundId>.json` combining the CV-verified `[x, y]` waypoints & death spots with your `kf_sheet.jpg` / `mm_sheet.jpg` utility (`smokeOn`, `wallOn`, `mollyOn`, `reconOn`, `turretOn`, `barrierOn`, `flash`), `gunfire`, `kill`, `spikeCarry`, `spikeDrop` *(emit explicit `spikeDrop` on carrier death so the dropped Spike stays visible!)*, and `spikePlant`.
+3. **(Optional re-pin)** If you already drafted `data/rounds/<roundId>.json`, pin verified CV Death `X` coordinates directly before routing:
    ```powershell
-   .\.venv\Scripts\python.exe tools/track-from-minimap.py --video "<whole_round_clip.mp4>" --map <mapId> --round data/rounds/<roundId>.json --write-round --pov-actor a1 --out scratch/cv_track
+   .\.venv\Scripts\python.exe tools/track-from-minimap.py --video "<whole_round_clip.mp4>" --map <mapId> --round data/rounds/<roundId>.json --write-round --out scratch/cv_track
    ```
 4. Ensure all 10 agents exist in `public/assets/agents/` (run `python tools/fetch-assets.py` if Riot adds a brand-new agent).
 5. **MANDATORY — Prevent players from walking outside the map:**
