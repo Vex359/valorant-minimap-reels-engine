@@ -1,0 +1,843 @@
+{
+  "reelId": "edg-prx-breeze-r6",
+  "title": "EDG KangKang \u2014 Blinded Breeze 1v3 Ace",
+  "subtitle": "Esports Nations Cup \u00b7 Breeze R6",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationSeconds": 60.66,
+  "hidePortraitsInBlueprint": true,
+  "timeRemap": [
+    {
+      "editT": 0.0,
+      "roundT": 0.0
+    },
+    {
+      "editT": 4.05,
+      "roundT": 2.1
+    },
+    {
+      "editT": 7.45,
+      "roundT": 5.2
+    },
+    {
+      "editT": 11.55,
+      "roundT": 10.6
+    },
+    {
+      "editT": 12.85,
+      "roundT": 12.7
+    },
+    {
+      "editT": 16.05,
+      "roundT": 16.3
+    },
+    {
+      "editT": 20.2,
+      "roundT": 20.1
+    },
+    {
+      "editT": 23.7,
+      "roundT": 24.8
+    },
+    {
+      "editT": 29.6,
+      "roundT": 29.2
+    },
+    {
+      "editT": 30.0,
+      "roundT": 29.2
+    }
+  ],
+  "camera": [
+    {
+      "editT": 0.0,
+      "x": 0.87,
+      "y": 0.46,
+      "zoom": 2.1,
+      "transitionDuration": 0
+    },
+    {
+      "editT": 4.1,
+      "x": 0.905,
+      "y": 0.445,
+      "zoom": 2.55,
+      "transitionDuration": 0.12,
+      "easing": "whip"
+    },
+    {
+      "editT": 7.55,
+      "x": 0.86,
+      "y": 0.43,
+      "zoom": 2.25,
+      "transitionDuration": 0.13,
+      "easing": "expo"
+    },
+    {
+      "editT": 11.65,
+      "x": 0.855,
+      "y": 0.445,
+      "zoom": 2.35,
+      "transitionDuration": 0.12,
+      "easing": "whip"
+    },
+    {
+      "editT": 16.15,
+      "x": 0.865,
+      "y": 0.44,
+      "zoom": 2.65,
+      "transitionDuration": 0.11,
+      "easing": "whip"
+    },
+    {
+      "editT": 23.75,
+      "x": 0.835,
+      "y": 0.435,
+      "zoom": 2.45,
+      "transitionDuration": 0.12,
+      "easing": "whip"
+    },
+    {
+      "editT": 27.6,
+      "x": 0.84,
+      "y": 0.43,
+      "zoom": 2.05,
+      "transitionDuration": 0.14,
+      "easing": "expo"
+    }
+  ],
+  "shakes": [
+    {
+      "id": "sh-k1-jinggg",
+      "editT": 6.45,
+      "duration": 0.22,
+      "intensityPx": 20,
+      "rotationDeg": 0.9,
+      "flashColor": "#ef4444"
+    },
+    {
+      "id": "sh-k2-d4v41",
+      "editT": 10.9,
+      "duration": 0.24,
+      "intensityPx": 22,
+      "rotationDeg": 1.0,
+      "flashColor": "#3dd9b6"
+    },
+    {
+      "id": "sh-nobody-falls",
+      "editT": 12.8,
+      "duration": 0.2,
+      "intensityPx": 16,
+      "rotationDeg": 0.7,
+      "flashColor": "#ef4444"
+    },
+    {
+      "id": "sh-k3-neon",
+      "editT": 17.2,
+      "duration": 0.22,
+      "intensityPx": 22,
+      "rotationDeg": 0.9,
+      "flashColor": "#3dd9b6"
+    },
+    {
+      "id": "sh-k4-sova",
+      "editT": 19.2,
+      "duration": 0.24,
+      "intensityPx": 24,
+      "rotationDeg": 1.0,
+      "flashColor": "#3dd9b6"
+    },
+    {
+      "id": "sh-k5-ace",
+      "editT": 28.8,
+      "duration": 0.34,
+      "intensityPx": 30,
+      "rotationDeg": 1.2,
+      "flashColor": "#facc15"
+    },
+    {
+      "id": "sh-clip-handoff",
+      "editT": 30.0,
+      "duration": 0.3,
+      "intensityPx": 24,
+      "rotationDeg": 1.0,
+      "flashColor": "#ef4444"
+    }
+  ],
+  "visualModes": [
+    {
+      "startT": 7.5,
+      "endT": 11.5,
+      "mode": "blueprint",
+      "dissolveIn": 0.12,
+      "dissolveOut": 0.12
+    }
+  ],
+  "spotlights": [
+    {
+      "id": "spot-kk-1v3",
+      "startT": 13.1,
+      "endT": 15.9,
+      "fadeIn": 0.1,
+      "fadeOut": 0.1,
+      "dimLuma": 0.16,
+      "targetActor": "a1",
+      "radius": 0.085
+    }
+  ],
+  "subjectCallouts": [
+    {
+      "startT": 0.2,
+      "endT": 3.9,
+      "actor": "a1",
+      "label": "BLINDED"
+    },
+    {
+      "startT": 13.1,
+      "endT": 15.9,
+      "actor": "a1",
+      "label": "1v3 CLUTCH"
+    },
+    {
+      "startT": 17.5,
+      "endT": 20.1,
+      "actor": "a1",
+      "label": "TAILWIND DASH"
+    },
+    {
+      "startT": 27.6,
+      "endT": 29.8,
+      "actor": "a1",
+      "label": "INSANE ACE!"
+    }
+  ],
+  "countBadges": [
+    {
+      "startT": 13.1,
+      "endT": 15.9,
+      "badges": [
+        {
+          "x": 0.945,
+          "y": 0.37,
+          "text": "1"
+        },
+        {
+          "x": 0.77,
+          "y": 0.415,
+          "text": "3"
+        }
+      ]
+    }
+  ],
+  "blueprintOverlays": [
+    {
+      "id": "wallbang-shot",
+      "kind": "redArrow",
+      "startT": 7.9,
+      "endT": 11.4,
+      "drawDuration": 0.25,
+      "points": [
+        [
+          0.928,
+          0.425
+        ],
+        [
+          0.86,
+          0.392
+        ]
+      ],
+      "color": "#ef4444"
+    },
+    {
+      "id": "d4v41-hit-pulse",
+      "kind": "zonePulse",
+      "startT": 10.6,
+      "endT": 11.4,
+      "drawDuration": 0.2,
+      "points": [
+        [
+          0.86,
+          0.392
+        ]
+      ],
+      "color": "#facc15"
+    }
+  ],
+  "inlineClips": [
+    {
+      "id": "inline-updraft-bladestorm",
+      "startT": 20.3,
+      "endT": 23.6,
+      "src": "video/edg-prx-breeze-clip.mp4",
+      "clipOffsetS": 21.1
+    }
+  ],
+  "clipCutaway": {
+    "startT": 30.0,
+    "src": "video/edg-prx-breeze-clip.mp4",
+    "clipOffsetS": 0.0,
+    "bpm": 130
+  },
+  "captions": [
+    {
+      "startT": 0.0,
+      "endT": 3.95,
+      "text": "Blinded at *Breeze's *A-site, *KangKang's *Jett is *surrounded by enemy utility."
+    },
+    {
+      "startT": 4.08,
+      "endT": 7.42,
+      "text": "He deploys his *cloudburst and takes down *Jinggg's Omen with a *Sheriff *headshot."
+    },
+    {
+      "startT": 7.52,
+      "endT": 11.52,
+      "text": "Picking up a *Vandal, he eliminates *d4v41 through *Viper's Toxic Screen."
+    },
+    {
+      "startT": 11.62,
+      "endT": 16.02,
+      "text": "But *invy's Sova takes down his last teammate, leaving him in a *brutal *1v3."
+    },
+    {
+      "startT": 16.12,
+      "endT": 20.18,
+      "text": "*KangKang eliminates *Neon, *dashes away using *Tailwind, and destroys *Sova."
+    },
+    {
+      "startT": 20.28,
+      "endT": 23.62,
+      "text": "He activates *Blade *Storm, uses *Updraft, but *misses his knives."
+    },
+    {
+      "startT": 23.72,
+      "endT": 29.4,
+      "text": "Switching back to the *Vandal, he lands the *final *headshot on *something's Jett \u2014 an absolutely *insane *ACE!"
+    }
+  ],
+  "wordCaptions": [
+    {
+      "w": "Blinded",
+      "s": 0.0,
+      "e": 0.358,
+      "key": false
+    },
+    {
+      "w": "at",
+      "s": 0.358,
+      "e": 0.532,
+      "key": false
+    },
+    {
+      "w": "Breeze's",
+      "s": 0.532,
+      "e": 0.89,
+      "key": true
+    },
+    {
+      "w": "A-site,",
+      "s": 0.89,
+      "e": 1.401,
+      "key": true
+    },
+    {
+      "w": "KangKang's",
+      "s": 1.401,
+      "e": 1.797,
+      "key": true
+    },
+    {
+      "w": "Jett",
+      "s": 1.797,
+      "e": 2.007,
+      "key": true
+    },
+    {
+      "w": "is",
+      "s": 2.007,
+      "e": 2.181,
+      "key": false
+    },
+    {
+      "w": "surrounded",
+      "s": 2.181,
+      "e": 2.687,
+      "key": true
+    },
+    {
+      "w": "by",
+      "s": 2.687,
+      "e": 2.861,
+      "key": false
+    },
+    {
+      "w": "enemy",
+      "s": 2.861,
+      "e": 3.274,
+      "key": false
+    },
+    {
+      "w": "utility.",
+      "s": 3.274,
+      "e": 3.95,
+      "key": false
+    },
+    {
+      "w": "He",
+      "s": 4.08,
+      "e": 4.238,
+      "key": false
+    },
+    {
+      "w": "deploys",
+      "s": 4.238,
+      "e": 4.565,
+      "key": false
+    },
+    {
+      "w": "his",
+      "s": 4.565,
+      "e": 4.74,
+      "key": false
+    },
+    {
+      "w": "cloudburst",
+      "s": 4.74,
+      "e": 5.117,
+      "key": true
+    },
+    {
+      "w": "and",
+      "s": 5.117,
+      "e": 5.292,
+      "key": false
+    },
+    {
+      "w": "takes",
+      "s": 5.292,
+      "e": 5.585,
+      "key": false
+    },
+    {
+      "w": "down",
+      "s": 5.585,
+      "e": 5.777,
+      "key": false
+    },
+    {
+      "w": "Jinggg's",
+      "s": 5.777,
+      "e": 6.02,
+      "key": true
+    },
+    {
+      "w": "Omen",
+      "s": 6.02,
+      "e": 6.296,
+      "key": false
+    },
+    {
+      "w": "with",
+      "s": 6.296,
+      "e": 6.488,
+      "key": false
+    },
+    {
+      "w": "a",
+      "s": 6.488,
+      "e": 6.629,
+      "key": false
+    },
+    {
+      "w": "Sheriff",
+      "s": 6.629,
+      "e": 6.956,
+      "key": true
+    },
+    {
+      "w": "headshot.",
+      "s": 6.956,
+      "e": 7.42,
+      "key": true
+    },
+    {
+      "w": "Picking",
+      "s": 7.52,
+      "e": 7.895,
+      "key": false
+    },
+    {
+      "w": "up",
+      "s": 7.895,
+      "e": 8.076,
+      "key": false
+    },
+    {
+      "w": "a",
+      "s": 8.076,
+      "e": 8.239,
+      "key": false
+    },
+    {
+      "w": "Vandal,",
+      "s": 8.239,
+      "e": 8.695,
+      "key": true
+    },
+    {
+      "w": "he",
+      "s": 8.695,
+      "e": 8.877,
+      "key": false
+    },
+    {
+      "w": "eliminates",
+      "s": 8.877,
+      "e": 9.6,
+      "key": false
+    },
+    {
+      "w": "d4v41",
+      "s": 9.6,
+      "e": 10.153,
+      "key": true
+    },
+    {
+      "w": "through",
+      "s": 10.153,
+      "e": 10.431,
+      "key": false
+    },
+    {
+      "w": "Viper's",
+      "s": 10.431,
+      "e": 10.787,
+      "key": true
+    },
+    {
+      "w": "Toxic",
+      "s": 10.787,
+      "e": 11.123,
+      "key": false
+    },
+    {
+      "w": "Screen.",
+      "s": 11.123,
+      "e": 11.52,
+      "key": false
+    },
+    {
+      "w": "But",
+      "s": 11.62,
+      "e": 11.839,
+      "key": false
+    },
+    {
+      "w": "invy's",
+      "s": 11.839,
+      "e": 12.206,
+      "key": true
+    },
+    {
+      "w": "Sova",
+      "s": 12.206,
+      "e": 12.552,
+      "key": false
+    },
+    {
+      "w": "takes",
+      "s": 12.552,
+      "e": 12.919,
+      "key": false
+    },
+    {
+      "w": "down",
+      "s": 12.919,
+      "e": 13.16,
+      "key": false
+    },
+    {
+      "w": "his",
+      "s": 13.16,
+      "e": 13.379,
+      "key": false
+    },
+    {
+      "w": "last",
+      "s": 13.379,
+      "e": 13.619,
+      "key": false
+    },
+    {
+      "w": "teammate,",
+      "s": 13.619,
+      "e": 14.266,
+      "key": false
+    },
+    {
+      "w": "leaving",
+      "s": 14.266,
+      "e": 14.675,
+      "key": false
+    },
+    {
+      "w": "him",
+      "s": 14.675,
+      "e": 14.895,
+      "key": false
+    },
+    {
+      "w": "in",
+      "s": 14.895,
+      "e": 15.093,
+      "key": false
+    },
+    {
+      "w": "a",
+      "s": 15.093,
+      "e": 15.27,
+      "key": false
+    },
+    {
+      "w": "brutal",
+      "s": 15.27,
+      "e": 15.658,
+      "key": true
+    },
+    {
+      "w": "1v3.",
+      "s": 15.658,
+      "e": 16.02,
+      "key": true
+    },
+    {
+      "w": "KangKang",
+      "s": 16.12,
+      "e": 16.521,
+      "key": true
+    },
+    {
+      "w": "eliminates",
+      "s": 16.521,
+      "e": 17.256,
+      "key": false
+    },
+    {
+      "w": "Neon,",
+      "s": 17.256,
+      "e": 17.583,
+      "key": true
+    },
+    {
+      "w": "dashes",
+      "s": 17.583,
+      "e": 17.944,
+      "key": true
+    },
+    {
+      "w": "away",
+      "s": 17.944,
+      "e": 18.267,
+      "key": false
+    },
+    {
+      "w": "using",
+      "s": 18.267,
+      "e": 18.608,
+      "key": false
+    },
+    {
+      "w": "Tailwind,",
+      "s": 18.608,
+      "e": 19.112,
+      "key": true
+    },
+    {
+      "w": "and",
+      "s": 19.112,
+      "e": 19.316,
+      "key": false
+    },
+    {
+      "w": "destroys",
+      "s": 19.316,
+      "e": 19.717,
+      "key": false
+    },
+    {
+      "w": "Sova.",
+      "s": 19.717,
+      "e": 20.18,
+      "key": true
+    },
+    {
+      "w": "He",
+      "s": 20.28,
+      "e": 20.453,
+      "key": false
+    },
+    {
+      "w": "activates",
+      "s": 20.453,
+      "e": 21.03,
+      "key": false
+    },
+    {
+      "w": "Blade",
+      "s": 21.03,
+      "e": 21.35,
+      "key": true
+    },
+    {
+      "w": "Storm,",
+      "s": 21.35,
+      "e": 21.675,
+      "key": true
+    },
+    {
+      "w": "uses",
+      "s": 21.675,
+      "e": 21.976,
+      "key": false
+    },
+    {
+      "w": "Updraft,",
+      "s": 21.976,
+      "e": 22.43,
+      "key": true
+    },
+    {
+      "w": "but",
+      "s": 22.43,
+      "e": 22.621,
+      "key": false
+    },
+    {
+      "w": "misses",
+      "s": 22.621,
+      "e": 22.959,
+      "key": true
+    },
+    {
+      "w": "his",
+      "s": 22.959,
+      "e": 23.15,
+      "key": false
+    },
+    {
+      "w": "knives.",
+      "s": 23.15,
+      "e": 23.62,
+      "key": false
+    },
+    {
+      "w": "Switching",
+      "s": 23.72,
+      "e": 24.126,
+      "key": false
+    },
+    {
+      "w": "back",
+      "s": 24.126,
+      "e": 24.341,
+      "key": false
+    },
+    {
+      "w": "to",
+      "s": 24.341,
+      "e": 24.519,
+      "key": false
+    },
+    {
+      "w": "the",
+      "s": 24.519,
+      "e": 24.716,
+      "key": false
+    },
+    {
+      "w": "Vandal,",
+      "s": 24.716,
+      "e": 25.164,
+      "key": true
+    },
+    {
+      "w": "he",
+      "s": 25.164,
+      "e": 25.342,
+      "key": false
+    },
+    {
+      "w": "lands",
+      "s": 25.342,
+      "e": 25.577,
+      "key": false
+    },
+    {
+      "w": "the",
+      "s": 25.577,
+      "e": 25.774,
+      "key": false
+    },
+    {
+      "w": "final",
+      "s": 25.774,
+      "e": 26.103,
+      "key": true
+    },
+    {
+      "w": "headshot",
+      "s": 26.103,
+      "e": 26.49,
+      "key": true
+    },
+    {
+      "w": "on",
+      "s": 26.49,
+      "e": 26.668,
+      "key": false
+    },
+    {
+      "w": "something's",
+      "s": 26.668,
+      "e": 27.187,
+      "key": true
+    },
+    {
+      "w": "Jett",
+      "s": 27.187,
+      "e": 27.403,
+      "key": false
+    },
+    {
+      "w": "\u2014",
+      "s": 27.403,
+      "e": 27.642,
+      "key": false
+    },
+    {
+      "w": "an",
+      "s": 27.642,
+      "e": 27.82,
+      "key": false
+    },
+    {
+      "w": "absolutely",
+      "s": 27.82,
+      "e": 28.529,
+      "key": false
+    },
+    {
+      "w": "insane",
+      "s": 28.529,
+      "e": 28.973,
+      "key": true
+    },
+    {
+      "w": "ACE!",
+      "s": 28.973,
+      "e": 29.4,
+      "key": true
+    }
+  ],
+  "audioSrc": "audio/edg-prx-breeze-r6.wav"
+}

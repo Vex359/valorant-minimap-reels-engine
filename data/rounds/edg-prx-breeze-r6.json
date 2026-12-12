@@ -1,0 +1,673 @@
+{
+  "meta": {
+    "roundId": "edg-prx-breeze-r6",
+    "match": "PRX vs EDG",
+    "event": "Esports Nations Cup \u00b7 Round 6",
+    "mapId": "breeze",
+    "mapPatch": "live",
+    "roundNumber": 6,
+    "scoreBefore": "2\u20133",
+    "scoreAfter": "3\u20133",
+    "vodUrl": "local://edg-prx-breeze-clip",
+    "vodTimecode": "00:00",
+    "decisionSummary": "Blinded on Breeze A Site, KangKang deploys Cloudburst for a Sheriff headshot on Jinggg, picks up a Vandal to wallbang d4v41 through Viper's Toxic Screen, survives a 1v3 after nobody falls, dashes past Neon & Sova, updrafts with Blade Storm, and finishes something's Jett with the Vandal for an insane Ace."
+  },
+  "teams": {
+    "attacker": {
+      "name": "EDG",
+      "code": "EDG",
+      "color": "#ef5350"
+    },
+    "defender": {
+      "name": "PRX",
+      "code": "PRX",
+      "color": "#3dd9b6"
+    }
+  },
+  "tracks": [
+    {
+      "actor": "a1",
+      "player": "ZmjjKK",
+      "agent": "jett",
+      "team": "attacker",
+      "featured": true,
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.945,
+          "y": 0.435,
+          "heading": -145,
+          "level": "ground"
+        },
+        {
+          "t": 2.5,
+          "x": 0.94,
+          "y": 0.455,
+          "heading": -155,
+          "level": "ground"
+        },
+        {
+          "t": 4.3,
+          "x": 0.938,
+          "y": 0.465,
+          "heading": -125,
+          "level": "ground"
+        },
+        {
+          "t": 7.0,
+          "x": 0.935,
+          "y": 0.44,
+          "heading": -140,
+          "level": "ground"
+        },
+        {
+          "t": 9.8,
+          "x": 0.928,
+          "y": 0.425,
+          "heading": -150,
+          "level": "ground"
+        },
+        {
+          "t": 13.5,
+          "x": 0.915,
+          "y": 0.445,
+          "heading": -165,
+          "level": "ground"
+        },
+        {
+          "t": 15.8,
+          "x": 0.91,
+          "y": 0.455,
+          "heading": -170,
+          "level": "ground"
+        },
+        {
+          "t": 17.3,
+          "x": 0.905,
+          "y": 0.45,
+          "heading": -175,
+          "level": "ground"
+        },
+        {
+          "t": 18.2,
+          "x": 0.875,
+          "y": 0.495,
+          "heading": -135,
+          "level": "ground"
+        },
+        {
+          "t": 19.2,
+          "x": 0.88,
+          "y": 0.485,
+          "heading": -120,
+          "level": "ground"
+        },
+        {
+          "t": 22.5,
+          "x": 0.865,
+          "y": 0.47,
+          "heading": -135,
+          "level": "air"
+        },
+        {
+          "t": 26.5,
+          "x": 0.86,
+          "y": 0.485,
+          "heading": -140,
+          "level": "ground"
+        },
+        {
+          "t": 28.5,
+          "x": 0.868,
+          "y": 0.46,
+          "heading": -130,
+          "level": "ground"
+        }
+      ]
+    },
+    {
+      "actor": "a2",
+      "player": "nobody",
+      "agent": "sova",
+      "team": "attacker",
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.9,
+          "y": 0.56,
+          "heading": -95,
+          "level": "ground"
+        },
+        {
+          "t": 8.2,
+          "x": 0.905,
+          "y": 0.49,
+          "heading": -110,
+          "level": "ground"
+        },
+        {
+          "t": 11.2,
+          "x": 0.908,
+          "y": 0.445,
+          "heading": -120,
+          "level": "ground"
+        },
+        {
+          "t": 12.6,
+          "x": 0.905,
+          "y": 0.435,
+          "heading": -130,
+          "level": "ground"
+        }
+      ]
+    },
+    {
+      "actor": "a3",
+      "player": "Smoggy",
+      "agent": "harbor",
+      "team": "attacker",
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.872,
+          "y": 0.555,
+          "heading": -115,
+          "level": "ground"
+        },
+        {
+          "t": 4.5,
+          "x": 0.868,
+          "y": 0.548,
+          "heading": -125,
+          "level": "ground"
+        }
+      ]
+    },
+    {
+      "actor": "a4",
+      "player": "CHICHOO",
+      "agent": "viper",
+      "team": "attacker",
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.869,
+          "y": 0.596,
+          "heading": -100,
+          "level": "ground"
+        },
+        {
+          "t": 0.1,
+          "x": 0.869,
+          "y": 0.596,
+          "level": "ground"
+        }
+      ]
+    },
+    {
+      "actor": "a5",
+      "player": "Jieni7",
+      "agent": "kayo",
+      "team": "attacker",
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.262,
+          "y": 0.494,
+          "heading": -90,
+          "level": "ground"
+        },
+        {
+          "t": 0.1,
+          "x": 0.262,
+          "y": 0.494,
+          "level": "ground"
+        }
+      ]
+    },
+    {
+      "actor": "d1",
+      "player": "Jinggg",
+      "agent": "omen",
+      "team": "defender",
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.892,
+          "y": 0.422,
+          "heading": 40,
+          "level": "ground"
+        },
+        {
+          "t": 4.3,
+          "x": 0.888,
+          "y": 0.432,
+          "heading": 45,
+          "level": "ground"
+        }
+      ]
+    },
+    {
+      "actor": "d2",
+      "player": "d4v41",
+      "agent": "viper",
+      "team": "defender",
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.848,
+          "y": 0.398,
+          "heading": 35,
+          "level": "ground"
+        },
+        {
+          "t": 7.5,
+          "x": 0.855,
+          "y": 0.395,
+          "heading": 30,
+          "level": "ground"
+        },
+        {
+          "t": 9.8,
+          "x": 0.86,
+          "y": 0.392,
+          "heading": 25,
+          "level": "ground"
+        }
+      ]
+    },
+    {
+      "actor": "d3",
+      "player": "f0rsakeN",
+      "agent": "neon",
+      "team": "defender",
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.74,
+          "y": 0.43,
+          "heading": 20,
+          "level": "ground"
+        },
+        {
+          "t": 4.5,
+          "x": 0.745,
+          "y": 0.435,
+          "heading": 25,
+          "level": "ground"
+        },
+        {
+          "t": 8.2,
+          "x": 0.738,
+          "y": 0.422,
+          "heading": 15,
+          "level": "ground"
+        },
+        {
+          "t": 14.5,
+          "x": 0.785,
+          "y": 0.435,
+          "heading": 10,
+          "level": "ground"
+        },
+        {
+          "t": 17.3,
+          "x": 0.815,
+          "y": 0.445,
+          "heading": 10,
+          "level": "ground"
+        }
+      ]
+    },
+    {
+      "actor": "d4",
+      "player": "invy",
+      "agent": "sova",
+      "team": "defender",
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.72,
+          "y": 0.27,
+          "heading": 65,
+          "level": "ground"
+        },
+        {
+          "t": 8.2,
+          "x": 0.718,
+          "y": 0.267,
+          "heading": 60,
+          "level": "ground"
+        },
+        {
+          "t": 12.6,
+          "x": 0.79,
+          "y": 0.355,
+          "heading": 40,
+          "level": "ground"
+        },
+        {
+          "t": 19.2,
+          "x": 0.822,
+          "y": 0.382,
+          "heading": 50,
+          "level": "ground"
+        }
+      ]
+    },
+    {
+      "actor": "d5",
+      "player": "something",
+      "agent": "jett",
+      "team": "defender",
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.5679,
+          "y": 0.7202,
+          "heading": -10,
+          "level": "ground"
+        },
+        {
+          "t": 1.37,
+          "x": 0.5557,
+          "y": 0.7549,
+          "level": "ground"
+        },
+        {
+          "t": 1.45,
+          "x": 0.5547,
+          "y": 0.7559,
+          "level": "ground"
+        },
+        {
+          "t": 1.52,
+          "x": 0.5542,
+          "y": 0.7588,
+          "level": "ground"
+        },
+        {
+          "t": 1.59,
+          "x": 0.5542,
+          "y": 0.7607,
+          "level": "ground"
+        },
+        {
+          "t": 1.66,
+          "x": 0.5547,
+          "y": 0.7632,
+          "level": "ground"
+        },
+        {
+          "t": 2.32,
+          "x": 0.5635,
+          "y": 0.7783,
+          "level": "ground"
+        },
+        {
+          "t": 4.45,
+          "x": 0.6201,
+          "y": 0.7705,
+          "level": "ground"
+        },
+        {
+          "t": 7.5,
+          "x": 0.639,
+          "y": 0.691,
+          "heading": -15,
+          "level": "ground"
+        },
+        {
+          "t": 9.35,
+          "x": 0.71,
+          "y": 0.6963,
+          "level": "ground"
+        },
+        {
+          "t": 10.5,
+          "x": 0.742,
+          "y": 0.666,
+          "heading": -45,
+          "level": "ground"
+        },
+        {
+          "t": 13.78,
+          "x": 0.833,
+          "y": 0.6064,
+          "level": "ground"
+        },
+        {
+          "t": 14.31,
+          "x": 0.833,
+          "y": 0.5889,
+          "level": "ground"
+        },
+        {
+          "t": 16.0,
+          "x": 0.785,
+          "y": 0.56,
+          "heading": -55,
+          "level": "ground"
+        },
+        {
+          "t": 20.39,
+          "x": 0.7803,
+          "y": 0.499,
+          "level": "ground"
+        },
+        {
+          "t": 22.5,
+          "x": 0.775,
+          "y": 0.47,
+          "heading": -15,
+          "level": "ground"
+        },
+        {
+          "t": 26.5,
+          "x": 0.795,
+          "y": 0.415,
+          "heading": 15,
+          "level": "ground"
+        },
+        {
+          "t": 28.5,
+          "x": 0.815,
+          "y": 0.405,
+          "heading": 35,
+          "level": "ground"
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "pre-dead-kayo",
+      "t": 0.0,
+      "kind": "kill",
+      "actor": "d1",
+      "victim": "a5",
+      "weapon": "vandal",
+      "headshot": false,
+      "shots": 0,
+      "x": 0.262,
+      "y": 0.494
+    },
+    {
+      "id": "pre-dead-viper",
+      "t": 0.0,
+      "kind": "kill",
+      "actor": "d2",
+      "victim": "a4",
+      "weapon": "vandal",
+      "headshot": false,
+      "shots": 0,
+      "x": 0.869,
+      "y": 0.596
+    },
+    {
+      "id": "spike-carry-init",
+      "t": 0.0,
+      "kind": "spikeCarry",
+      "actor": "a2",
+      "x": 0.9,
+      "y": 0.56
+    },
+    {
+      "id": "edg-viper-wall",
+      "t": 0.0,
+      "endT": 10.0,
+      "kind": "wallOn",
+      "actor": "a4",
+      "team": "attacker",
+      "abilityIcon": "viper_wall",
+      "x": 0.78,
+      "y": 0.535,
+      "endX": 0.945,
+      "endY": 0.375,
+      "color": "#ef5350"
+    },
+    {
+      "id": "prx-viper-wall",
+      "t": 0.0,
+      "endT": 15.0,
+      "kind": "wallOn",
+      "actor": "d2",
+      "team": "defender",
+      "abilityIcon": "viper_wall",
+      "x": 0.68,
+      "y": 0.43,
+      "endX": 0.96,
+      "endY": 0.535,
+      "color": "#3dd9b6"
+    },
+    {
+      "id": "blind-a-site",
+      "t": 0.3,
+      "endT": 1.6,
+      "kind": "flash",
+      "actor": "d1",
+      "team": "defender",
+      "abilityIcon": "omen_paranoia",
+      "x": 0.935,
+      "y": 0.445,
+      "radius": 0.055,
+      "color": "#a855f7"
+    },
+    {
+      "id": "jett-cloudburst",
+      "t": 2.3,
+      "endT": 6.8,
+      "kind": "smokeOn",
+      "actor": "a1",
+      "team": "attacker",
+      "abilityIcon": "jett_cloudburst",
+      "x": 0.925,
+      "y": 0.455,
+      "radius": 0.036,
+      "color": "#94a3b8"
+    },
+    {
+      "id": "k1-jinggg",
+      "t": 4.3,
+      "kind": "kill",
+      "actor": "a1",
+      "victim": "d1",
+      "weapon": "vandal",
+      "headshot": true,
+      "shots": 1,
+      "x": 0.888,
+      "y": 0.432
+    },
+    {
+      "id": "f0rsaken-kills-smoggy",
+      "t": 4.5,
+      "kind": "kill",
+      "actor": "d3",
+      "victim": "a3",
+      "weapon": "vandal",
+      "headshot": true,
+      "shots": 2,
+      "x": 0.868,
+      "y": 0.548
+    },
+    {
+      "id": "k2-d4v41-wallbang",
+      "t": 9.8,
+      "kind": "kill",
+      "actor": "a1",
+      "victim": "d2",
+      "weapon": "vandal",
+      "headshot": true,
+      "shots": 3,
+      "x": 0.86,
+      "y": 0.392
+    },
+    {
+      "id": "invy-kills-nobody",
+      "t": 12.6,
+      "kind": "kill",
+      "actor": "d4",
+      "victim": "a2",
+      "weapon": "vandal",
+      "headshot": true,
+      "shots": 2,
+      "x": 0.905,
+      "y": 0.435
+    },
+    {
+      "id": "spike-drop-nobody",
+      "t": 12.6,
+      "kind": "spikeDrop",
+      "actor": "a2",
+      "x": 0.905,
+      "y": 0.435
+    },
+    {
+      "id": "k3-f0rsaken-neon",
+      "t": 17.3,
+      "kind": "kill",
+      "actor": "a1",
+      "victim": "d3",
+      "weapon": "vandal",
+      "headshot": true,
+      "shots": 2,
+      "x": 0.815,
+      "y": 0.445
+    },
+    {
+      "id": "k4-invy-sova",
+      "t": 19.2,
+      "kind": "kill",
+      "actor": "a1",
+      "victim": "d4",
+      "weapon": "vandal",
+      "headshot": true,
+      "shots": 2,
+      "x": 0.822,
+      "y": 0.382
+    },
+    {
+      "id": "bladestorm-whiff",
+      "t": 22.5,
+      "kind": "gunfire",
+      "actor": "a1",
+      "targetActor": "d5",
+      "weapon": "vandal",
+      "shots": 3,
+      "x": 0.775,
+      "y": 0.47
+    },
+    {
+      "id": "k5-something-ace",
+      "t": 28.5,
+      "kind": "kill",
+      "actor": "a1",
+      "victim": "d5",
+      "weapon": "vandal",
+      "headshot": true,
+      "shots": 2,
+      "x": 0.815,
+      "y": 0.405
+    }
+  ]
+}

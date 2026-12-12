@@ -19,8 +19,9 @@ Follow these five rules on **every** video you create:
    **Never** use Kokoro or any local/AI text-to-speech engine to generate narration.
    - First extract the exact round play-by-play, decide the tight pacing, and write the **spoken script** for the user.
    - **Present the script to the user and ask them to record/send their voiceover file** (`.wav`, `.mp3`, `.m4a`, etc.). Wait until they provide the voiceover audio before mixing and rendering.
-4. **Trending No-Lyric Instrumental Music ONLY (NO Phonk, NO Vocals, NO Chimes):**
-   Pick a **trending, high-energy instrumental track with zero lyrics/vocals** (cinematic esports tension, modern electronic/hybrid/trap/rock instrumental).
+4. **ALWAYS Source Real Hype Beat Instrumental Music — NEVER Generate/Synthesize Your Own:**
+   Find and download a **real, trending, energetic no-lyric hype-up beat instrumental** (hard trap/electronic/hybrid esports beat — e.g. via `yt-dlp`) on your own.
+   - **NEVER synthesize or generate music locally** with Python/oscillators/DSP. Always find and download a real hype beat track.
    - **NO phonk tracks.**
    - **NO tracks with singing or rap vocals** (lyrics clash with the user's voiceover).
    - **NO peaceful bells, soft chimes, or calm spa audio.** Layer crisp Valorant Standard Vandal & Phantom gunfire, headshot crunches, whip-zoom whooshes, and mechanical slams from `public/audio/sfx/`.
@@ -197,7 +198,7 @@ Always inspect `public/assets/maps/<mapId>/manifest.json` before placing waypoin
    - **Trauma screen shakes** (`shakes`) locked onto kills, utility slams, and Spike plants.
    - **Tactical Blueprint Mode** (`visualModes: [{ mode: "blueprint", ... }]`) + sequential `mintLine` / `blueCurve` / `redArrow` + `zonePulse` diagrams explaining the High-IQ read.
    - **Spotlights & Callouts** isolating the star player / clutch angle.
-2. Source a **trending, energetic NO-LYRIC instrumental track** (zero vocals/lyrics, NO phonk, NO calm chimes) and save it locally (e.g. via `yt-dlp -f bestaudio -x --audio-format wav` into a scratch path).
+2. **Always find a real hype-up beat instrumental online — NEVER generate or synthesize music locally.** Search & download a trending, hard-hitting **NO-LYRIC** hype beat track on your own (zero vocals/lyrics, NO phonk, NO calm chimes) using `yt-dlp` (e.g. `yt-dlp "ytsearch5:hype trap beat instrumental no vocals" --print "%(id)s | %(duration)s | %(title)s"` then `yt-dlp -f bestaudio -x --audio-format wav` into a scratch path, and verify by listening/inspecting that the chosen drop window has no vocals or producer tags).
 3. Mix everything cleanly with `tools/mix-user-reel.py` (uses PyAV + NumPy/SciPy — zero TTS, zero `meson.exe`):
    ```powershell
    .\.venv\Scripts\python.exe tools/mix-user-reel.py `

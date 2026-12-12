@@ -18,6 +18,9 @@ import splitReelJson from '../data/reels/prx-split-yoru-ace-reel.json';
 import ascentRoundJson from '../data/rounds/fpx-drx-ascent-r25.json';
 import ascentReelJson from '../data/reels/fpx-drx-ascent-r25-reel.json';
 
+import breezeRoundJson from '../data/rounds/edg-prx-breeze-r6.json';
+import breezeReelJson from '../data/reels/edg-prx-breeze-r6-reel.json';
+
 const pilotRound = pilotRoundJson as unknown as RoundData;
 const pilotReel = pilotReelJson as unknown as ReelEditData;
 
@@ -32,6 +35,9 @@ const splitReel = splitReelJson as unknown as ReelEditData;
 
 const ascentRound = ascentRoundJson as unknown as RoundData;
 const ascentReel = ascentReelJson as unknown as ReelEditData;
+
+const breezeRound = breezeRoundJson as unknown as RoundData;
+const breezeReel = breezeReelJson as unknown as ReelEditData;
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -102,6 +108,20 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{
           round: ascentRound,
           reel: ascentReel,
+        }}
+      />
+      <Composition
+        id="EdgPrxBreezeAce"
+        component={MinimapReel as unknown as React.FC<Record<string, unknown>>}
+        durationInFrames={Math.round(
+          breezeReel.durationSeconds * breezeReel.fps
+        )}
+        fps={breezeReel.fps}
+        width={breezeReel.width}
+        height={breezeReel.height}
+        defaultProps={{
+          round: breezeRound,
+          reel: breezeReel,
         }}
       />
     </>
