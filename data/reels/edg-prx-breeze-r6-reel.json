@@ -91,17 +91,17 @@
     },
     {
       "editT": 23.75,
-      "x": 0.835,
-      "y": 0.435,
-      "zoom": 2.45,
+      "x": 0.785,
+      "y": 0.445,
+      "zoom": 1.72,
       "transitionDuration": 0.12,
       "easing": "whip"
     },
     {
       "editT": 27.6,
-      "x": 0.84,
-      "y": 0.43,
-      "zoom": 2.05,
+      "x": 0.78,
+      "y": 0.445,
+      "zoom": 1.68,
       "transitionDuration": 0.14,
       "easing": "expo"
     }

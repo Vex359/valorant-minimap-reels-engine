@@ -155,22 +155,22 @@ Always inspect `public/assets/maps/<mapId>/manifest.json` before placing waypoin
   ```
   *(Adjust crop coordinates for 1080p/1440p captures as needed.)*
 
-### Step 2: Extract Exact Coordinates via CV Tracker & Guarantee Zero Out-of-Bounds
-1. **NEVER guess player or kill positions purely by eye.** First run the automated Computer-Vision minimap tracker (`tools/track-from-minimap.py`) to align the clip's top-left observer HUD onto our canonical 2048px map via FFT edge correlation and extract exact `[x, y]` positions + `Death X` coordinates:
+### Step 2: Extract Exact Coordinates via Hybrid CV Tracker & Guarantee Zero Out-of-Bounds
+1. **NEVER guess player or kill positions purely by eye.** First run the automated Computer-Vision minimap tracker (`tools/track-from-minimap.py`) — it **automatically supports BOTH fixed `0°/180°` Observer HUD minimaps AND continuous `360°` rotating `1P` player radars** in the same clip, extracting `[x, y]` positions, `povTrack` headings, and `Death X` coordinates:
    ```powershell
    .\.venv\Scripts\python.exe tools/track-from-minimap.py `
      --video "<whole_round_clip.mp4>" `
      --map <mapId> `
      --attackers <agent1,agent2,agent3,agent4,agent5> `
      --defenders <agent1,agent2,agent3,agent4,agent5> `
-     --fps 2 `
+     --fps 1 `
      --out scratch/cv_track
    ```
-   - Open `scratch/cv_track/verify_align.png` *(confirm zero pixel wall offset)* and `scratch/cv_track/verify_detections.png` *(confirm tracked dots and yellow Red-team / cyan Blue-team `X` markers match the minimap)*, plus inspect `scratch/cv_track/tracks_detected.json` (`assignedTracks` & `deathClusters`).
-2. Read `public/assets/maps/<mapId>/manifest.json` and author `data/rounds/<roundId>.json` combining the CV-verified `[x, y]` waypoints & death spots with your `kf_sheet.jpg` / `mm_sheet.jpg` utility (`smokeOn`, `wallOn`, `mollyOn`, `reconOn`, `turretOn`, `barrierOn`, `flash`), `gunfire`, `kill`, `spikeCarry`, `spikeDrop` *(emit explicit `spikeDrop` on carrier death so the dropped Spike stays visible!)*, and `spikePlant`.
-3. **(Optional re-pin)** If you already drafted `data/rounds/<roundId>.json`, pin verified CV Death `X` coordinates directly into `events` & victim `keys` before routing:
+   - Open `scratch/cv_track/verify_align.png` *(Observer HUD alignment)* and/or `scratch/cv_track/verify_1p_align.png` *(360° rotating `1P` radar lock)* plus `scratch/cv_track/verify_detections.png` *(tracked dots, gold `1P` POV trail, and yellow Red-team / cyan Blue-team `X` markers)*, and inspect `scratch/cv_track/tracks_detected.json` (`povTrack`, `assignedTracks`, `deathClusters`).
+2. Read `public/assets/maps/<mapId>/manifest.json` and author `data/rounds/<roundId>.json` combining the CV-verified `[x, y]` waypoints & death spots with your `kf_sheet.jpg` / `mm_sheet.jpg` utility (`smokeOn`, `wallOn`, `mollyOn`, `reconOn`, `turretOn`, `barrierOn`, `flash`), `gunfire`, `kill`, `spikeCarry`, `spikeDrop` *(emit explicit `spikeDrop` on carrier death so the dropped Spike stays visible!)*, and `spikePlant`. *(Note: on pure `1P` rotating segments where Fog of War hides enemies behind walls until peeked, also check the final line-of-sight duel frame / 1P radar edge to confirm enemy peek positions.)*
+3. **(Optional re-pin)** If you already drafted `data/rounds/<roundId>.json`, pin verified CV Death `X` coordinates (and optionally `--pov-actor a1` for featured `1P` player waypoints) directly before routing:
    ```powershell
-   .\.venv\Scripts\python.exe tools/track-from-minimap.py --video "<whole_round_clip.mp4>" --map <mapId> --round data/rounds/<roundId>.json --write-round --out scratch/cv_track
+   .\.venv\Scripts\python.exe tools/track-from-minimap.py --video "<whole_round_clip.mp4>" --map <mapId> --round data/rounds/<roundId>.json --write-round --pov-actor a1 --out scratch/cv_track
    ```
 4. Ensure all 10 agents exist in `public/assets/agents/` (run `python tools/fetch-assets.py` if Riot adds a brand-new agent).
 5. **MANDATORY — Prevent players from walking outside the map:**
