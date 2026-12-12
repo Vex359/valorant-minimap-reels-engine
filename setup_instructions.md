@@ -129,6 +129,7 @@ Expected `npm run calibrate` output: `All maps registered and verified: PASS` (a
     ├── fetch-assets.py                # Refreshes cached /v1/agents portraits & abilities
     ├── build-all-maps.py              # Builds all Valorant minimaps/blueprints from riot /v1/maps
     ├── calibrate-landmarks.py         # Verifies 3-landmark registration across all 13 maps
+    ├── track-from-minimap.py          # CV observer minimap extractor (FFT wall align, ZNCC icons, Death X + --write-round)
     ├── snap-and-route-tracks.py       # Snaps waypoints to walkable pixels & A*-routes around walls (0 OOB!)
     ├── mix-user-reel.py               # Mixes user VO + trending no-lyric music + Vandal/Phantom SFX + captions
     └── qa-sheet.py                    # Builds timestamped phone-size contact_sheet.jpg via FFmpeg
@@ -153,10 +154,25 @@ Always inspect `public/assets/maps/<mapId>/manifest.json` before placing waypoin
   ```
   *(Adjust crop coordinates for 1080p/1440p captures as needed.)*
 
-### Step 2: Trace Accurate Tracks & Guarantee Zero Out-of-Bounds
-1. Read `public/assets/maps/<mapId>/manifest.json` and plot exact positions of all 10 agents, headings, utility (`smokeOn`, `wallOn`, `mollyOn`, `reconOn`, `turretOn`, `barrierOn`, `flash`), `gunfire`, `kill`, `spikeCarry`, `spikeDrop` *(emit explicit `spikeDrop` on carrier death so the dropped Spike stays visible!)*, and `spikePlant` into `data/rounds/<roundId>.json`.
-2. Ensure all 10 agents exist in `public/assets/agents/` (run `python tools/fetch-assets.py` if Riot adds a brand-new agent).
-3. **MANDATORY — Prevent players from walking outside the map:**
+### Step 2: Extract Exact Coordinates via CV Tracker & Guarantee Zero Out-of-Bounds
+1. **NEVER guess player or kill positions purely by eye.** First run the automated Computer-Vision minimap tracker (`tools/track-from-minimap.py`) to align the clip's top-left observer HUD onto our canonical 2048px map via FFT edge correlation and extract exact `[x, y]` positions + `Death X` coordinates:
+   ```powershell
+   .\.venv\Scripts\python.exe tools/track-from-minimap.py `
+     --video "<whole_round_clip.mp4>" `
+     --map <mapId> `
+     --attackers <agent1,agent2,agent3,agent4,agent5> `
+     --defenders <agent1,agent2,agent3,agent4,agent5> `
+     --fps 2 `
+     --out scratch/cv_track
+   ```
+   - Open `scratch/cv_track/verify_align.png` *(confirm zero pixel wall offset)* and `scratch/cv_track/verify_detections.png` *(confirm tracked dots and yellow Red-team / cyan Blue-team `X` markers match the minimap)*, plus inspect `scratch/cv_track/tracks_detected.json` (`assignedTracks` & `deathClusters`).
+2. Read `public/assets/maps/<mapId>/manifest.json` and author `data/rounds/<roundId>.json` combining the CV-verified `[x, y]` waypoints & death spots with your `kf_sheet.jpg` / `mm_sheet.jpg` utility (`smokeOn`, `wallOn`, `mollyOn`, `reconOn`, `turretOn`, `barrierOn`, `flash`), `gunfire`, `kill`, `spikeCarry`, `spikeDrop` *(emit explicit `spikeDrop` on carrier death so the dropped Spike stays visible!)*, and `spikePlant`.
+3. **(Optional re-pin)** If you already drafted `data/rounds/<roundId>.json`, pin verified CV Death `X` coordinates directly into `events` & victim `keys` before routing:
+   ```powershell
+   .\.venv\Scripts\python.exe tools/track-from-minimap.py --video "<whole_round_clip.mp4>" --map <mapId> --round data/rounds/<roundId>.json --write-round --out scratch/cv_track
+   ```
+4. Ensure all 10 agents exist in `public/assets/agents/` (run `python tools/fetch-assets.py` if Riot adds a brand-new agent).
+5. **MANDATORY — Prevent players from walking outside the map:**
    ```powershell
    .\.venv\Scripts\python.exe tools/snap-and-route-tracks.py data/rounds/<roundId>.json
    ```

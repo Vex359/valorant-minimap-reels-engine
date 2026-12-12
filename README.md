@@ -76,7 +76,7 @@ public/audio/         # Mastered 48kHz stereo mixes + real Valorant Standard Van
 public/fonts/         # Anton-Regular.ttf (PeakCut Hype captions)
 src/engine/           # 3-point affine registration, coordinates, whip camera & trauma shake solvers
 src/components/       # Minimap, blueprint, utility, gunfire, markers, spotlight & HUD layers
-tools/                # snap-and-route-tracks.py, mix-user-reel.py, qa-sheet.py, calibrate-landmarks.py, build-all-maps.py
+tools/                # track-from-minimap.py, snap-and-route-tracks.py, mix-user-reel.py, qa-sheet.py, calibrate-landmarks.py, build-all-maps.py
 ```
 
 ---
