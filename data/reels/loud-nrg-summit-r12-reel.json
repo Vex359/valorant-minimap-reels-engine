@@ -1,0 +1,1015 @@
+{
+  "reelId": "loud-nrg-summit-r12",
+  "title": "LOUD Erde \u2014 1v4 Sage Res + Wall 4K Clutch",
+  "subtitle": "Champions Shanghai \u00b7 Summit R12 (1\u201310 \u2192 1\u201311)",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationSeconds": 63.01,
+  "audioSrc": "audio/loud-nrg-summit-r12.wav",
+  "hidePortraitsInBlueprint": true,
+  "timeRemap": [
+    {
+      "editT": 0.0,
+      "roundT": 0.0
+    },
+    {
+      "editT": 2.2,
+      "roundT": 38.0
+    },
+    {
+      "editT": 4.2,
+      "roundT": 40.5
+    },
+    {
+      "editT": 6.8,
+      "roundT": 57.0
+    },
+    {
+      "editT": 8.6,
+      "roundT": 62.6
+    },
+    {
+      "editT": 11.4,
+      "roundT": 74.0
+    },
+    {
+      "editT": 13.4,
+      "roundT": 79.5
+    },
+    {
+      "editT": 16.4,
+      "roundT": 89.5
+    },
+    {
+      "editT": 19.2,
+      "roundT": 92.5
+    },
+    {
+      "editT": 21.7,
+      "roundT": 98.2
+    },
+    {
+      "editT": 24.4,
+      "roundT": 106.5
+    },
+    {
+      "editT": 28.4,
+      "roundT": 115.0
+    },
+    {
+      "editT": 29.6,
+      "roundT": 115.0
+    }
+  ],
+  "camera": [
+    {
+      "editT": 0.0,
+      "x": 0.52,
+      "y": 0.44,
+      "zoom": 1.32,
+      "transitionDuration": 0
+    },
+    {
+      "editT": 2.2,
+      "x": 0.51,
+      "y": 0.39,
+      "zoom": 1.85,
+      "transitionDuration": 0.13,
+      "easing": "whip"
+    },
+    {
+      "editT": 4.4,
+      "x": 0.25,
+      "y": 0.36,
+      "zoom": 1.68,
+      "transitionDuration": 0.13,
+      "easing": "whip"
+    },
+    {
+      "editT": 6.8,
+      "x": 0.23,
+      "y": 0.37,
+      "zoom": 1.92,
+      "transitionDuration": 0.12,
+      "easing": "expo"
+    },
+    {
+      "editT": 8.7,
+      "x": 0.24,
+      "y": 0.36,
+      "zoom": 2.1,
+      "transitionDuration": 0.12,
+      "easing": "whip"
+    },
+    {
+      "editT": 11.4,
+      "x": 0.22,
+      "y": 0.34,
+      "zoom": 2.22,
+      "transitionDuration": 0.12,
+      "easing": "whip"
+    },
+    {
+      "editT": 13.4,
+      "x": 0.24,
+      "y": 0.34,
+      "zoom": 2.28,
+      "transitionDuration": 0.11,
+      "easing": "expo"
+    },
+    {
+      "editT": 19.2,
+      "x": 0.23,
+      "y": 0.34,
+      "zoom": 2.35,
+      "transitionDuration": 0.12,
+      "easing": "whip"
+    },
+    {
+      "editT": 24.5,
+      "x": 0.21,
+      "y": 0.34,
+      "zoom": 2.25,
+      "transitionDuration": 0.12,
+      "easing": "whip"
+    },
+    {
+      "editT": 28.2,
+      "x": 0.2,
+      "y": 0.35,
+      "zoom": 2.15,
+      "transitionDuration": 0.14,
+      "easing": "expo"
+    }
+  ],
+  "shakes": [
+    {
+      "id": "sh-k1-darker",
+      "editT": 2.75,
+      "duration": 0.22,
+      "intensityPx": 22,
+      "rotationDeg": 0.9,
+      "flashColor": "#ef4444"
+    },
+    {
+      "id": "sh-k2-lukxo",
+      "editT": 3.05,
+      "duration": 0.24,
+      "intensityPx": 24,
+      "rotationDeg": 1.0,
+      "flashColor": "#ef4444"
+    },
+    {
+      "id": "sh-k3-tkzin",
+      "editT": 6.8,
+      "duration": 0.22,
+      "intensityPx": 22,
+      "rotationDeg": 0.9,
+      "flashColor": "#ef4444"
+    },
+    {
+      "id": "sh-k4-davih-trade",
+      "editT": 8.5,
+      "duration": 0.26,
+      "intensityPx": 24,
+      "rotationDeg": 1.0,
+      "flashColor": "#ef4444"
+    },
+    {
+      "id": "sh-spike-plant",
+      "editT": 11.4,
+      "duration": 0.32,
+      "intensityPx": 26,
+      "rotationDeg": 0.9,
+      "flashColor": "#f59e0b"
+    },
+    {
+      "id": "sh-k5-ethan",
+      "editT": 13.2,
+      "duration": 0.26,
+      "intensityPx": 26,
+      "rotationDeg": 1.1,
+      "flashColor": "#3dd9b6"
+    },
+    {
+      "id": "sh-sage-res",
+      "editT": 16.4,
+      "duration": 0.28,
+      "intensityPx": 24,
+      "rotationDeg": 0.9,
+      "flashColor": "#3dd9b6"
+    },
+    {
+      "id": "sh-k6-keiko",
+      "editT": 18.75,
+      "duration": 0.26,
+      "intensityPx": 28,
+      "rotationDeg": 1.2,
+      "flashColor": "#3dd9b6"
+    },
+    {
+      "id": "sh-sage-wall",
+      "editT": 21.6,
+      "duration": 0.26,
+      "intensityPx": 24,
+      "rotationDeg": 0.9,
+      "flashColor": "#38bdf8"
+    },
+    {
+      "id": "sh-k7-mada",
+      "editT": 24.2,
+      "duration": 0.28,
+      "intensityPx": 28,
+      "rotationDeg": 1.2,
+      "flashColor": "#3dd9b6"
+    },
+    {
+      "id": "sh-k8-brawk-4k",
+      "editT": 27.95,
+      "duration": 0.36,
+      "intensityPx": 34,
+      "rotationDeg": 1.4,
+      "flashColor": "#facc15"
+    },
+    {
+      "id": "sh-cutaway-drop",
+      "editT": 29.6,
+      "duration": 0.3,
+      "intensityPx": 26,
+      "rotationDeg": 1.0,
+      "flashColor": "#3dd9b6"
+    }
+  ],
+  "visualModes": [
+    {
+      "startT": 8.8,
+      "endT": 13.2,
+      "mode": "blueprint",
+      "dissolveIn": 0.14,
+      "dissolveOut": 0.12
+    },
+    {
+      "startT": 19.3,
+      "endT": 21.7,
+      "mode": "blueprint",
+      "dissolveIn": 0.12,
+      "dissolveOut": 0.1
+    }
+  ],
+  "spotlights": [
+    {
+      "id": "spot-erde-1v4",
+      "startT": 8.9,
+      "endT": 13.1,
+      "fadeIn": 0.12,
+      "fadeOut": 0.12,
+      "dimLuma": 0.16,
+      "targetActor": "d3",
+      "radius": 0.095
+    },
+    {
+      "id": "spot-erde-final-duels",
+      "startT": 24.4,
+      "endT": 28.8,
+      "fadeIn": 0.12,
+      "fadeOut": 0.15,
+      "dimLuma": 0.18,
+      "targetActor": "d3",
+      "radius": 0.105
+    }
+  ],
+  "subjectCallouts": [
+    {
+      "startT": 4.4,
+      "endT": 8.2,
+      "actor": "d3",
+      "label": "2v5 RETAKE"
+    },
+    {
+      "startT": 8.9,
+      "endT": 13.1,
+      "actor": "d3",
+      "label": "1v4 POST-PLANT"
+    },
+    {
+      "startT": 13.5,
+      "endT": 16.3,
+      "actor": "d3",
+      "label": "RES READY"
+    },
+    {
+      "startT": 24.5,
+      "endT": 29.4,
+      "actor": "d3",
+      "label": "4K SAGE CLUTCH!"
+    }
+  ],
+  "countBadges": [
+    {
+      "startT": 6.8,
+      "endT": 8.4,
+      "badges": [
+        {
+          "x": 0.295,
+          "y": 0.445,
+          "text": "2"
+        },
+        {
+          "x": 0.145,
+          "y": 0.305,
+          "text": "5"
+        }
+      ]
+    },
+    {
+      "startT": 8.9,
+      "endT": 13.0,
+      "badges": [
+        {
+          "x": 0.315,
+          "y": 0.435,
+          "text": "1"
+        },
+        {
+          "x": 0.155,
+          "y": 0.285,
+          "text": "4"
+        }
+      ]
+    }
+  ],
+  "blueprintOverlays": [
+    {
+      "id": "bp-erde-rotate-line",
+      "kind": "mintLine",
+      "startT": 9.0,
+      "endT": 13.0,
+      "drawDuration": 0.35,
+      "points": [
+        [
+          0.316,
+          0.25
+        ],
+        [
+          0.235,
+          0.332
+        ],
+        [
+          0.312,
+          0.435
+        ]
+      ],
+      "color": "#3dd9b6",
+      "originDot": true,
+      "label": "B LINK HOLD"
+    },
+    {
+      "id": "bp-ethan-crossfire-arrow",
+      "kind": "redArrow",
+      "startT": 9.6,
+      "endT": 13.0,
+      "drawDuration": 0.3,
+      "points": [
+        [
+          0.312,
+          0.415
+        ],
+        [
+          0.245,
+          0.33
+        ],
+        [
+          0.193,
+          0.248
+        ]
+      ],
+      "color": "#ef4444"
+    },
+    {
+      "id": "bp-ethan-pulse",
+      "kind": "zonePulse",
+      "startT": 12.6,
+      "endT": 13.2,
+      "drawDuration": 0.2,
+      "points": [
+        [
+          0.193,
+          0.248
+        ]
+      ],
+      "color": "#facc15"
+    },
+    {
+      "id": "bp-sage-wall-line",
+      "kind": "mintLine",
+      "startT": 19.4,
+      "endT": 21.6,
+      "drawDuration": 0.28,
+      "points": [
+        [
+          0.235,
+          0.325
+        ],
+        [
+          0.265,
+          0.405
+        ]
+      ],
+      "color": "#67e8f9",
+      "strokeWidthPx": 9,
+      "originDot": true,
+      "label": "BARRIER WALL"
+    },
+    {
+      "id": "bp-pinch-arc",
+      "kind": "blueCurve",
+      "startT": 19.8,
+      "endT": 21.6,
+      "drawDuration": 0.35,
+      "points": [
+        [
+          0.199,
+          0.26
+        ],
+        [
+          0.145,
+          0.305
+        ],
+        [
+          0.094,
+          0.377
+        ]
+      ],
+      "color": "#38bdf8"
+    },
+    {
+      "id": "bp-res-pulse",
+      "kind": "zonePulse",
+      "startT": 19.4,
+      "endT": 21.6,
+      "drawDuration": 0.25,
+      "points": [
+        [
+          0.279,
+          0.398
+        ]
+      ],
+      "color": "#3dd9b6"
+    }
+  ],
+  "inlineClips": [
+    {
+      "id": "inline-sage-resurrection",
+      "startT": 16.4,
+      "endT": 18.6,
+      "src": "video/loud-nrg-summit-clip.mp4",
+      "clipOffsetS": 88.3
+    },
+    {
+      "id": "inline-sage-wall",
+      "startT": 21.7,
+      "endT": 23.5,
+      "src": "video/loud-nrg-summit-clip.mp4",
+      "clipOffsetS": 97.5
+    }
+  ],
+  "clipCutaway": {
+    "startT": 30.0,
+    "src": "video/loud-nrg-summit-clip.mp4",
+    "clipOffsetS": 87.5,
+    "topTag": "LOUD ERDE \u00b7 SAGE 4K CLUTCH",
+    "bpm": 130,
+    "killTags": [
+      {
+        "t": 29.6,
+        "title": "1v3 POST-PLANT",
+        "subtitle": "B SITE RETAKE"
+      },
+      {
+        "t": 31.6,
+        "title": "SAGE RESURRECTION",
+        "subtitle": "REVIVES DAVIH",
+        "gold": true
+      },
+      {
+        "t": 34.1,
+        "title": "KILL 2 \u00b7 KEIKO",
+        "subtitle": "VANDAL HEADSHOT"
+      },
+      {
+        "t": 40.1,
+        "title": "BARRIER ORB WALL",
+        "subtitle": "SPLITS B SITE",
+        "gold": true
+      },
+      {
+        "t": 48.1,
+        "title": "KILL 3 \u00b7 MADA",
+        "subtitle": "2v1 ADVANTAGE"
+      },
+      {
+        "t": 56.1,
+        "title": "4K CLUTCH \u00b7 11\u20131",
+        "subtitle": "CHAMPIONS SHANGHAI",
+        "gold": true
+      }
+    ]
+  },
+  "captions": [
+    {
+      "startT": 0.04,
+      "endT": 4.642,
+      "text": "NRG had a *5v2 at *Champions \u2014 and *still lost to *one *Sage!"
+    },
+    {
+      "startT": 4.702,
+      "endT": 10.058,
+      "text": "Up *10\u20131 on *Summit, NRG shred *Mid, drop *tkzin, and trap *Erde in a *2v5."
+    },
+    {
+      "startT": 10.118,
+      "endT": 16.064,
+      "text": "*DaviH gets *traded out, leaving *Erde in a *1v4 \u2014 until he *deletes *Ethan."
+    },
+    {
+      "startT": 16.124,
+      "endT": 21.095,
+      "text": "Then *Erde pops *Sage *Resurrection on *DaviH and *flicks *keiko for two."
+    },
+    {
+      "startT": 21.155,
+      "endT": 24.859,
+      "text": "He *splits *B-Site with his *Barrier *Wall and *drops *mada."
+    },
+    {
+      "startT": 24.919,
+      "endT": 29.82,
+      "text": "One last *Vandal *headshot on *brawk seals the *4K clutch \u2014 *11\u20131 *LOUD!"
+    }
+  ],
+  "wordCaptions": [
+    {
+      "w": "NRG",
+      "s": 0.04,
+      "e": 0.318,
+      "key": false
+    },
+    {
+      "w": "had",
+      "s": 0.318,
+      "e": 0.595,
+      "key": false
+    },
+    {
+      "w": "a",
+      "s": 0.595,
+      "e": 0.819,
+      "key": false
+    },
+    {
+      "w": "5v2",
+      "s": 0.819,
+      "e": 1.278,
+      "key": true
+    },
+    {
+      "w": "at",
+      "s": 1.278,
+      "e": 1.529,
+      "key": false
+    },
+    {
+      "w": "Champions",
+      "s": 1.529,
+      "e": 2.1,
+      "key": true
+    },
+    {
+      "w": "\u2014",
+      "s": 2.1,
+      "e": 2.438,
+      "key": false
+    },
+    {
+      "w": "and",
+      "s": 2.438,
+      "e": 2.715,
+      "key": false
+    },
+    {
+      "w": "still",
+      "s": 2.715,
+      "e": 3.046,
+      "key": true
+    },
+    {
+      "w": "lost",
+      "s": 3.046,
+      "e": 3.351,
+      "key": false
+    },
+    {
+      "w": "to",
+      "s": 3.351,
+      "e": 3.602,
+      "key": false
+    },
+    {
+      "w": "one",
+      "s": 3.602,
+      "e": 4.013,
+      "key": true
+    },
+    {
+      "w": "Sage!",
+      "s": 4.013,
+      "e": 4.642,
+      "key": true
+    },
+    {
+      "w": "Up",
+      "s": 4.702,
+      "e": 4.953,
+      "key": false
+    },
+    {
+      "w": "10\u20131",
+      "s": 4.953,
+      "e": 5.412,
+      "key": true
+    },
+    {
+      "w": "on",
+      "s": 5.412,
+      "e": 5.664,
+      "key": false
+    },
+    {
+      "w": "Summit,",
+      "s": 5.664,
+      "e": 6.296,
+      "key": true
+    },
+    {
+      "w": "NRG",
+      "s": 6.296,
+      "e": 6.574,
+      "key": false
+    },
+    {
+      "w": "shred",
+      "s": 6.574,
+      "e": 6.906,
+      "key": false
+    },
+    {
+      "w": "Mid,",
+      "s": 6.906,
+      "e": 7.325,
+      "key": true
+    },
+    {
+      "w": "drop",
+      "s": 7.325,
+      "e": 7.629,
+      "key": false
+    },
+    {
+      "w": "tkzin,",
+      "s": 7.629,
+      "e": 8.101,
+      "key": true
+    },
+    {
+      "w": "and",
+      "s": 8.101,
+      "e": 8.379,
+      "key": false
+    },
+    {
+      "w": "trap",
+      "s": 8.379,
+      "e": 8.684,
+      "key": false
+    },
+    {
+      "w": "Erde",
+      "s": 8.684,
+      "e": 9.123,
+      "key": true
+    },
+    {
+      "w": "in",
+      "s": 9.123,
+      "e": 9.374,
+      "key": false
+    },
+    {
+      "w": "a",
+      "s": 9.374,
+      "e": 9.599,
+      "key": false
+    },
+    {
+      "w": "2v5.",
+      "s": 9.599,
+      "e": 10.058,
+      "key": true
+    },
+    {
+      "w": "DaviH",
+      "s": 10.118,
+      "e": 10.584,
+      "key": true
+    },
+    {
+      "w": "gets",
+      "s": 10.584,
+      "e": 10.889,
+      "key": false
+    },
+    {
+      "w": "traded",
+      "s": 10.889,
+      "e": 11.382,
+      "key": true
+    },
+    {
+      "w": "out,",
+      "s": 11.382,
+      "e": 11.801,
+      "key": false
+    },
+    {
+      "w": "leaving",
+      "s": 11.801,
+      "e": 12.321,
+      "key": false
+    },
+    {
+      "w": "Erde",
+      "s": 12.321,
+      "e": 12.76,
+      "key": true
+    },
+    {
+      "w": "in",
+      "s": 12.76,
+      "e": 13.012,
+      "key": false
+    },
+    {
+      "w": "a",
+      "s": 13.012,
+      "e": 13.237,
+      "key": false
+    },
+    {
+      "w": "1v4",
+      "s": 13.237,
+      "e": 13.696,
+      "key": true
+    },
+    {
+      "w": "\u2014",
+      "s": 13.696,
+      "e": 14.035,
+      "key": false
+    },
+    {
+      "w": "until",
+      "s": 14.035,
+      "e": 14.501,
+      "key": false
+    },
+    {
+      "w": "he",
+      "s": 14.501,
+      "e": 14.752,
+      "key": false
+    },
+    {
+      "w": "deletes",
+      "s": 14.752,
+      "e": 15.406,
+      "key": true
+    },
+    {
+      "w": "Ethan.",
+      "s": 15.406,
+      "e": 16.064,
+      "key": true
+    },
+    {
+      "w": "Then",
+      "s": 16.124,
+      "e": 16.429,
+      "key": false
+    },
+    {
+      "w": "Erde",
+      "s": 16.429,
+      "e": 16.867,
+      "key": true
+    },
+    {
+      "w": "pops",
+      "s": 16.867,
+      "e": 17.172,
+      "key": false
+    },
+    {
+      "w": "Sage",
+      "s": 17.172,
+      "e": 17.61,
+      "key": true
+    },
+    {
+      "w": "Resurrection",
+      "s": 17.61,
+      "e": 18.53,
+      "key": true
+    },
+    {
+      "w": "on",
+      "s": 18.53,
+      "e": 18.782,
+      "key": false
+    },
+    {
+      "w": "DaviH",
+      "s": 18.782,
+      "e": 19.247,
+      "key": true
+    },
+    {
+      "w": "and",
+      "s": 19.247,
+      "e": 19.525,
+      "key": false
+    },
+    {
+      "w": "flicks",
+      "s": 19.525,
+      "e": 19.883,
+      "key": true
+    },
+    {
+      "w": "keiko",
+      "s": 19.883,
+      "e": 20.348,
+      "key": true
+    },
+    {
+      "w": "for",
+      "s": 20.348,
+      "e": 20.626,
+      "key": false
+    },
+    {
+      "w": "two.",
+      "s": 20.626,
+      "e": 21.095,
+      "key": false
+    },
+    {
+      "w": "He",
+      "s": 21.155,
+      "e": 21.405,
+      "key": false
+    },
+    {
+      "w": "splits",
+      "s": 21.405,
+      "e": 21.762,
+      "key": true
+    },
+    {
+      "w": "B-Site",
+      "s": 21.762,
+      "e": 22.225,
+      "key": true
+    },
+    {
+      "w": "with",
+      "s": 22.225,
+      "e": 22.528,
+      "key": false
+    },
+    {
+      "w": "his",
+      "s": 22.528,
+      "e": 22.805,
+      "key": false
+    },
+    {
+      "w": "Barrier",
+      "s": 22.805,
+      "e": 23.322,
+      "key": true
+    },
+    {
+      "w": "Wall",
+      "s": 23.322,
+      "e": 23.625,
+      "key": true
+    },
+    {
+      "w": "and",
+      "s": 23.625,
+      "e": 23.902,
+      "key": false
+    },
+    {
+      "w": "drops",
+      "s": 23.902,
+      "e": 24.232,
+      "key": true
+    },
+    {
+      "w": "mada.",
+      "s": 24.232,
+      "e": 24.859,
+      "key": true
+    },
+    {
+      "w": "One",
+      "s": 24.919,
+      "e": 25.331,
+      "key": false
+    },
+    {
+      "w": "last",
+      "s": 25.331,
+      "e": 25.635,
+      "key": false
+    },
+    {
+      "w": "Vandal",
+      "s": 25.635,
+      "e": 26.127,
+      "key": true
+    },
+    {
+      "w": "headshot",
+      "s": 26.127,
+      "e": 26.672,
+      "key": true
+    },
+    {
+      "w": "on",
+      "s": 26.672,
+      "e": 26.923,
+      "key": false
+    },
+    {
+      "w": "brawk",
+      "s": 26.923,
+      "e": 27.255,
+      "key": true
+    },
+    {
+      "w": "seals",
+      "s": 27.255,
+      "e": 27.586,
+      "key": false
+    },
+    {
+      "w": "the",
+      "s": 27.586,
+      "e": 27.864,
+      "key": false
+    },
+    {
+      "w": "4K",
+      "s": 27.864,
+      "e": 28.17,
+      "key": true
+    },
+    {
+      "w": "clutch",
+      "s": 28.17,
+      "e": 28.528,
+      "key": false
+    },
+    {
+      "w": "\u2014",
+      "s": 28.528,
+      "e": 28.866,
+      "key": false
+    },
+    {
+      "w": "11\u20131",
+      "s": 28.866,
+      "e": 29.324,
+      "key": true
+    },
+    {
+      "w": "LOUD!",
+      "s": 29.324,
+      "e": 29.82,
+      "key": true
+    }
+  ]
+}

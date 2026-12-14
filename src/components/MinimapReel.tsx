@@ -42,6 +42,7 @@ import {
 } from './GunfireAndCombatLayer';
 import {SpotlightLayer} from './SpotlightLayer';
 import {CaptionsAndHudLayer} from './CaptionsAndHudLayer';
+import {HookClipLayer} from './HookClipLayer';
 
 export interface MinimapReelProps {
   round: RoundData;
@@ -108,6 +109,13 @@ export const MinimapReel: React.FC<MinimapReelProps> = ({round, reel}) => {
     ? Math.max(0, 1 - blueprintBlend * 1.15)
     : 1;
 
+  const hookClip = reel.hookClip;
+  const inHook = Boolean(hookClip && editT >= hookClip.startT && editT < hookClip.endT);
+  const postHookFlash =
+    hookClip && editT >= hookClip.endT
+      ? clamp(1 - (editT - hookClip.endT) / 0.16, 0, 1)
+      : 0;
+
   const cutaway = reel.clipCutaway;
   const inCutaway = Boolean(cutaway && editT >= cutaway.startT);
   const dropFrame = cutaway ? Math.round(cutaway.startT * fps) : 0;
@@ -129,9 +137,10 @@ export const MinimapReel: React.FC<MinimapReelProps> = ({round, reel}) => {
   }
 
   const inlineClips = reel.inlineClips ?? [];
-  const activeInline = !inCutaway
-    ? inlineClips.find((ic) => editT >= ic.startT && editT < ic.endT)
-    : undefined;
+  const activeInline =
+    !inHook && !inCutaway
+      ? inlineClips.find((ic) => editT >= ic.startT && editT < ic.endT)
+      : undefined;
 
   const aliveAttackers = actorList.filter(
     (a) => a.team === 'attacker' && a.alive
@@ -151,8 +160,11 @@ export const MinimapReel: React.FC<MinimapReelProps> = ({round, reel}) => {
     >
       {reel.audioSrc && <Audio src={staticFile(reel.audioSrc)} />}
 
-      {/* Animated Minimap + Mid-Animation 3D Inline Clip Inserts (<=30s section) */}
-      {!inCutaway && (
+      {/* Part 1: Viral Gameplay Hook (centered blurred backdrop + top hook + bottom teaser) */}
+      {hookClip && <HookClipLayer hook={hookClip} />}
+
+      {/* Part 2: Animated Minimap + Mid-Animation 3D Inline Clip Inserts */}
+      {!inHook && !inCutaway && (
         <>
           {!activeInline && (
             <div
@@ -294,6 +306,17 @@ export const MinimapReel: React.FC<MinimapReelProps> = ({round, reel}) => {
             aliveAttackers={aliveAttackers}
             aliveDefenders={aliveDefenders}
           />
+          {postHookFlash > 0 && (
+            <div
+              style={{
+                position: 'absolute',
+                inset: 0,
+                backgroundColor: '#e0f2fe',
+                opacity: postHookFlash * 0.5,
+                pointerEvents: 'none',
+              }}
+            />
+          )}
         </>
       )}
 

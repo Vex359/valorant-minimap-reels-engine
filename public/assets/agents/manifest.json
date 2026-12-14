@@ -1,5 +1,5 @@
 {
-  "retrievedAt": "2026-12-09T16:48:57.884157+00:00",
+  "retrievedAt": "2026-12-13T07:36:41.622983+00:00",
   "source": "https://valorant-api.com/v1/agents",
   "agents": {
     "gekko": {
@@ -68,6 +68,12 @@
       "sourceUrl": "https://media.valorant-api.com/agents/320b2a48-4d9b-a075-30f1-1f93a9b638fa/displayicon.png",
       "localPath": "assets/agents/sova.png"
     },
+    "miks": {
+      "uuid": "7c8a4701-4de6-9355-b254-e09bc2a34b72",
+      "displayName": "Miks",
+      "sourceUrl": "https://media.valorant-api.com/agents/7c8a4701-4de6-9355-b254-e09bc2a34b72/displayicon.png",
+      "localPath": "assets/agents/miks.png"
+    },
     "killjoy": {
       "uuid": "1e58de9c-4950-5125-93e9-a0aee9f98746",
       "displayName": "Killjoy",
@@ -91,6 +97,12 @@
       "displayName": "Viper",
       "sourceUrl": "https://media.valorant-api.com/agents/707eab51-4836-f488-046a-cda6bf494859/displayicon.png",
       "localPath": "assets/agents/viper.png"
+    },
+    "hush": {
+      "uuid": "ddd5a15c-4fbe-42fa-3789-11a55ca5ee04",
+      "displayName": "Hush",
+      "sourceUrl": "https://media.valorant-api.com/agents/ddd5a15c-4fbe-42fa-3789-11a55ca5ee04/displayicon.png",
+      "localPath": "assets/agents/hush.png"
     },
     "phoenix": {
       "uuid": "eb93336a-449b-9c1b-0a54-a891f7921d69",

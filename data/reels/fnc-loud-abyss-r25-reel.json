@@ -1,0 +1,889 @@
+{
+  "reelId": "fnc-loud-abyss-r25",
+  "title": "FNC marteen \u2014 Overtime 5K Blade Storm ACE",
+  "subtitle": "Red Bull Home Ground 2026 \u00b7 Abyss R25 OT",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationSeconds": 60.02,
+  "audioSrc": "audio/fnc-loud-abyss-r25.wav",
+  "hidePortraitsInBlueprint": true,
+  "timeRemap": [
+    {
+      "editT": 0.0,
+      "roundT": 0.0
+    },
+    {
+      "editT": 4.1,
+      "roundT": 7.8
+    },
+    {
+      "editT": 8.2,
+      "roundT": 12.2
+    },
+    {
+      "editT": 12.8,
+      "roundT": 17.5
+    },
+    {
+      "editT": 17.8,
+      "roundT": 27.6
+    },
+    {
+      "editT": 21.8,
+      "roundT": 31.3
+    },
+    {
+      "editT": 26.8,
+      "roundT": 35.5
+    },
+    {
+      "editT": 29.0,
+      "roundT": 35.5
+    }
+  ],
+  "camera": [
+    {
+      "editT": 0.0,
+      "x": 0.2,
+      "y": 0.54,
+      "zoom": 1.65,
+      "transitionDuration": 0
+    },
+    {
+      "editT": 2.4,
+      "x": 0.145,
+      "y": 0.52,
+      "zoom": 2.15,
+      "transitionDuration": 0.13,
+      "easing": "whip"
+    },
+    {
+      "editT": 4.2,
+      "x": 0.135,
+      "y": 0.485,
+      "zoom": 2.45,
+      "transitionDuration": 0.12,
+      "easing": "whip"
+    },
+    {
+      "editT": 8.3,
+      "x": 0.145,
+      "y": 0.475,
+      "zoom": 2.35,
+      "transitionDuration": 0.13,
+      "easing": "expo"
+    },
+    {
+      "editT": 12.9,
+      "x": 0.125,
+      "y": 0.465,
+      "zoom": 2.6,
+      "transitionDuration": 0.11,
+      "easing": "whip"
+    },
+    {
+      "editT": 17.9,
+      "x": 0.15,
+      "y": 0.435,
+      "zoom": 2.5,
+      "transitionDuration": 0.12,
+      "easing": "whip"
+    },
+    {
+      "editT": 21.85,
+      "x": 0.135,
+      "y": 0.515,
+      "zoom": 2.4,
+      "transitionDuration": 0.12,
+      "easing": "whip"
+    },
+    {
+      "editT": 25.0,
+      "x": 0.138,
+      "y": 0.52,
+      "zoom": 2.25,
+      "transitionDuration": 0.14,
+      "easing": "expo"
+    }
+  ],
+  "shakes": [
+    {
+      "id": "sh-cosmic-divide",
+      "editT": 3.95,
+      "duration": 0.2,
+      "intensityPx": 16,
+      "rotationDeg": 0.7,
+      "flashColor": "#a855f7"
+    },
+    {
+      "id": "sh-k1-tkzin",
+      "editT": 7.31,
+      "duration": 0.24,
+      "intensityPx": 22,
+      "rotationDeg": 0.9,
+      "flashColor": "#ef4444"
+    },
+    {
+      "id": "sh-k2-davih",
+      "editT": 10.2,
+      "duration": 0.24,
+      "intensityPx": 22,
+      "rotationDeg": 0.9,
+      "flashColor": "#3dd9b6"
+    },
+    {
+      "id": "sh-k3-basic-carrier",
+      "editT": 17.38,
+      "duration": 0.28,
+      "intensityPx": 26,
+      "rotationDeg": 1.1,
+      "flashColor": "#facc15"
+    },
+    {
+      "id": "sh-minny-falls",
+      "editT": 18.5,
+      "duration": 0.2,
+      "intensityPx": 18,
+      "rotationDeg": 0.8,
+      "flashColor": "#ef4444"
+    },
+    {
+      "id": "sh-k4-cortezia-aerial",
+      "editT": 21.2,
+      "duration": 0.28,
+      "intensityPx": 28,
+      "rotationDeg": 1.1,
+      "flashColor": "#3dd9b6"
+    },
+    {
+      "id": "sh-k5-artzin-ace",
+      "editT": 24.72,
+      "duration": 0.36,
+      "intensityPx": 32,
+      "rotationDeg": 1.3,
+      "flashColor": "#facc15"
+    },
+    {
+      "id": "sh-clip-handoff",
+      "editT": 29.0,
+      "duration": 0.3,
+      "intensityPx": 26,
+      "rotationDeg": 1.0,
+      "flashColor": "#ef4444"
+    }
+  ],
+  "visualModes": [
+    {
+      "startT": 8.25,
+      "endT": 12.75,
+      "mode": "blueprint",
+      "dissolveIn": 0.12,
+      "dissolveOut": 0.12
+    }
+  ],
+  "spotlights": [
+    {
+      "id": "spot-marteen-anchor",
+      "startT": 0.3,
+      "endT": 3.9,
+      "fadeIn": 0.1,
+      "fadeOut": 0.1,
+      "dimLuma": 0.2,
+      "targetActor": "d4",
+      "radius": 0.085
+    },
+    {
+      "id": "spot-marteen-bladestorm",
+      "startT": 17.9,
+      "endT": 18.75,
+      "fadeIn": 0.08,
+      "fadeOut": 0.08,
+      "dimLuma": 0.16,
+      "targetActor": "d4",
+      "radius": 0.085
+    },
+    {
+      "id": "spot-marteen-ace",
+      "startT": 22.0,
+      "endT": 26.6,
+      "fadeIn": 0.1,
+      "fadeOut": 0.12,
+      "dimLuma": 0.18,
+      "targetActor": "d4",
+      "radius": 0.09
+    }
+  ],
+  "subjectCallouts": [
+    {
+      "startT": 0.3,
+      "endT": 3.9,
+      "actor": "d4",
+      "label": "B ANCHOR"
+    },
+    {
+      "startT": 4.3,
+      "endT": 8.0,
+      "actor": "d4",
+      "label": "1ST PICK"
+    },
+    {
+      "startT": 13.1,
+      "endT": 17.6,
+      "actor": "d4",
+      "label": "CARRIER DOWN"
+    },
+    {
+      "startT": 17.9,
+      "endT": 18.75,
+      "actor": "d4",
+      "label": "BLADE STORM"
+    },
+    {
+      "startT": 22.0,
+      "endT": 24.6,
+      "actor": "d4",
+      "label": "4K -> 1 LEFT"
+    },
+    {
+      "startT": 24.8,
+      "endT": 28.8,
+      "actor": "d4",
+      "label": "OT 5K ACE!"
+    }
+  ],
+  "countBadges": [
+    {
+      "startT": 0.3,
+      "endT": 3.9,
+      "badges": [
+        {
+          "x": 0.06,
+          "y": 0.42,
+          "text": "2"
+        },
+        {
+          "x": 0.21,
+          "y": 0.65,
+          "text": "5"
+        }
+      ]
+    },
+    {
+      "startT": 17.9,
+      "endT": 18.75,
+      "badges": [
+        {
+          "x": 0.15,
+          "y": 0.37,
+          "text": "4"
+        },
+        {
+          "x": 0.18,
+          "y": 0.56,
+          "text": "2"
+        }
+      ]
+    }
+  ],
+  "blueprintOverlays": [
+    {
+      "id": "bp-valyn-high-tide",
+      "kind": "mintLine",
+      "startT": 8.4,
+      "endT": 12.65,
+      "drawDuration": 0.35,
+      "points": [
+        [
+          0.265,
+          0.44
+        ],
+        [
+          0.155,
+          0.47
+        ],
+        [
+          0.045,
+          0.495
+        ]
+      ],
+      "originDot": true,
+      "color": "#3dd9b6",
+      "label": "HIGH TIDE"
+    },
+    {
+      "id": "bp-marteen-slide",
+      "kind": "blueCurve",
+      "startT": 8.95,
+      "endT": 12.65,
+      "drawDuration": 0.35,
+      "points": [
+        [
+          0.074,
+          0.455
+        ],
+        [
+          0.112,
+          0.468
+        ],
+        [
+          0.146,
+          0.486
+        ]
+      ],
+      "color": "#38bdf8",
+      "label": "REPOSITION"
+    },
+    {
+      "id": "bp-davih-kill-arrow",
+      "kind": "redArrow",
+      "startT": 9.65,
+      "endT": 12.65,
+      "drawDuration": 0.25,
+      "points": [
+        [
+          0.146,
+          0.486
+        ],
+        [
+          0.138,
+          0.535
+        ]
+      ],
+      "color": "#ef4444"
+    },
+    {
+      "id": "bp-davih-zone-pulse",
+      "kind": "zonePulse",
+      "startT": 10.1,
+      "endT": 12.65,
+      "drawDuration": 0.22,
+      "points": [
+        [
+          0.138,
+          0.535
+        ]
+      ],
+      "color": "#facc15"
+    },
+    {
+      "id": "bp-updraft-zone",
+      "kind": "zonePulse",
+      "startT": 17.9,
+      "endT": 18.75,
+      "drawDuration": 0.2,
+      "points": [
+        [
+          0.143,
+          0.445
+        ]
+      ],
+      "color": "#38bdf8"
+    }
+  ],
+  "inlineClips": [
+    {
+      "id": "inline-updraft-bladestorm",
+      "startT": 18.8,
+      "endT": 21.3,
+      "src": "video/fnc-loud-abyss-clip.mp4",
+      "clipOffsetS": 28.6
+    }
+  ],
+  "clipCutaway": {
+    "startT": 30.0,
+    "src": "video/fnc-loud-abyss-clip.mp4",
+    "clipOffsetS": 9.5,
+    "bpm": 97
+  },
+  "captions": [
+    {
+      "startT": 0.04,
+      "endT": 3.967,
+      "text": "Never give *marteen's *Jett a *free *12\u201312 *Overtime site!"
+    },
+    {
+      "startT": 4.027,
+      "endT": 9.424,
+      "text": "LOUD *5-man rush *B-Site behind *Cosmic *Divide \u2014 and *marteen *deletes *tkzin first."
+    },
+    {
+      "startT": 9.484,
+      "endT": 14.23,
+      "text": "*valyn's *High *Tide splits the site, and *marteen *drops *DaviH through the chaos."
+    },
+    {
+      "startT": 14.29,
+      "endT": 18.996,
+      "text": "LOUD pop *Cove to plant, but *marteen *shuts down *basic and *drops the *Spike!"
+    },
+    {
+      "startT": 19.056,
+      "endT": 24.192,
+      "text": "He pops *Blade *Storm, *Updrafts above the boxes, and *snipes *cortezia *mid-air!"
+    },
+    {
+      "startT": 24.252,
+      "endT": 29.78,
+      "text": "One knife left \u2014 *marteen *finds *artzin for the *Overtime *5K *ACE and *match *point!"
+    }
+  ],
+  "wordCaptions": [
+    {
+      "w": "Never",
+      "s": 0.04,
+      "e": 0.461,
+      "key": false
+    },
+    {
+      "w": "give",
+      "s": 0.461,
+      "e": 0.858,
+      "key": false
+    },
+    {
+      "w": "marteen's",
+      "s": 0.858,
+      "e": 1.352,
+      "key": true
+    },
+    {
+      "w": "Jett",
+      "s": 1.352,
+      "e": 1.628,
+      "key": true
+    },
+    {
+      "w": "a",
+      "s": 1.628,
+      "e": 1.831,
+      "key": false
+    },
+    {
+      "w": "free",
+      "s": 1.831,
+      "e": 2.107,
+      "key": true
+    },
+    {
+      "w": "12\u201312",
+      "s": 2.107,
+      "e": 2.661,
+      "key": true
+    },
+    {
+      "w": "Overtime",
+      "s": 2.661,
+      "e": 3.397,
+      "key": true
+    },
+    {
+      "w": "site!",
+      "s": 3.397,
+      "e": 3.967,
+      "key": false
+    },
+    {
+      "w": "LOUD",
+      "s": 4.027,
+      "e": 4.304,
+      "key": false
+    },
+    {
+      "w": "5-man",
+      "s": 4.304,
+      "e": 4.86,
+      "key": true
+    },
+    {
+      "w": "rush",
+      "s": 4.86,
+      "e": 5.137,
+      "key": false
+    },
+    {
+      "w": "B-Site",
+      "s": 5.137,
+      "e": 5.56,
+      "key": true
+    },
+    {
+      "w": "behind",
+      "s": 5.56,
+      "e": 6.007,
+      "key": false
+    },
+    {
+      "w": "Cosmic",
+      "s": 6.007,
+      "e": 6.454,
+      "key": true
+    },
+    {
+      "w": "Divide",
+      "s": 6.454,
+      "e": 7.023,
+      "key": true
+    },
+    {
+      "w": "\u2014",
+      "s": 7.023,
+      "e": 7.33,
+      "key": false
+    },
+    {
+      "w": "and",
+      "s": 7.33,
+      "e": 7.583,
+      "key": false
+    },
+    {
+      "w": "marteen",
+      "s": 7.583,
+      "e": 8.054,
+      "key": true
+    },
+    {
+      "w": "deletes",
+      "s": 8.054,
+      "e": 8.648,
+      "key": true
+    },
+    {
+      "w": "tkzin",
+      "s": 8.648,
+      "e": 8.949,
+      "key": true
+    },
+    {
+      "w": "first.",
+      "s": 8.949,
+      "e": 9.424,
+      "key": false
+    },
+    {
+      "w": "valyn's",
+      "s": 9.484,
+      "e": 9.931,
+      "key": true
+    },
+    {
+      "w": "High",
+      "s": 9.931,
+      "e": 10.207,
+      "key": true
+    },
+    {
+      "w": "Tide",
+      "s": 10.207,
+      "e": 10.605,
+      "key": true
+    },
+    {
+      "w": "splits",
+      "s": 10.605,
+      "e": 10.93,
+      "key": false
+    },
+    {
+      "w": "the",
+      "s": 10.93,
+      "e": 11.182,
+      "key": false
+    },
+    {
+      "w": "site,",
+      "s": 11.182,
+      "e": 11.708,
+      "key": false
+    },
+    {
+      "w": "and",
+      "s": 11.708,
+      "e": 11.96,
+      "key": false
+    },
+    {
+      "w": "marteen",
+      "s": 11.96,
+      "e": 12.431,
+      "key": true
+    },
+    {
+      "w": "drops",
+      "s": 12.431,
+      "e": 12.732,
+      "key": true
+    },
+    {
+      "w": "DaviH",
+      "s": 12.732,
+      "e": 13.154,
+      "key": true
+    },
+    {
+      "w": "through",
+      "s": 13.154,
+      "e": 13.503,
+      "key": false
+    },
+    {
+      "w": "the",
+      "s": 13.503,
+      "e": 13.756,
+      "key": false
+    },
+    {
+      "w": "chaos.",
+      "s": 13.756,
+      "e": 14.23,
+      "key": false
+    },
+    {
+      "w": "LOUD",
+      "s": 14.29,
+      "e": 14.566,
+      "key": false
+    },
+    {
+      "w": "pop",
+      "s": 14.566,
+      "e": 14.819,
+      "key": false
+    },
+    {
+      "w": "Cove",
+      "s": 14.819,
+      "e": 15.217,
+      "key": true
+    },
+    {
+      "w": "to",
+      "s": 15.217,
+      "e": 15.445,
+      "key": false
+    },
+    {
+      "w": "plant,",
+      "s": 15.445,
+      "e": 15.873,
+      "key": false
+    },
+    {
+      "w": "but",
+      "s": 15.873,
+      "e": 16.125,
+      "key": false
+    },
+    {
+      "w": "marteen",
+      "s": 16.125,
+      "e": 16.596,
+      "key": true
+    },
+    {
+      "w": "shuts",
+      "s": 16.596,
+      "e": 16.896,
+      "key": true
+    },
+    {
+      "w": "down",
+      "s": 16.896,
+      "e": 17.173,
+      "key": false
+    },
+    {
+      "w": "basic",
+      "s": 17.173,
+      "e": 17.595,
+      "key": true
+    },
+    {
+      "w": "and",
+      "s": 17.595,
+      "e": 17.847,
+      "key": false
+    },
+    {
+      "w": "drops",
+      "s": 17.847,
+      "e": 18.148,
+      "key": true
+    },
+    {
+      "w": "the",
+      "s": 18.148,
+      "e": 18.4,
+      "key": false
+    },
+    {
+      "w": "Spike!",
+      "s": 18.4,
+      "e": 18.996,
+      "key": true
+    },
+    {
+      "w": "He",
+      "s": 19.056,
+      "e": 19.284,
+      "key": false
+    },
+    {
+      "w": "pops",
+      "s": 19.284,
+      "e": 19.561,
+      "key": false
+    },
+    {
+      "w": "Blade",
+      "s": 19.561,
+      "e": 19.984,
+      "key": true
+    },
+    {
+      "w": "Storm,",
+      "s": 19.984,
+      "e": 20.412,
+      "key": true
+    },
+    {
+      "w": "Updrafts",
+      "s": 20.412,
+      "e": 20.908,
+      "key": true
+    },
+    {
+      "w": "above",
+      "s": 20.908,
+      "e": 21.452,
+      "key": false
+    },
+    {
+      "w": "the",
+      "s": 21.452,
+      "e": 21.704,
+      "key": false
+    },
+    {
+      "w": "boxes,",
+      "s": 21.704,
+      "e": 22.255,
+      "key": false
+    },
+    {
+      "w": "and",
+      "s": 22.255,
+      "e": 22.507,
+      "key": false
+    },
+    {
+      "w": "snipes",
+      "s": 22.507,
+      "e": 22.954,
+      "key": true
+    },
+    {
+      "w": "cortezia",
+      "s": 22.954,
+      "e": 23.571,
+      "key": true
+    },
+    {
+      "w": "mid-air!",
+      "s": 23.571,
+      "e": 24.192,
+      "key": true
+    },
+    {
+      "w": "One",
+      "s": 24.252,
+      "e": 24.626,
+      "key": false
+    },
+    {
+      "w": "knife",
+      "s": 24.626,
+      "e": 25.049,
+      "key": false
+    },
+    {
+      "w": "left",
+      "s": 25.049,
+      "e": 25.326,
+      "key": false
+    },
+    {
+      "w": "\u2014",
+      "s": 25.326,
+      "e": 25.633,
+      "key": false
+    },
+    {
+      "w": "marteen",
+      "s": 25.633,
+      "e": 26.105,
+      "key": true
+    },
+    {
+      "w": "finds",
+      "s": 26.105,
+      "e": 26.406,
+      "key": true
+    },
+    {
+      "w": "artzin",
+      "s": 26.406,
+      "e": 26.854,
+      "key": true
+    },
+    {
+      "w": "for",
+      "s": 26.854,
+      "e": 27.106,
+      "key": false
+    },
+    {
+      "w": "the",
+      "s": 27.106,
+      "e": 27.359,
+      "key": false
+    },
+    {
+      "w": "Overtime",
+      "s": 27.359,
+      "e": 28.098,
+      "key": true
+    },
+    {
+      "w": "5K",
+      "s": 28.098,
+      "e": 28.377,
+      "key": true
+    },
+    {
+      "w": "ACE",
+      "s": 28.377,
+      "e": 28.751,
+      "key": true
+    },
+    {
+      "w": "and",
+      "s": 28.751,
+      "e": 29.004,
+      "key": false
+    },
+    {
+      "w": "match",
+      "s": 29.004,
+      "e": 29.305,
+      "key": true
+    },
+    {
+      "w": "point!",
+      "s": 29.305,
+      "e": 29.78,
+      "key": true
+    }
+  ]
+}

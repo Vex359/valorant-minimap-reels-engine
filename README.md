@@ -1,10 +1,10 @@
 # Valorant VCT Minimap Animation Engine
 
-A hybrid **Minimap Animation + Tactical Short** vertical video engine (`1080 × 1920 @ 30fps`) designed to explain **crazy VCT pro Valorant rounds in ~60 seconds** (`<= 30s` animated breakdown with smart 3D inline clip moments + `~30s` full round clip attached at the end), powered by **your voiceover** and **trending no-lyric instrumental music**.
+A **3-Part Viral Hook + Minimap Animation + Climax Clip** vertical video engine (`1080 × 1920 @ 30fps`) built for high-retention **Valorant pro round Shorts/Reels (~60s)** powered by **clip hooks**, **static minimap animation**, **your voiceover**, and **trending no-lyric instrumental music**.
 
 ## Example Output
 
-> **PRX vs EDG · Breeze Round 6 (ZmjjKK Sheriff + Blade Storm Ace)** — 30s animated explainer (`static minimap` -> `Blueprint` -> `inline 3D updraft insert` -> `A Main ace finish`) + 30s attached full clip with Beat-synced Valorant Vandal/Phantom combat mix & PeakCut Hype captions.
+> **PRX vs EDG · Breeze Round 6 (ZmjjKK Sheriff + Blade Storm Ace)** — **Part 1** 4.2s viral clip hook (`"HOW DID KANGKANG SURVIVE THIS?!"` + `"EXPLANATION INCOMING..."` with clip audio over blurred backdrop) -> **Part 2** 30s minimap/Blueprint animated explainer (`inlineClips` + Hype captions) -> **Part 3** 30s full clip showcase.
 
 [![Watch EDG vs PRX Breeze R6 Output](docs/edg-prx-breeze-preview.gif)](docs/edg-prx-breeze-r6-demo.mp4)
 
@@ -12,10 +12,11 @@ A hybrid **Minimap Animation + Tactical Short** vertical video engine (`1080 × 
 
 ---
 
-## How the Format & Inputs Work
+## How the 3-Part Format & Inputs Work
 
-1. **Part 1 (`0s – <=30s` Animated Explainer):** Crisp pixel-accurate top-down minimap + Blueprint breakdown, automatically jumping for 1.5–2.5s into real clip snippets (`inlineClips`) whenever your voiceover describes a **3D / aerial / crucial moment** (e.g., an agent updrafting mid-air), while PeakCut Hype captions keep rolling. Music stays lowered under your voice.
-2. **Part 2 (`~30s – ~60s` Full Clip Showcase):** Hands off cleanly into the full ~30s round clip at the end (darkish cinematic grade, zero text overlays above/below, trending no-lyric music at normal volume).
+1. **Part 1 (`0s – ~4.2s` Viral Gameplay Hook):** `tools/find-viral-hooks.py` surfaces the top open-loop climax/multi-kill moment right from the round clip. Renders centered `16:9` over a blurred ambient backdrop with the **clip's own audio**, bold hook text **above** (e.g., `"WHY THIS PLAY WAS CRAZY ASF"`), and **`"EXPLANATION INCOMING..."` below** — rewinding before the round ends.
+2. **Part 2 (`~4s – ~34s` Animated Tactical Explainer):** Static-calibrated top-down minimap + Blueprint breakdown, `inlineClips` for 3D aerials, PeakCut Hype captions synced to your voiceover, and ducked hype beat + Valorant Vandal/Phantom SFX.
+3. **Part 3 (`~34s – ~64s` Full Climax Clip):** Beat drop into the full round clip at normal music volume with a darkish cinematic grade and zero text overlays above/below.
 
 ### What You Provide the AI Agent
 1. **A Video Clip of the Whole Round (Static Minimap Only)** *(Required)*
@@ -65,7 +66,7 @@ npm run calibrate
 
 # 3. Preview or render included animated examples
 npm run studio
-npm run render:breeze     # EDG vs PRX Breeze R6 ZmjjKK Ace (Hybrid 30s explainer + 30s clip)
+npm run render:breeze     # EDG vs PRX Breeze R6 ZmjjKK Ace (3-Part Hook -> Explainer -> Full Clip)
 npm run render:haven      # PRX vs NRG Haven R24 Omen Spawn-Ult Ace
 npm run render:pilot      # FNATIC vs LOUD LOCK//IN Icebox R15
 npm run render:teaching   # Icebox A-Fake-Into-B Playbook
@@ -80,12 +81,12 @@ INSTALL.md            # From-zero installation guide for blank PCs (Windows/macO
 setup_instructions.md # Mandatory production rules & workflow for AI agents
 data/rounds/          # Factual round timelines (A*-verified waypoints, utility, gunfire, kills, spike)
 data/reels/           # Edit timelines (timeRemap, whip-zoom camera, shakes, spotlights, captions)
-public/assets/        # Cached 28 agents, 114 abilities, and all 13 pixel-accurate maps
+public/assets/        # Cached 30 agents, 123 abilities, and all 13 pixel-accurate maps
 public/audio/         # Mastered 48kHz stereo mixes + real Valorant Standard Vandal/Phantom SFX
 public/fonts/         # Anton-Regular.ttf (PeakCut Hype captions)
 src/engine/           # 3-point affine registration, coordinates, whip camera & trauma shake solvers
-src/components/       # Minimap, blueprint, utility, gunfire, markers, spotlight & HUD layers
-tools/                # track-from-minimap.py, snap-and-route-tracks.py, mix-user-reel.py, qa-sheet.py, calibrate-landmarks.py, build-all-maps.py
+src/components/       # HookClipLayer, MinimapReel, Blueprint, Utility, Gunfire, ReelThumbnail & HUD layers
+tools/                # track-from-minimap.py, find-viral-hooks.py, snap-and-route-tracks.py, mix-user-reel.py, qa-sheet.py, calibrate-landmarks.py
 ```
 
 ---

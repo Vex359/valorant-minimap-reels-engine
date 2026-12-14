@@ -1,0 +1,923 @@
+{
+  "reelId": "vit-ge-abyss-r5",
+  "title": "VIT PROFEK \u2014 Cosmic Divide 1v4 Clutch",
+  "subtitle": "VCT Champions Shanghai 2026 \u00b7 Abyss R5",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationSeconds": 59.71,
+  "audioSrc": "audio/vit-ge-abyss-r5.wav",
+  "hidePortraitsInBlueprint": true,
+  "timeRemap": [
+    {
+      "editT": 0.0,
+      "roundT": 0.0
+    },
+    {
+      "editT": 3.6,
+      "roundT": 11.5
+    },
+    {
+      "editT": 4.1,
+      "roundT": 12.2
+    },
+    {
+      "editT": 7.8,
+      "roundT": 40.8
+    },
+    {
+      "editT": 8.3,
+      "roundT": 41.5
+    },
+    {
+      "editT": 8.8,
+      "roundT": 42.0
+    },
+    {
+      "editT": 10.2,
+      "roundT": 46.75
+    },
+    {
+      "editT": 12.2,
+      "roundT": 47.0
+    },
+    {
+      "editT": 13.8,
+      "roundT": 48.8
+    },
+    {
+      "editT": 17.6,
+      "roundT": 51.0
+    },
+    {
+      "editT": 21.0,
+      "roundT": 56.5
+    },
+    {
+      "editT": 22.7,
+      "roundT": 58.25
+    },
+    {
+      "editT": 26.0,
+      "roundT": 61.75
+    },
+    {
+      "editT": 26.5,
+      "roundT": 62.25
+    },
+    {
+      "editT": 28.7,
+      "roundT": 63.2
+    },
+    {
+      "editT": 30.0,
+      "roundT": 63.5
+    }
+  ],
+  "camera": [
+    {
+      "editT": 0.0,
+      "x": 0.5,
+      "y": 0.5,
+      "zoom": 1.05,
+      "transitionDuration": 0
+    },
+    {
+      "editT": 2.5,
+      "x": 0.16,
+      "y": 0.6,
+      "zoom": 2.25,
+      "transitionDuration": 0.13,
+      "easing": "whip"
+    },
+    {
+      "editT": 4.15,
+      "x": 0.78,
+      "y": 0.54,
+      "zoom": 1.75,
+      "transitionDuration": 0.12,
+      "easing": "whip"
+    },
+    {
+      "editT": 6.9,
+      "x": 0.86,
+      "y": 0.49,
+      "zoom": 2.15,
+      "transitionDuration": 0.12,
+      "easing": "expo"
+    },
+    {
+      "editT": 9.8,
+      "x": 0.81,
+      "y": 0.57,
+      "zoom": 1.85,
+      "transitionDuration": 0.11,
+      "easing": "whip"
+    },
+    {
+      "editT": 12.25,
+      "x": 0.83,
+      "y": 0.56,
+      "zoom": 1.92,
+      "transitionDuration": 0.13,
+      "easing": "expo"
+    },
+    {
+      "editT": 17.65,
+      "x": 0.85,
+      "y": 0.56,
+      "zoom": 2.3,
+      "transitionDuration": 0.12,
+      "easing": "whip"
+    },
+    {
+      "editT": 24.0,
+      "x": 0.88,
+      "y": 0.53,
+      "zoom": 2.35,
+      "transitionDuration": 0.12,
+      "easing": "expo"
+    }
+  ],
+  "shakes": [
+    {
+      "id": "sh-k1-chronicle",
+      "editT": 3.6,
+      "duration": 0.22,
+      "intensityPx": 20,
+      "rotationDeg": 0.9,
+      "flashColor": "#3dd9b6"
+    },
+    {
+      "id": "sh-plant",
+      "editT": 7.8,
+      "duration": 0.26,
+      "intensityPx": 22,
+      "rotationDeg": 0.8,
+      "flashColor": "#facc15"
+    },
+    {
+      "id": "sh-k2-kristal",
+      "editT": 8.8,
+      "duration": 0.2,
+      "intensityPx": 18,
+      "rotationDeg": 0.8,
+      "flashColor": "#ef4444"
+    },
+    {
+      "id": "sh-collapse-1v4",
+      "editT": 10.2,
+      "duration": 0.28,
+      "intensityPx": 24,
+      "rotationDeg": 1.1,
+      "flashColor": "#3dd9b6"
+    },
+    {
+      "id": "sh-cosmic-divide",
+      "editT": 13.8,
+      "duration": 0.3,
+      "intensityPx": 26,
+      "rotationDeg": 1.0,
+      "flashColor": "#a855f7"
+    },
+    {
+      "id": "sh-k6-udotan",
+      "editT": 21.0,
+      "duration": 0.24,
+      "intensityPx": 24,
+      "rotationDeg": 1.0,
+      "flashColor": "#ef4444"
+    },
+    {
+      "id": "sh-k7-xavi8k",
+      "editT": 22.7,
+      "duration": 0.24,
+      "intensityPx": 24,
+      "rotationDeg": 1.0,
+      "flashColor": "#a855f7"
+    },
+    {
+      "id": "sh-k8-patmen",
+      "editT": 26.0,
+      "duration": 0.26,
+      "intensityPx": 26,
+      "rotationDeg": 1.1,
+      "flashColor": "#ef4444"
+    },
+    {
+      "id": "sh-k9-autumn",
+      "editT": 26.5,
+      "duration": 0.34,
+      "intensityPx": 32,
+      "rotationDeg": 1.3,
+      "flashColor": "#facc15"
+    },
+    {
+      "id": "sh-clip-handoff",
+      "editT": 30.0,
+      "duration": 0.3,
+      "intensityPx": 26,
+      "rotationDeg": 1.1,
+      "flashColor": "#ef4444"
+    }
+  ],
+  "visualModes": [
+    {
+      "startT": 12.25,
+      "endT": 15.8,
+      "mode": "blueprint",
+      "dissolveIn": 0.12,
+      "dissolveOut": 0.12
+    }
+  ],
+  "spotlights": [
+    {
+      "id": "spot-profek-1v4",
+      "startT": 10.35,
+      "endT": 12.15,
+      "fadeIn": 0.1,
+      "fadeOut": 0.1,
+      "dimLuma": 0.16,
+      "targetActor": "a4",
+      "radius": 0.09
+    }
+  ],
+  "subjectCallouts": [
+    {
+      "startT": 10.35,
+      "endT": 12.15,
+      "actor": "a4",
+      "label": "1v4 CLUTCH"
+    },
+    {
+      "startT": 17.75,
+      "endT": 20.6,
+      "actor": "a4",
+      "label": "JAWGEMO SPOT"
+    },
+    {
+      "startT": 28.7,
+      "endT": 29.9,
+      "actor": "a4",
+      "label": "1v4 INSANE!"
+    }
+  ],
+  "countBadges": [
+    {
+      "startT": 10.35,
+      "endT": 12.15,
+      "badges": [
+        {
+          "x": 0.72,
+          "y": 0.775,
+          "text": "1"
+        },
+        {
+          "x": 0.815,
+          "y": 0.455,
+          "text": "4"
+        }
+      ]
+    }
+  ],
+  "blueprintOverlays": [
+    {
+      "id": "bp-cosmic-divide-wall",
+      "kind": "mintLine",
+      "startT": 12.45,
+      "endT": 15.75,
+      "drawDuration": 0.45,
+      "points": [
+        [
+          0.74,
+          0.56
+        ],
+        [
+          0.97,
+          0.39
+        ]
+      ],
+      "color": "#a855f7",
+      "strokeWidthPx": 14,
+      "originDot": true,
+      "label": "COSMIC DIVIDE"
+    },
+    {
+      "id": "bp-profek-jawgemo-route",
+      "kind": "blueCurve",
+      "startT": 13.1,
+      "endT": 15.75,
+      "drawDuration": 0.55,
+      "points": [
+        [
+          0.725,
+          0.765
+        ],
+        [
+          0.768,
+          0.708
+        ],
+        [
+          0.808,
+          0.648
+        ],
+        [
+          0.825,
+          0.615
+        ]
+      ],
+      "color": "#38bdf8",
+      "endBadgeIcon": "astra_cosmic_divide"
+    },
+    {
+      "id": "bp-ge-trapped-site",
+      "kind": "redArrow",
+      "startT": 13.7,
+      "endT": 15.75,
+      "drawDuration": 0.45,
+      "points": [
+        [
+          0.825,
+          0.442
+        ],
+        [
+          0.885,
+          0.51
+        ],
+        [
+          0.935,
+          0.485
+        ]
+      ],
+      "color": "#ef4444"
+    },
+    {
+      "id": "bp-spike-zone-pulse",
+      "kind": "zonePulse",
+      "startT": 14.1,
+      "endT": 15.75,
+      "drawDuration": 0.3,
+      "points": [
+        [
+          0.935,
+          0.485
+        ]
+      ],
+      "color": "#facc15"
+    }
+  ],
+  "inlineClips": [
+    {
+      "id": "inline-cosmic-divide-cast",
+      "startT": 15.85,
+      "endT": 17.6,
+      "src": "video/vit-ge-abyss-clip.mp4",
+      "clipOffsetS": 48.6
+    },
+    {
+      "id": "inline-final-double-flick",
+      "startT": 26.65,
+      "endT": 28.65,
+      "src": "video/vit-ge-abyss-clip.mp4",
+      "clipOffsetS": 61.0
+    }
+  ],
+  "clipCutaway": {
+    "startT": 30.0,
+    "src": "video/vit-ge-abyss-clip.mp4",
+    "clipOffsetS": 36.0,
+    "bpm": 132
+  },
+  "captions": [
+    {
+      "startT": 0.04,
+      "endT": 4.678,
+      "text": "One *Astra *ult turned an *unwinnable *1v4 into the *craziest clutch at *Champions!"
+    },
+    {
+      "startT": 4.738,
+      "endT": 9.821,
+      "text": "Tied *2\u20132 on *Abyss, *Vitality lose *Chronicle early, then *Sayonara plants on *A-Site."
+    },
+    {
+      "startT": 9.881,
+      "endT": 14.049,
+      "text": "Global Esports swarm and *wipe *three \u2014 leaving *PROFEK alone in a *1v4."
+    },
+    {
+      "startT": 14.109,
+      "endT": 19.436,
+      "text": "From *A-Lobby, he drops *Cosmic *Divide, slicing *A-Site in *half to isolate *every duel."
+    },
+    {
+      "startT": 19.496,
+      "endT": 24.665,
+      "text": "Creeping into the *jawgemo *spot, *PROFEK melts *UdoTan and sprays *Xavi8k *through the wall!"
+    },
+    {
+      "startT": 24.725,
+      "endT": 29.5,
+      "text": "With *PatMen sticking the *Spike, he *taps him off and *flicks *autumn for the *1v4 *clutch!"
+    }
+  ],
+  "wordCaptions": [
+    {
+      "w": "One",
+      "s": 0.04,
+      "e": 0.366,
+      "key": false
+    },
+    {
+      "w": "Astra",
+      "s": 0.366,
+      "e": 0.734,
+      "key": true
+    },
+    {
+      "w": "ult",
+      "s": 0.734,
+      "e": 0.954,
+      "key": true
+    },
+    {
+      "w": "turned",
+      "s": 0.954,
+      "e": 1.344,
+      "key": false
+    },
+    {
+      "w": "an",
+      "s": 1.344,
+      "e": 1.543,
+      "key": false
+    },
+    {
+      "w": "unwinnable",
+      "s": 1.543,
+      "e": 2.229,
+      "key": true
+    },
+    {
+      "w": "1v4",
+      "s": 2.229,
+      "e": 2.592,
+      "key": true
+    },
+    {
+      "w": "into",
+      "s": 2.592,
+      "e": 2.939,
+      "key": false
+    },
+    {
+      "w": "the",
+      "s": 2.939,
+      "e": 3.159,
+      "key": false
+    },
+    {
+      "w": "craziest",
+      "s": 3.159,
+      "e": 3.591,
+      "key": true
+    },
+    {
+      "w": "clutch",
+      "s": 3.591,
+      "e": 3.875,
+      "key": false
+    },
+    {
+      "w": "at",
+      "s": 3.875,
+      "e": 4.074,
+      "key": false
+    },
+    {
+      "w": "Champions!",
+      "s": 4.074,
+      "e": 4.678,
+      "key": true
+    },
+    {
+      "w": "Tied",
+      "s": 4.738,
+      "e": 4.979,
+      "key": false
+    },
+    {
+      "w": "2\u20132",
+      "s": 4.979,
+      "e": 5.222,
+      "key": true
+    },
+    {
+      "w": "on",
+      "s": 5.222,
+      "e": 5.421,
+      "key": false
+    },
+    {
+      "w": "Abyss,",
+      "s": 5.421,
+      "e": 5.901,
+      "key": true
+    },
+    {
+      "w": "Vitality",
+      "s": 5.901,
+      "e": 6.545,
+      "key": true
+    },
+    {
+      "w": "lose",
+      "s": 6.545,
+      "e": 6.893,
+      "key": false
+    },
+    {
+      "w": "Chronicle",
+      "s": 6.893,
+      "e": 7.452,
+      "key": true
+    },
+    {
+      "w": "early,",
+      "s": 7.452,
+      "e": 7.932,
+      "key": false
+    },
+    {
+      "w": "then",
+      "s": 7.932,
+      "e": 8.173,
+      "key": false
+    },
+    {
+      "w": "Sayonara",
+      "s": 8.173,
+      "e": 8.712,
+      "key": true
+    },
+    {
+      "w": "plants",
+      "s": 8.712,
+      "e": 8.996,
+      "key": false
+    },
+    {
+      "w": "on",
+      "s": 8.996,
+      "e": 9.195,
+      "key": false
+    },
+    {
+      "w": "A-Site.",
+      "s": 9.195,
+      "e": 9.821,
+      "key": true
+    },
+    {
+      "w": "Global",
+      "s": 9.881,
+      "e": 10.27,
+      "key": false
+    },
+    {
+      "w": "Esports",
+      "s": 10.27,
+      "e": 10.68,
+      "key": false
+    },
+    {
+      "w": "swarm",
+      "s": 10.68,
+      "e": 10.942,
+      "key": false
+    },
+    {
+      "w": "and",
+      "s": 10.942,
+      "e": 11.162,
+      "key": false
+    },
+    {
+      "w": "wipe",
+      "s": 11.162,
+      "e": 11.508,
+      "key": true
+    },
+    {
+      "w": "three",
+      "s": 11.508,
+      "e": 11.771,
+      "key": true
+    },
+    {
+      "w": "\u2014",
+      "s": 11.771,
+      "e": 12.038,
+      "key": false
+    },
+    {
+      "w": "leaving",
+      "s": 12.038,
+      "e": 12.448,
+      "key": false
+    },
+    {
+      "w": "PROFEK",
+      "s": 12.448,
+      "e": 12.837,
+      "key": true
+    },
+    {
+      "w": "alone",
+      "s": 12.837,
+      "e": 13.31,
+      "key": false
+    },
+    {
+      "w": "in",
+      "s": 13.31,
+      "e": 13.509,
+      "key": false
+    },
+    {
+      "w": "a",
+      "s": 13.509,
+      "e": 13.686,
+      "key": false
+    },
+    {
+      "w": "1v4.",
+      "s": 13.686,
+      "e": 14.049,
+      "key": true
+    },
+    {
+      "w": "From",
+      "s": 14.109,
+      "e": 14.351,
+      "key": false
+    },
+    {
+      "w": "A-Lobby,",
+      "s": 14.351,
+      "e": 14.958,
+      "key": true
+    },
+    {
+      "w": "he",
+      "s": 14.958,
+      "e": 15.157,
+      "key": false
+    },
+    {
+      "w": "drops",
+      "s": 15.157,
+      "e": 15.42,
+      "key": false
+    },
+    {
+      "w": "Cosmic",
+      "s": 15.42,
+      "e": 15.81,
+      "key": true
+    },
+    {
+      "w": "Divide,",
+      "s": 15.81,
+      "e": 16.418,
+      "key": true
+    },
+    {
+      "w": "slicing",
+      "s": 16.418,
+      "e": 16.829,
+      "key": false
+    },
+    {
+      "w": "A-Site",
+      "s": 16.829,
+      "e": 17.304,
+      "key": true
+    },
+    {
+      "w": "in",
+      "s": 17.304,
+      "e": 17.503,
+      "key": false
+    },
+    {
+      "w": "half",
+      "s": 17.503,
+      "e": 17.745,
+      "key": true
+    },
+    {
+      "w": "to",
+      "s": 17.745,
+      "e": 17.944,
+      "key": false
+    },
+    {
+      "w": "isolate",
+      "s": 17.944,
+      "e": 18.568,
+      "key": false
+    },
+    {
+      "w": "every",
+      "s": 18.568,
+      "e": 19.043,
+      "key": true
+    },
+    {
+      "w": "duel.",
+      "s": 19.043,
+      "e": 19.436,
+      "key": false
+    },
+    {
+      "w": "Creeping",
+      "s": 19.496,
+      "e": 19.928,
+      "key": false
+    },
+    {
+      "w": "into",
+      "s": 19.928,
+      "e": 20.276,
+      "key": false
+    },
+    {
+      "w": "the",
+      "s": 20.276,
+      "e": 20.496,
+      "key": false
+    },
+    {
+      "w": "jawgemo",
+      "s": 20.496,
+      "e": 21.014,
+      "key": true
+    },
+    {
+      "w": "spot,",
+      "s": 21.014,
+      "e": 21.366,
+      "key": true
+    },
+    {
+      "w": "PROFEK",
+      "s": 21.366,
+      "e": 21.756,
+      "key": true
+    },
+    {
+      "w": "melts",
+      "s": 21.756,
+      "e": 22.019,
+      "key": false
+    },
+    {
+      "w": "UdoTan",
+      "s": 22.019,
+      "e": 22.515,
+      "key": true
+    },
+    {
+      "w": "and",
+      "s": 22.515,
+      "e": 22.735,
+      "key": false
+    },
+    {
+      "w": "sprays",
+      "s": 22.735,
+      "e": 23.019,
+      "key": false
+    },
+    {
+      "w": "Xavi8k",
+      "s": 23.019,
+      "e": 23.747,
+      "key": true
+    },
+    {
+      "w": "through",
+      "s": 23.747,
+      "e": 24.052,
+      "key": true
+    },
+    {
+      "w": "the",
+      "s": 24.052,
+      "e": 24.272,
+      "key": false
+    },
+    {
+      "w": "wall!",
+      "s": 24.272,
+      "e": 24.665,
+      "key": false
+    },
+    {
+      "w": "With",
+      "s": 24.725,
+      "e": 24.966,
+      "key": false
+    },
+    {
+      "w": "PatMen",
+      "s": 24.966,
+      "e": 25.356,
+      "key": true
+    },
+    {
+      "w": "sticking",
+      "s": 25.356,
+      "e": 25.788,
+      "key": false
+    },
+    {
+      "w": "the",
+      "s": 25.788,
+      "e": 26.008,
+      "key": false
+    },
+    {
+      "w": "Spike,",
+      "s": 26.008,
+      "e": 26.488,
+      "key": true
+    },
+    {
+      "w": "he",
+      "s": 26.488,
+      "e": 26.686,
+      "key": false
+    },
+    {
+      "w": "taps",
+      "s": 26.686,
+      "e": 26.928,
+      "key": true
+    },
+    {
+      "w": "him",
+      "s": 26.928,
+      "e": 27.148,
+      "key": false
+    },
+    {
+      "w": "off",
+      "s": 27.148,
+      "e": 27.368,
+      "key": false
+    },
+    {
+      "w": "and",
+      "s": 27.368,
+      "e": 27.588,
+      "key": false
+    },
+    {
+      "w": "flicks",
+      "s": 27.588,
+      "e": 27.872,
+      "key": true
+    },
+    {
+      "w": "autumn",
+      "s": 27.872,
+      "e": 28.261,
+      "key": true
+    },
+    {
+      "w": "for",
+      "s": 28.261,
+      "e": 28.481,
+      "key": false
+    },
+    {
+      "w": "the",
+      "s": 28.481,
+      "e": 28.701,
+      "key": false
+    },
+    {
+      "w": "1v4",
+      "s": 28.701,
+      "e": 29.065,
+      "key": true
+    },
+    {
+      "w": "clutch!",
+      "s": 29.065,
+      "e": 29.5,
+      "key": true
+    }
+  ]
+}

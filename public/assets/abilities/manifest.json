@@ -1,5 +1,5 @@
 {
-  "retrievedAt": "2026-12-09T16:48:57.884157+00:00",
+  "retrievedAt": "2026-12-13T07:36:41.622983+00:00",
   "source": "https://valorant-api.com/v1/agents",
   "abilities": {
     "gekko_wingman": {
@@ -310,6 +310,34 @@
       "sourceUrl": "https://media.valorant-api.com/agents/320b2a48-4d9b-a075-30f1-1f93a9b638fa/abilities/ultimate/displayicon.png",
       "localPath": "assets/abilities/sova_hunters_fury.png"
     },
+    "miks_m_pulse": {
+      "agent": "miks",
+      "slot": "Grenade",
+      "displayName": "M-pulse",
+      "sourceUrl": "https://media.valorant-api.com/agents/7c8a4701-4de6-9355-b254-e09bc2a34b72/abilities/grenade/displayicon.png",
+      "localPath": "assets/abilities/miks_m_pulse.png"
+    },
+    "miks_waveform": {
+      "agent": "miks",
+      "slot": "Ability2",
+      "displayName": "Waveform",
+      "sourceUrl": "https://media.valorant-api.com/agents/7c8a4701-4de6-9355-b254-e09bc2a34b72/abilities/ability2/displayicon.png",
+      "localPath": "assets/abilities/miks_waveform.png"
+    },
+    "miks_harmonize": {
+      "agent": "miks",
+      "slot": "Ability1",
+      "displayName": "Harmonize",
+      "sourceUrl": "https://media.valorant-api.com/agents/7c8a4701-4de6-9355-b254-e09bc2a34b72/abilities/ability1/displayicon.png",
+      "localPath": "assets/abilities/miks_harmonize.png"
+    },
+    "miks_bassquake": {
+      "agent": "miks",
+      "slot": "Ultimate",
+      "displayName": "Bassquake",
+      "sourceUrl": "https://media.valorant-api.com/agents/7c8a4701-4de6-9355-b254-e09bc2a34b72/abilities/ultimate/displayicon.png",
+      "localPath": "assets/abilities/miks_bassquake.png"
+    },
     "killjoy_nanoswarm": {
       "agent": "killjoy",
       "slot": "Grenade",
@@ -421,6 +449,41 @@
       "displayName": "Viper's Pit",
       "sourceUrl": "https://media.valorant-api.com/agents/707eab51-4836-f488-046a-cda6bf494859/abilities/ultimate/displayicon.png",
       "localPath": "assets/abilities/viper_vipers_pit.png"
+    },
+    "hush_flashbulb": {
+      "agent": "hush",
+      "slot": "Ability1",
+      "displayName": "Flashbulb",
+      "sourceUrl": "https://media.valorant-api.com/agents/ddd5a15c-4fbe-42fa-3789-11a55ca5ee04/abilities/ability1/displayicon.png",
+      "localPath": "assets/abilities/hush_flashbulb.png"
+    },
+    "hush_displacement": {
+      "agent": "hush",
+      "slot": "Ability2",
+      "displayName": "Displacement",
+      "sourceUrl": "https://media.valorant-api.com/agents/ddd5a15c-4fbe-42fa-3789-11a55ca5ee04/abilities/ability2/displayicon.png",
+      "localPath": "assets/abilities/hush_displacement.png"
+    },
+    "hush_flow": {
+      "agent": "hush",
+      "slot": "Grenade",
+      "displayName": "Flow",
+      "sourceUrl": "https://media.valorant-api.com/agents/ddd5a15c-4fbe-42fa-3789-11a55ca5ee04/abilities/grenade/displayicon.png",
+      "localPath": "assets/abilities/hush_flow.png"
+    },
+    "hush_suspension": {
+      "agent": "hush",
+      "slot": "Ultimate",
+      "displayName": "Suspension",
+      "sourceUrl": "https://media.valorant-api.com/agents/ddd5a15c-4fbe-42fa-3789-11a55ca5ee04/abilities/ultimate/displayicon.png",
+      "localPath": "assets/abilities/hush_suspension.png"
+    },
+    "hush_telekinesis": {
+      "agent": "hush",
+      "slot": "Passive",
+      "displayName": "Telekinesis",
+      "sourceUrl": "https://media.valorant-api.com/agents/ddd5a15c-4fbe-42fa-3789-11a55ca5ee04/abilities/passive/displayicon.png",
+      "localPath": "assets/abilities/hush_telekinesis.png"
     },
     "phoenix_blaze": {
       "agent": "phoenix",

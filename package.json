@@ -11,6 +11,10 @@
     "render:split": "remotion render src/index.ts PrxSplitYoruAce renders/prx-split-yoru-ace.mp4 --codec=h264 --crf=18",
     "render:ascent": "remotion render src/index.ts FpxDrxAscentClutch renders/fpx-drx-ascent-r25.mp4 --codec=h264 --crf=18",
     "render:breeze": "remotion render src/index.ts EdgPrxBreezeAce renders/edg-prx-breeze-r6.mp4 --codec=h264 --crf=18",
+    "render:t1haven": "remotion render src/index.ts T1YfpHaven4k renders/t1-yfp-haven-r8.mp4 --codec=h264 --crf=18",
+    "render:fnc-loud": "remotion render src/index.ts FncLoudAbyssAce renders/fnc-loud-abyss-r25.mp4 --codec=h264 --crf=18",
+    "render:loud-nrg": "remotion render src/index.ts LoudNrgSummitClutch renders/loud-nrg-summit-r12.mp4 --codec=h264 --crf=18",
+    "render:vit-ge": "remotion render src/index.ts VitGeAbyssClutch renders/vit-ge-abyss-r5.mp4 --codec=h264 --crf=18",
     "typecheck": "tsc --noEmit",
     "calibrate": "python tools/calibrate-landmarks.py"
   },

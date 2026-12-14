@@ -1,0 +1,1575 @@
+{
+  "reelId": "t1-yfp-haven-r8",
+  "title": "T1 BuZz \u2014 Insane Haven 4K Comeback",
+  "subtitle": "Red Bull Home Ground \u00b7 Haven R8",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "durationSeconds": 65.1,
+  "hidePortraitsInBlueprint": true,
+  "timeRemap": [
+    {
+      "editT": 0.0,
+      "roundT": 0.0
+    },
+    {
+      "editT": 4.9,
+      "roundT": 6.0
+    },
+    {
+      "editT": 8.8,
+      "roundT": 18.7
+    },
+    {
+      "editT": 9.5,
+      "roundT": 19.0
+    },
+    {
+      "editT": 11.1,
+      "roundT": 22.0
+    },
+    {
+      "editT": 14.5,
+      "roundT": 45.0
+    },
+    {
+      "editT": 18.1,
+      "roundT": 60.0
+    },
+    {
+      "editT": 20.6,
+      "roundT": 66.8
+    },
+    {
+      "editT": 22.6,
+      "roundT": 68.0
+    },
+    {
+      "editT": 23.4,
+      "roundT": 68.25
+    },
+    {
+      "editT": 25.8,
+      "roundT": 69.8
+    },
+    {
+      "editT": 28.9,
+      "roundT": 71.2
+    },
+    {
+      "editT": 31.0,
+      "roundT": 71.8
+    },
+    {
+      "editT": 32.8,
+      "roundT": 72.4
+    },
+    {
+      "editT": 36.1,
+      "roundT": 74.2
+    },
+    {
+      "editT": 38.6,
+      "roundT": 75.6
+    },
+    {
+      "editT": 43.8,
+      "roundT": 86.0
+    },
+    {
+      "editT": 45.5,
+      "roundT": 91.8
+    },
+    {
+      "editT": 47.5,
+      "roundT": 92.0
+    },
+    {
+      "editT": 55.0,
+      "roundT": 105.0
+    },
+    {
+      "editT": 58.4,
+      "roundT": 108.0
+    },
+    {
+      "editT": 65.1,
+      "roundT": 111.0
+    }
+  ],
+  "camera": [
+    {
+      "editT": 0.0,
+      "x": 0.5,
+      "y": 0.5,
+      "zoom": 1.05,
+      "transitionDuration": 0
+    },
+    {
+      "editT": 5.0,
+      "x": 0.365,
+      "y": 0.54,
+      "zoom": 1.85,
+      "transitionDuration": 0.13,
+      "easing": "whip"
+    },
+    {
+      "editT": 9.1,
+      "x": 0.36,
+      "y": 0.505,
+      "zoom": 2.3,
+      "transitionDuration": 0.11,
+      "easing": "expo"
+    },
+    {
+      "editT": 11.2,
+      "x": 0.42,
+      "y": 0.57,
+      "zoom": 1.65,
+      "transitionDuration": 0.13,
+      "easing": "whip"
+    },
+    {
+      "editT": 18.3,
+      "x": 0.37,
+      "y": 0.53,
+      "zoom": 1.95,
+      "transitionDuration": 0.12,
+      "easing": "whip"
+    },
+    {
+      "editT": 21.8,
+      "x": 0.39,
+      "y": 0.575,
+      "zoom": 2.25,
+      "transitionDuration": 0.12,
+      "easing": "expo"
+    },
+    {
+      "editT": 25.0,
+      "x": 0.385,
+      "y": 0.57,
+      "zoom": 2.15,
+      "transitionDuration": 0.12,
+      "easing": "whip"
+    },
+    {
+      "editT": 39.8,
+      "x": 0.44,
+      "y": 0.57,
+      "zoom": 1.85,
+      "transitionDuration": 0.12,
+      "easing": "whip"
+    },
+    {
+      "editT": 44.3,
+      "x": 0.46,
+      "y": 0.57,
+      "zoom": 1.65,
+      "transitionDuration": 0.12,
+      "easing": "whip"
+    },
+    {
+      "editT": 46.7,
+      "x": 0.365,
+      "y": 0.48,
+      "zoom": 2.2,
+      "transitionDuration": 0.11,
+      "easing": "expo"
+    },
+    {
+      "editT": 50.2,
+      "x": 0.43,
+      "y": 0.48,
+      "zoom": 1.65,
+      "transitionDuration": 0.13,
+      "easing": "whip"
+    },
+    {
+      "editT": 55.3,
+      "x": 0.425,
+      "y": 0.585,
+      "zoom": 2.05,
+      "transitionDuration": 0.12,
+      "easing": "whip"
+    }
+  ],
+  "shakes": [
+    {
+      "id": "sh-stax",
+      "editT": 9.5,
+      "duration": 0.24,
+      "intensityPx": 22,
+      "rotationDeg": 0.9,
+      "flashColor": "#3dd9b6"
+    },
+    {
+      "id": "sh-flyuh",
+      "editT": 23.4,
+      "duration": 0.28,
+      "intensityPx": 30,
+      "rotationDeg": 1.2,
+      "flashColor": "#ef4444"
+    },
+    {
+      "id": "sh-jerrwin",
+      "editT": 31.0,
+      "duration": 0.26,
+      "intensityPx": 32,
+      "rotationDeg": 1.3,
+      "flashColor": "#ef4444"
+    },
+    {
+      "id": "sh-notexxd",
+      "editT": 32.8,
+      "duration": 0.28,
+      "intensityPx": 32,
+      "rotationDeg": 1.4,
+      "flashColor": "#ef4444"
+    },
+    {
+      "id": "sh-fastlane",
+      "editT": 39.8,
+      "duration": 0.24,
+      "intensityPx": 20,
+      "rotationDeg": 0.8,
+      "flashColor": "#38bdf8"
+    },
+    {
+      "id": "sh-tenz",
+      "editT": 45.5,
+      "duration": 0.24,
+      "intensityPx": 24,
+      "rotationDeg": 1.0,
+      "flashColor": "#3dd9b6"
+    },
+    {
+      "id": "sh-toozy",
+      "editT": 47.5,
+      "duration": 0.24,
+      "intensityPx": 24,
+      "rotationDeg": 1.0,
+      "flashColor": "#ef4444"
+    },
+    {
+      "id": "sh-moose-final",
+      "editT": 58.4,
+      "duration": 0.36,
+      "intensityPx": 36,
+      "rotationDeg": 1.6,
+      "flashColor": "#38bdf8"
+    }
+  ],
+  "visualModes": [
+    {
+      "startT": 11.2,
+      "endT": 18.2,
+      "mode": "blueprint",
+      "dissolveIn": 0.18,
+      "dissolveOut": 0.15
+    },
+    {
+      "startT": 25.0,
+      "endT": 29.1,
+      "mode": "blueprint",
+      "dissolveIn": 0.14,
+      "dissolveOut": 0
+    },
+    {
+      "startT": 39.8,
+      "endT": 44.1,
+      "mode": "blueprint",
+      "dissolveIn": 0.12,
+      "dissolveOut": 0.15
+    },
+    {
+      "startT": 50.2,
+      "endT": 55.2,
+      "mode": "blueprint",
+      "dissolveIn": 0.16,
+      "dissolveOut": 0.15
+    }
+  ],
+  "inlineClips": [
+    {
+      "id": "ic-op-flyuh",
+      "startT": 22.8,
+      "endT": 24.9,
+      "src": "video/t1-yfp-haven-clip.mp4",
+      "clipOffsetS": 67.6
+    },
+    {
+      "id": "ic-shorty-double",
+      "startT": 29.2,
+      "endT": 36.1,
+      "src": "video/t1-yfp-haven-clip.mp4",
+      "clipOffsetS": 71.0
+    },
+    {
+      "id": "ic-overdrive-wall",
+      "startT": 36.2,
+      "endT": 39.8,
+      "src": "video/t1-yfp-haven-clip.mp4",
+      "clipOffsetS": 74.5
+    },
+    {
+      "id": "ic-final-op-ace",
+      "startT": 57.5,
+      "endT": 65.1,
+      "src": "video/t1-yfp-haven-clip.mp4",
+      "clipOffsetS": 106.5
+    }
+  ],
+  "spotlights": [
+    {
+      "id": "sp-jerrwin",
+      "startT": 6.8,
+      "endT": 10.6,
+      "targetActor": "a5",
+      "radius": 0.085,
+      "dimLuma": 0.42
+    },
+    {
+      "id": "sp-buzz-gar",
+      "startT": 18.4,
+      "endT": 22.7,
+      "targetActor": "d5",
+      "radius": 0.095,
+      "dimLuma": 0.45
+    },
+    {
+      "id": "sp-moose-trap",
+      "startT": 50.2,
+      "endT": 57.4,
+      "targetActor": "a4",
+      "radius": 0.095,
+      "dimLuma": 0.42
+    }
+  ],
+  "subjectCallouts": [
+    {
+      "startT": 5.2,
+      "endT": 9.8,
+      "actor": "a5",
+      "label": "GARAGE RUSH"
+    },
+    {
+      "startT": 18.4,
+      "endT": 22.7,
+      "actor": "d5",
+      "label": "BUZZ OP"
+    },
+    {
+      "startT": 46.7,
+      "endT": 49.5,
+      "actor": "d4",
+      "label": "IZU HOLDS"
+    },
+    {
+      "startT": 50.3,
+      "endT": 57.4,
+      "actor": "a4",
+      "label": "1v3 TRAPPED"
+    }
+  ],
+  "countBadges": [
+    {
+      "startT": 50.3,
+      "endT": 55.2,
+      "badges": [
+        {
+          "x": 0.365,
+          "y": 0.675,
+          "text": "BUZZ OP"
+        },
+        {
+          "x": 0.36,
+          "y": 0.445,
+          "text": "IZU"
+        },
+        {
+          "x": 0.355,
+          "y": 0.3,
+          "text": "CRASHIES"
+        }
+      ]
+    }
+  ],
+  "blueprintOverlays": [
+    {
+      "id": "bp-darkcover-zone",
+      "kind": "zonePulse",
+      "startT": 11.4,
+      "endT": 18.0,
+      "drawDuration": 0.5,
+      "points": [
+        [
+          0.36,
+          0.52
+        ]
+      ],
+      "color": "#a855f7",
+      "label": "DARK COVER"
+    },
+    {
+      "id": "bp-yfp-regroup",
+      "kind": "redArrow",
+      "startT": 15.2,
+      "endT": 18.1,
+      "drawDuration": 0.6,
+      "points": [
+        [
+          0.56,
+          0.68
+        ],
+        [
+          0.46,
+          0.59
+        ],
+        [
+          0.39,
+          0.58
+        ]
+      ],
+      "color": "#ef5350",
+      "strokeWidthPx": 4,
+      "label": "MID SPLIT"
+    },
+    {
+      "id": "bp-op-sightline",
+      "kind": "mintLine",
+      "startT": 21.0,
+      "endT": 22.8,
+      "drawDuration": 0.4,
+      "points": [
+        [
+          0.35,
+          0.575
+        ],
+        [
+          0.43,
+          0.585
+        ]
+      ],
+      "color": "#3dd9b6",
+      "strokeWidthPx": 4,
+      "originDot": true,
+      "label": "OP LINE"
+    },
+    {
+      "id": "bp-relay-bolt",
+      "kind": "blueCurve",
+      "startT": 25.1,
+      "endT": 29.0,
+      "drawDuration": 0.6,
+      "points": [
+        [
+          0.36,
+          0.56
+        ],
+        [
+          0.385,
+          0.57
+        ],
+        [
+          0.415,
+          0.58
+        ]
+      ],
+      "color": "#38bdf8",
+      "strokeWidthPx": 5,
+      "originDot": true,
+      "label": "RELAY BOLT STUN"
+    },
+    {
+      "id": "bp-fastlane-wall",
+      "kind": "mintLine",
+      "startT": 39.9,
+      "endT": 44.0,
+      "drawDuration": 0.45,
+      "points": [
+        [
+          0.355,
+          0.565
+        ],
+        [
+          0.51,
+          0.625
+        ]
+      ],
+      "color": "#38bdf8",
+      "strokeWidthPx": 6,
+      "originDot": true,
+      "label": "FAST LANE VISION WALL"
+    },
+    {
+      "id": "bp-pinch-moose-1",
+      "kind": "redArrow",
+      "startT": 50.4,
+      "endT": 55.1,
+      "drawDuration": 0.5,
+      "points": [
+        [
+          0.36,
+          0.445
+        ],
+        [
+          0.46,
+          0.49
+        ]
+      ],
+      "color": "#3dd9b6",
+      "strokeWidthPx": 3.5,
+      "label": "GARAGE LOCK"
+    },
+    {
+      "id": "bp-pinch-moose-2",
+      "kind": "mintLine",
+      "startT": 51.0,
+      "endT": 57.4,
+      "drawDuration": 0.5,
+      "points": [
+        [
+          0.365,
+          0.675
+        ],
+        [
+          0.495,
+          0.515
+        ]
+      ],
+      "color": "#38bdf8",
+      "strokeWidthPx": 4.5,
+      "originDot": true,
+      "label": "BUZZ FINAL OP ANGLE"
+    }
+  ],
+  "captions": [
+    {
+      "startT": 0.08,
+      "endT": 2.1,
+      "text": "Down *6 rounds to *1 on *Haven,"
+    },
+    {
+      "startT": 2.42,
+      "endT": 4.48,
+      "text": "*T1 desperately needs a *comeback."
+    },
+    {
+      "startT": 5.02,
+      "endT": 6.52,
+      "text": "*YFP starts *aggressively,"
+    },
+    {
+      "startT": 6.92,
+      "endT": 10.55,
+      "text": "with *Jerrwin's *Neon pushing *Garage and eliminating *stax's *Cypher."
+    },
+    {
+      "startT": 11.18,
+      "endT": 15.32,
+      "text": "Meanwhile, *Notexxd's *Omen deploys Dark Cover to restrict visibility"
+    },
+    {
+      "startT": 15.55,
+      "endT": 17.85,
+      "text": "as YFP regroups for another *push."
+    },
+    {
+      "startT": 18.42,
+      "endT": 19.95,
+      "text": "But *BuZz has *other plans."
+    },
+    {
+      "startT": 20.7,
+      "endT": 22.3,
+      "text": "Holding *Garage with his *Operator,"
+    },
+    {
+      "startT": 22.5,
+      "endT": 28.55,
+      "text": "he takes down *flyuh's *Fade before activating *High Gear and throwing a *Relay Bolt to disrupt the incoming attackers."
+    },
+    {
+      "startT": 29.22,
+      "endT": 30.45,
+      "text": "He switches to his *Shorty,"
+    },
+    {
+      "startT": 30.68,
+      "endT": 32.62,
+      "text": "catches *Jerrwin at *point-blank range"
+    },
+    {
+      "startT": 32.8,
+      "endT": 35.8,
+      "text": "and immediately eliminates *Notexxd with his second shot! *Three kills in *seconds!"
+    },
+    {
+      "startT": 36.22,
+      "endT": 37.9,
+      "text": "*BuZz activates *Overdrive"
+    },
+    {
+      "startT": 38.45,
+      "endT": 41.05,
+      "text": "and deploys *Fast Lane, creating electric walls"
+    },
+    {
+      "startT": 41.42,
+      "endT": 43.62,
+      "text": "to block enemy *vision."
+    },
+    {
+      "startT": 44.32,
+      "endT": 46.32,
+      "text": "Meanwhile, *moose eliminates *TenZ,"
+    },
+    {
+      "startT": 46.68,
+      "endT": 49.5,
+      "text": "but *iZu takes down *toozy, leaving *moose *alone."
+    },
+    {
+      "startT": 50.22,
+      "endT": 54.68,
+      "text": "With the *clock ticking and nowhere safe to go, *moose desperately searches for an *opening."
+    },
+    {
+      "startT": 55.32,
+      "endT": 57.62,
+      "text": "But *BuZz is already waiting with his *Operator."
+    },
+    {
+      "startT": 58.02,
+      "endT": 59.35,
+      "text": "*One final *shot!"
+    },
+    {
+      "startT": 59.72,
+      "endT": 64.05,
+      "text": "A sensational *four-kill round from *BuZz, bringing *T1 back to *life!"
+    }
+  ],
+  "wordCaptions": [
+    {
+      "w": "Down",
+      "s": 0.08,
+      "e": 0.358,
+      "key": false
+    },
+    {
+      "w": "6",
+      "s": 0.358,
+      "e": 0.561,
+      "key": true
+    },
+    {
+      "w": "rounds",
+      "s": 0.561,
+      "e": 0.887,
+      "key": false
+    },
+    {
+      "w": "to",
+      "s": 0.887,
+      "e": 1.116,
+      "key": false
+    },
+    {
+      "w": "1",
+      "s": 1.116,
+      "e": 1.319,
+      "key": true
+    },
+    {
+      "w": "on",
+      "s": 1.319,
+      "e": 1.548,
+      "key": false
+    },
+    {
+      "w": "Haven,",
+      "s": 1.548,
+      "e": 2.1,
+      "key": true
+    },
+    {
+      "w": "T1",
+      "s": 2.42,
+      "e": 2.648,
+      "key": true
+    },
+    {
+      "w": "desperately",
+      "s": 2.648,
+      "e": 3.415,
+      "key": false
+    },
+    {
+      "w": "needs",
+      "s": 3.415,
+      "e": 3.663,
+      "key": false
+    },
+    {
+      "w": "a",
+      "s": 3.663,
+      "e": 3.83,
+      "key": false
+    },
+    {
+      "w": "comeback.",
+      "s": 3.83,
+      "e": 4.48,
+      "key": true
+    },
+    {
+      "w": "YFP",
+      "s": 5.02,
+      "e": 5.248,
+      "key": true
+    },
+    {
+      "w": "starts",
+      "s": 5.248,
+      "e": 5.541,
+      "key": false
+    },
+    {
+      "w": "aggressively,",
+      "s": 5.541,
+      "e": 6.52,
+      "key": true
+    },
+    {
+      "w": "with",
+      "s": 6.92,
+      "e": 7.159,
+      "key": false
+    },
+    {
+      "w": "Jerrwin's",
+      "s": 7.159,
+      "e": 7.588,
+      "key": true
+    },
+    {
+      "w": "Neon",
+      "s": 7.588,
+      "e": 7.827,
+      "key": true
+    },
+    {
+      "w": "pushing",
+      "s": 7.827,
+      "e": 8.235,
+      "key": false
+    },
+    {
+      "w": "Garage",
+      "s": 8.235,
+      "e": 8.727,
+      "key": true
+    },
+    {
+      "w": "and",
+      "s": 8.727,
+      "e": 8.945,
+      "key": false
+    },
+    {
+      "w": "eliminating",
+      "s": 8.945,
+      "e": 9.753,
+      "key": false
+    },
+    {
+      "w": "stax's",
+      "s": 9.753,
+      "e": 10.013,
+      "key": true
+    },
+    {
+      "w": "Cypher.",
+      "s": 10.013,
+      "e": 10.55,
+      "key": true
+    },
+    {
+      "w": "Meanwhile,",
+      "s": 11.18,
+      "e": 11.893,
+      "key": false
+    },
+    {
+      "w": "Notexxd's",
+      "s": 11.893,
+      "e": 12.352,
+      "key": true
+    },
+    {
+      "w": "Omen",
+      "s": 12.352,
+      "e": 12.721,
+      "key": true
+    },
+    {
+      "w": "deploys",
+      "s": 12.721,
+      "e": 13.158,
+      "key": false
+    },
+    {
+      "w": "Dark",
+      "s": 13.158,
+      "e": 13.415,
+      "key": false
+    },
+    {
+      "w": "Cover",
+      "s": 13.415,
+      "e": 13.807,
+      "key": false
+    },
+    {
+      "w": "to",
+      "s": 13.807,
+      "e": 14.018,
+      "key": false
+    },
+    {
+      "w": "restrict",
+      "s": 14.018,
+      "e": 14.477,
+      "key": false
+    },
+    {
+      "w": "visibility",
+      "s": 14.477,
+      "e": 15.32,
+      "key": false
+    },
+    {
+      "w": "as",
+      "s": 15.55,
+      "e": 15.781,
+      "key": false
+    },
+    {
+      "w": "YFP",
+      "s": 15.781,
+      "e": 16.036,
+      "key": false
+    },
+    {
+      "w": "regroups",
+      "s": 16.036,
+      "e": 16.538,
+      "key": false
+    },
+    {
+      "w": "for",
+      "s": 16.538,
+      "e": 16.794,
+      "key": false
+    },
+    {
+      "w": "another",
+      "s": 16.794,
+      "e": 17.394,
+      "key": false
+    },
+    {
+      "w": "push.",
+      "s": 17.394,
+      "e": 17.85,
+      "key": true
+    },
+    {
+      "w": "But",
+      "s": 18.42,
+      "e": 18.65,
+      "key": false
+    },
+    {
+      "w": "BuZz",
+      "s": 18.65,
+      "e": 18.902,
+      "key": true
+    },
+    {
+      "w": "has",
+      "s": 18.902,
+      "e": 19.132,
+      "key": false
+    },
+    {
+      "w": "other",
+      "s": 19.132,
+      "e": 19.517,
+      "key": true
+    },
+    {
+      "w": "plans.",
+      "s": 19.517,
+      "e": 19.95,
+      "key": false
+    },
+    {
+      "w": "Holding",
+      "s": 20.7,
+      "e": 21.01,
+      "key": false
+    },
+    {
+      "w": "Garage",
+      "s": 21.01,
+      "e": 21.383,
+      "key": true
+    },
+    {
+      "w": "with",
+      "s": 21.383,
+      "e": 21.565,
+      "key": false
+    },
+    {
+      "w": "his",
+      "s": 21.565,
+      "e": 21.731,
+      "key": false
+    },
+    {
+      "w": "Operator,",
+      "s": 21.731,
+      "e": 22.3,
+      "key": true
+    },
+    {
+      "w": "he",
+      "s": 22.5,
+      "e": 22.682,
+      "key": false
+    },
+    {
+      "w": "takes",
+      "s": 22.682,
+      "e": 23.018,
+      "key": false
+    },
+    {
+      "w": "down",
+      "s": 23.018,
+      "e": 23.239,
+      "key": false
+    },
+    {
+      "w": "flyuh's",
+      "s": 23.239,
+      "e": 23.498,
+      "key": true
+    },
+    {
+      "w": "Fade",
+      "s": 23.498,
+      "e": 23.815,
+      "key": true
+    },
+    {
+      "w": "before",
+      "s": 23.815,
+      "e": 24.268,
+      "key": false
+    },
+    {
+      "w": "activating",
+      "s": 24.268,
+      "e": 24.895,
+      "key": false
+    },
+    {
+      "w": "High",
+      "s": 24.895,
+      "e": 25.116,
+      "key": true
+    },
+    {
+      "w": "Gear",
+      "s": 25.116,
+      "e": 25.336,
+      "key": false
+    },
+    {
+      "w": "and",
+      "s": 25.336,
+      "e": 25.537,
+      "key": false
+    },
+    {
+      "w": "throwing",
+      "s": 25.537,
+      "e": 25.932,
+      "key": false
+    },
+    {
+      "w": "a",
+      "s": 25.932,
+      "e": 26.094,
+      "key": false
+    },
+    {
+      "w": "Relay",
+      "s": 26.094,
+      "e": 26.431,
+      "key": true
+    },
+    {
+      "w": "Bolt",
+      "s": 26.431,
+      "e": 26.651,
+      "key": false
+    },
+    {
+      "w": "to",
+      "s": 26.651,
+      "e": 26.833,
+      "key": false
+    },
+    {
+      "w": "disrupt",
+      "s": 26.833,
+      "e": 27.208,
+      "key": false
+    },
+    {
+      "w": "the",
+      "s": 27.208,
+      "e": 27.409,
+      "key": false
+    },
+    {
+      "w": "incoming",
+      "s": 27.409,
+      "e": 27.901,
+      "key": false
+    },
+    {
+      "w": "attackers.",
+      "s": 27.901,
+      "e": 28.55,
+      "key": false
+    },
+    {
+      "w": "He",
+      "s": 29.22,
+      "e": 29.378,
+      "key": false
+    },
+    {
+      "w": "switches",
+      "s": 29.378,
+      "e": 29.72,
+      "key": false
+    },
+    {
+      "w": "to",
+      "s": 29.72,
+      "e": 29.878,
+      "key": false
+    },
+    {
+      "w": "his",
+      "s": 29.878,
+      "e": 30.053,
+      "key": false
+    },
+    {
+      "w": "Shorty,",
+      "s": 30.053,
+      "e": 30.45,
+      "key": true
+    },
+    {
+      "w": "catches",
+      "s": 30.68,
+      "e": 31.108,
+      "key": false
+    },
+    {
+      "w": "Jerrwin",
+      "s": 31.108,
+      "e": 31.535,
+      "key": true
+    },
+    {
+      "w": "at",
+      "s": 31.535,
+      "e": 31.742,
+      "key": false
+    },
+    {
+      "w": "point-blank",
+      "s": 31.742,
+      "e": 32.236,
+      "key": true
+    },
+    {
+      "w": "range",
+      "s": 32.236,
+      "e": 32.62,
+      "key": false
+    },
+    {
+      "w": "and",
+      "s": 32.8,
+      "e": 32.939,
+      "key": false
+    },
+    {
+      "w": "immediately",
+      "s": 32.939,
+      "e": 33.451,
+      "key": false
+    },
+    {
+      "w": "eliminates",
+      "s": 33.451,
+      "e": 33.949,
+      "key": false
+    },
+    {
+      "w": "Notexxd",
+      "s": 33.949,
+      "e": 34.208,
+      "key": true
+    },
+    {
+      "w": "with",
+      "s": 34.208,
+      "e": 34.36,
+      "key": false
+    },
+    {
+      "w": "his",
+      "s": 34.36,
+      "e": 34.498,
+      "key": false
+    },
+    {
+      "w": "second",
+      "s": 34.498,
+      "e": 34.743,
+      "key": false
+    },
+    {
+      "w": "shot!",
+      "s": 34.743,
+      "e": 34.991,
+      "key": false
+    },
+    {
+      "w": "Three",
+      "s": 34.991,
+      "e": 35.156,
+      "key": true
+    },
+    {
+      "w": "kills",
+      "s": 35.156,
+      "e": 35.321,
+      "key": false
+    },
+    {
+      "w": "in",
+      "s": 35.321,
+      "e": 35.446,
+      "key": false
+    },
+    {
+      "w": "seconds!",
+      "s": 35.446,
+      "e": 35.8,
+      "key": true
+    },
+    {
+      "w": "BuZz",
+      "s": 36.22,
+      "e": 36.478,
+      "key": true
+    },
+    {
+      "w": "activates",
+      "s": 36.478,
+      "e": 37.189,
+      "key": false
+    },
+    {
+      "w": "Overdrive",
+      "s": 37.189,
+      "e": 37.9,
+      "key": true
+    },
+    {
+      "w": "and",
+      "s": 38.45,
+      "e": 38.673,
+      "key": false
+    },
+    {
+      "w": "deploys",
+      "s": 38.673,
+      "e": 39.09,
+      "key": false
+    },
+    {
+      "w": "Fast",
+      "s": 39.09,
+      "e": 39.335,
+      "key": true
+    },
+    {
+      "w": "Lane,",
+      "s": 39.335,
+      "e": 39.8,
+      "key": false
+    },
+    {
+      "w": "creating",
+      "s": 39.8,
+      "e": 40.238,
+      "key": false
+    },
+    {
+      "w": "electric",
+      "s": 40.238,
+      "e": 40.784,
+      "key": false
+    },
+    {
+      "w": "walls",
+      "s": 40.784,
+      "e": 41.05,
+      "key": false
+    },
+    {
+      "w": "to",
+      "s": 41.42,
+      "e": 41.716,
+      "key": false
+    },
+    {
+      "w": "block",
+      "s": 41.716,
+      "e": 42.107,
+      "key": false
+    },
+    {
+      "w": "enemy",
+      "s": 42.107,
+      "e": 42.814,
+      "key": false
+    },
+    {
+      "w": "vision.",
+      "s": 42.814,
+      "e": 43.62,
+      "key": true
+    },
+    {
+      "w": "Meanwhile,",
+      "s": 44.32,
+      "e": 44.934,
+      "key": false
+    },
+    {
+      "w": "moose",
+      "s": 44.934,
+      "e": 45.271,
+      "key": true
+    },
+    {
+      "w": "eliminates",
+      "s": 45.271,
+      "e": 45.997,
+      "key": false
+    },
+    {
+      "w": "TenZ,",
+      "s": 45.997,
+      "e": 46.32,
+      "key": true
+    },
+    {
+      "w": "but",
+      "s": 46.68,
+      "e": 46.884,
+      "key": false
+    },
+    {
+      "w": "iZu",
+      "s": 46.884,
+      "e": 47.187,
+      "key": true
+    },
+    {
+      "w": "takes",
+      "s": 47.187,
+      "e": 47.528,
+      "key": false
+    },
+    {
+      "w": "down",
+      "s": 47.528,
+      "e": 47.752,
+      "key": false
+    },
+    {
+      "w": "toozy,",
+      "s": 47.752,
+      "e": 48.197,
+      "key": true
+    },
+    {
+      "w": "leaving",
+      "s": 48.197,
+      "e": 48.578,
+      "key": false
+    },
+    {
+      "w": "moose",
+      "s": 48.578,
+      "e": 48.92,
+      "key": true
+    },
+    {
+      "w": "alone.",
+      "s": 48.92,
+      "e": 49.5,
+      "key": true
+    },
+    {
+      "w": "With",
+      "s": 50.22,
+      "e": 50.418,
+      "key": false
+    },
+    {
+      "w": "the",
+      "s": 50.418,
+      "e": 50.599,
+      "key": false
+    },
+    {
+      "w": "clock",
+      "s": 50.599,
+      "e": 50.815,
+      "key": true
+    },
+    {
+      "w": "ticking",
+      "s": 50.815,
+      "e": 51.152,
+      "key": false
+    },
+    {
+      "w": "and",
+      "s": 51.152,
+      "e": 51.333,
+      "key": false
+    },
+    {
+      "w": "nowhere",
+      "s": 51.333,
+      "e": 51.758,
+      "key": false
+    },
+    {
+      "w": "safe",
+      "s": 51.758,
+      "e": 52.043,
+      "key": false
+    },
+    {
+      "w": "to",
+      "s": 52.043,
+      "e": 52.206,
+      "key": false
+    },
+    {
+      "w": "go,",
+      "s": 52.206,
+      "e": 52.461,
+      "key": false
+    },
+    {
+      "w": "moose",
+      "s": 52.461,
+      "e": 52.763,
+      "key": true
+    },
+    {
+      "w": "desperately",
+      "s": 52.763,
+      "e": 53.432,
+      "key": false
+    },
+    {
+      "w": "searches",
+      "s": 53.432,
+      "e": 53.787,
+      "key": false
+    },
+    {
+      "w": "for",
+      "s": 53.787,
+      "e": 53.968,
+      "key": false
+    },
+    {
+      "w": "an",
+      "s": 53.968,
+      "e": 54.131,
+      "key": false
+    },
+    {
+      "w": "opening.",
+      "s": 54.131,
+      "e": 54.68,
+      "key": true
+    },
+    {
+      "w": "But",
+      "s": 55.32,
+      "e": 55.498,
+      "key": false
+    },
+    {
+      "w": "BuZz",
+      "s": 55.498,
+      "e": 55.693,
+      "key": true
+    },
+    {
+      "w": "is",
+      "s": 55.693,
+      "e": 55.854,
+      "key": false
+    },
+    {
+      "w": "already",
+      "s": 55.854,
+      "e": 56.272,
+      "key": false
+    },
+    {
+      "w": "waiting",
+      "s": 56.272,
+      "e": 56.604,
+      "key": false
+    },
+    {
+      "w": "with",
+      "s": 56.604,
+      "e": 56.799,
+      "key": false
+    },
+    {
+      "w": "his",
+      "s": 56.799,
+      "e": 56.977,
+      "key": false
+    },
+    {
+      "w": "Operator.",
+      "s": 56.977,
+      "e": 57.62,
+      "key": true
+    },
+    {
+      "w": "One",
+      "s": 58.02,
+      "e": 58.419,
+      "key": true
+    },
+    {
+      "w": "final",
+      "s": 58.419,
+      "e": 58.87,
+      "key": false
+    },
+    {
+      "w": "shot!",
+      "s": 58.87,
+      "e": 59.35,
+      "key": true
+    },
+    {
+      "w": "A",
+      "s": 59.72,
+      "e": 59.923,
+      "key": false
+    },
+    {
+      "w": "sensational",
+      "s": 59.923,
+      "e": 60.732,
+      "key": false
+    },
+    {
+      "w": "four-kill",
+      "s": 60.732,
+      "e": 61.226,
+      "key": true
+    },
+    {
+      "w": "round",
+      "s": 61.226,
+      "e": 61.527,
+      "key": false
+    },
+    {
+      "w": "from",
+      "s": 61.527,
+      "e": 61.802,
+      "key": false
+    },
+    {
+      "w": "BuZz,",
+      "s": 61.802,
+      "e": 62.205,
+      "key": true
+    },
+    {
+      "w": "bringing",
+      "s": 62.205,
+      "e": 62.699,
+      "key": false
+    },
+    {
+      "w": "T1",
+      "s": 62.699,
+      "e": 62.976,
+      "key": true
+    },
+    {
+      "w": "back",
+      "s": 62.976,
+      "e": 63.252,
+      "key": false
+    },
+    {
+      "w": "to",
+      "s": 63.252,
+      "e": 63.48,
+      "key": false
+    },
+    {
+      "w": "life!",
+      "s": 63.48,
+      "e": 64.05,
+      "key": true
+    }
+  ],
+  "audioSrc": "audio/t1-yfp-haven-r8.wav"
+}

@@ -20,7 +20,7 @@ TARGET_AGENTS = {
     "fade", "breach", "brimstone", "astra", "cypher",
     "chamber", "neon", "yoru", "phoenix", "reyna",
     "gekko", "deadlock", "iso", "clove", "vyse",
-    "tejo", "waylay", "veto",
+    "tejo", "waylay", "veto", "hush", "miks",
 }
 
 

@@ -1,0 +1,1337 @@
+{
+  "meta": {
+    "roundId": "fnc-loud-abyss-r25",
+    "match": "FNC vs LOUD",
+    "event": "Red Bull Home Ground 2026 \u00b7 Abyss R25 OT",
+    "mapId": "abyss",
+    "mapPatch": "live",
+    "roundNumber": 25,
+    "scoreBefore": "12\u201312",
+    "scoreAfter": "13\u201312",
+    "vodUrl": "https://www.youtube.com/watch?v=bJ9cuvL-pwY",
+    "vodTimecode": "01:50:04",
+    "decisionSummary": "Tied 12-12 in Overtime on Abyss, LOUD 5-man crunch B Site behind Astra Cosmic Divide and Harbor Cove. Fnatic's marteen holds close B boxes, deletes tkzin and DaviH through the chaos, drops Spike carrier basic, then pops Blade Storm and Updrafts sky-high over B boxes to snipe cortezia and artzin for a match-point 5K Ace."
+  },
+  "teams": {
+    "attacker": {
+      "name": "LOUD",
+      "code": "LOUD",
+      "color": "#ef5350"
+    },
+    "defender": {
+      "name": "FNC",
+      "code": "FNC",
+      "color": "#3dd9b6"
+    }
+  },
+  "tracks": [
+    {
+      "actor": "a1",
+      "player": "cortezia",
+      "agent": "waylay",
+      "team": "attacker",
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.262,
+          "y": 0.693,
+          "heading": -105
+        },
+        {
+          "t": 3.0,
+          "x": 0.26,
+          "y": 0.66,
+          "heading": -125
+        },
+        {
+          "t": 6.0,
+          "x": 0.195,
+          "y": 0.625,
+          "heading": -135
+        },
+        {
+          "t": 7.98,
+          "x": 0.1631,
+          "y": 0.6045,
+          "level": "ground"
+        },
+        {
+          "t": 9.0,
+          "x": 0.1626,
+          "y": 0.585,
+          "heading": -100
+        },
+        {
+          "t": 14.0,
+          "x": 0.155,
+          "y": 0.455,
+          "heading": -45
+        },
+        {
+          "t": 18.0,
+          "x": 0.185,
+          "y": 0.375,
+          "heading": -25
+        },
+        {
+          "t": 22.0,
+          "x": 0.215,
+          "y": 0.345,
+          "heading": 140
+        },
+        {
+          "t": 27.0,
+          "x": 0.215,
+          "y": 0.345,
+          "heading": 135
+        },
+        {
+          "t": 29.5,
+          "x": 0.205,
+          "y": 0.385,
+          "heading": 135
+        },
+        {
+          "t": 31.0,
+          "x": 0.195,
+          "y": 0.42,
+          "heading": 150
+        }
+      ]
+    },
+    {
+      "actor": "a2",
+      "player": "basic",
+      "agent": "harbor",
+      "team": "attacker",
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.227,
+          "y": 0.68,
+          "heading": -110
+        },
+        {
+          "t": 3.0,
+          "x": 0.223,
+          "y": 0.641,
+          "heading": -130
+        },
+        {
+          "t": 6.0,
+          "x": 0.178,
+          "y": 0.631,
+          "heading": -120
+        },
+        {
+          "t": 8.71,
+          "x": 0.1621,
+          "y": 0.6025,
+          "level": "ground"
+        },
+        {
+          "t": 9.0,
+          "x": 0.1626,
+          "y": 0.5991,
+          "heading": -105
+        },
+        {
+          "t": 14.0,
+          "x": 0.152,
+          "y": 0.527,
+          "heading": -115
+        },
+        {
+          "t": 18.0,
+          "x": 0.11,
+          "y": 0.49,
+          "heading": -160
+        },
+        {
+          "t": 22.0,
+          "x": 0.075,
+          "y": 0.485,
+          "heading": 35
+        },
+        {
+          "t": 26.75,
+          "x": 0.115,
+          "y": 0.495,
+          "heading": -40
+        }
+      ]
+    },
+    {
+      "actor": "a3",
+      "player": "artzin",
+      "agent": "astra",
+      "team": "attacker",
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.2651,
+          "y": 0.7148,
+          "heading": -100
+        },
+        {
+          "t": 3.0,
+          "x": 0.265,
+          "y": 0.69,
+          "heading": -125
+        },
+        {
+          "t": 6.0,
+          "x": 0.182,
+          "y": 0.607,
+          "heading": -110
+        },
+        {
+          "t": 9.0,
+          "x": 0.135,
+          "y": 0.625,
+          "heading": -95
+        },
+        {
+          "t": 14.0,
+          "x": 0.115,
+          "y": 0.655,
+          "heading": -85
+        },
+        {
+          "t": 22.0,
+          "x": 0.12,
+          "y": 0.655,
+          "heading": -85
+        },
+        {
+          "t": 27.0,
+          "x": 0.125,
+          "y": 0.635,
+          "heading": -75
+        },
+        {
+          "t": 28.25,
+          "x": 0.125,
+          "y": 0.61,
+          "heading": -70
+        },
+        {
+          "t": 31.0,
+          "x": 0.12,
+          "y": 0.605,
+          "heading": -80
+        },
+        {
+          "t": 33.75,
+          "x": 0.115,
+          "y": 0.585,
+          "heading": -85
+        }
+      ]
+    },
+    {
+      "actor": "a4",
+      "player": "tkzin",
+      "agent": "hush",
+      "team": "attacker",
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.258,
+          "y": 0.715,
+          "heading": -105
+        },
+        {
+          "t": 3.0,
+          "x": 0.256,
+          "y": 0.656,
+          "heading": -130
+        },
+        {
+          "t": 6.0,
+          "x": 0.152,
+          "y": 0.635,
+          "heading": -115
+        },
+        {
+          "t": 9.0,
+          "x": 0.129,
+          "y": 0.578,
+          "heading": -100
+        },
+        {
+          "t": 11.25,
+          "x": 0.115,
+          "y": 0.515,
+          "heading": -125
+        }
+      ]
+    },
+    {
+      "actor": "a5",
+      "player": "DaviH",
+      "agent": "sova",
+      "team": "attacker",
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.245,
+          "y": 0.695,
+          "heading": -105
+        },
+        {
+          "t": 3.0,
+          "x": 0.245,
+          "y": 0.645,
+          "heading": -130
+        },
+        {
+          "t": 6.0,
+          "x": 0.145,
+          "y": 0.61,
+          "heading": -105
+        },
+        {
+          "t": 9.0,
+          "x": 0.145,
+          "y": 0.575,
+          "heading": -95
+        },
+        {
+          "t": 14.5,
+          "x": 0.138,
+          "y": 0.535,
+          "heading": -80
+        }
+      ]
+    },
+    {
+      "actor": "d1",
+      "player": "Cloud",
+      "agent": "sova",
+      "team": "defender",
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.887,
+          "y": 0.574,
+          "heading": 165
+        },
+        {
+          "t": 3.0,
+          "x": 0.887,
+          "y": 0.56,
+          "heading": -120
+        },
+        {
+          "t": 6.0,
+          "x": 0.799,
+          "y": 0.494,
+          "heading": -135
+        },
+        {
+          "t": 6.67,
+          "x": 0.7822,
+          "y": 0.4756,
+          "level": "ground"
+        },
+        {
+          "t": 9.0,
+          "x": 0.758,
+          "y": 0.393,
+          "heading": -145
+        },
+        {
+          "t": 10.14,
+          "x": 0.7412,
+          "y": 0.3525,
+          "level": "ground"
+        },
+        {
+          "t": 11.0,
+          "x": 0.715,
+          "y": 0.332,
+          "heading": 180
+        },
+        {
+          "t": 14.0,
+          "x": 0.611,
+          "y": 0.334,
+          "heading": 135
+        },
+        {
+          "t": 29.0,
+          "x": 0.619,
+          "y": 0.33,
+          "heading": 165
+        },
+        {
+          "t": 31.0,
+          "x": 0.551,
+          "y": 0.318,
+          "heading": 180
+        },
+        {
+          "t": 31.63,
+          "x": 0.5303,
+          "y": 0.3047,
+          "level": "ground"
+        },
+        {
+          "t": 32.4,
+          "x": 0.501,
+          "y": 0.3057,
+          "level": "ground"
+        },
+        {
+          "t": 34.0,
+          "x": 0.463,
+          "y": 0.353,
+          "heading": -175
+        },
+        {
+          "t": 36.0,
+          "x": 0.369,
+          "y": 0.34,
+          "heading": 180
+        }
+      ]
+    },
+    {
+      "actor": "d2",
+      "player": "kaajak",
+      "agent": "hush",
+      "team": "defender",
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.94,
+          "y": 0.39,
+          "heading": 120
+        },
+        {
+          "t": 3.0,
+          "x": 0.895,
+          "y": 0.425,
+          "heading": -145
+        },
+        {
+          "t": 4.52,
+          "x": 0.8721,
+          "y": 0.29,
+          "level": "ground"
+        },
+        {
+          "t": 4.55,
+          "x": 0.8706,
+          "y": 0.2891,
+          "level": "ground"
+        },
+        {
+          "t": 4.57,
+          "x": 0.8682,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 4.59,
+          "x": 0.8662,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 4.61,
+          "x": 0.8643,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 4.63,
+          "x": 0.8623,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 4.66,
+          "x": 0.8604,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 4.68,
+          "x": 0.8584,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 4.7,
+          "x": 0.8564,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 4.72,
+          "x": 0.8545,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 4.74,
+          "x": 0.8525,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 4.76,
+          "x": 0.8506,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 4.79,
+          "x": 0.8486,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 4.81,
+          "x": 0.8467,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 4.83,
+          "x": 0.8447,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 4.85,
+          "x": 0.8428,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 4.87,
+          "x": 0.8408,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 4.89,
+          "x": 0.8389,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 4.92,
+          "x": 0.8369,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 4.94,
+          "x": 0.835,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 4.96,
+          "x": 0.833,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 4.98,
+          "x": 0.8311,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 5.0,
+          "x": 0.8291,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 5.03,
+          "x": 0.8271,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 5.05,
+          "x": 0.8252,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 5.07,
+          "x": 0.8232,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 5.09,
+          "x": 0.8213,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 5.11,
+          "x": 0.8193,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 5.13,
+          "x": 0.8174,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 5.16,
+          "x": 0.8154,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 5.18,
+          "x": 0.8135,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 5.2,
+          "x": 0.8115,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 5.22,
+          "x": 0.8096,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 5.24,
+          "x": 0.8076,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 5.26,
+          "x": 0.8057,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 5.29,
+          "x": 0.8037,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 5.31,
+          "x": 0.8018,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 5.33,
+          "x": 0.7998,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 5.35,
+          "x": 0.7979,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 5.37,
+          "x": 0.7959,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 5.4,
+          "x": 0.7939,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 5.42,
+          "x": 0.792,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 5.44,
+          "x": 0.79,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 5.46,
+          "x": 0.7881,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 5.48,
+          "x": 0.7861,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 5.5,
+          "x": 0.7842,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 5.53,
+          "x": 0.7822,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 5.55,
+          "x": 0.7803,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 5.57,
+          "x": 0.7783,
+          "y": 0.2886,
+          "level": "ground"
+        },
+        {
+          "t": 5.59,
+          "x": 0.7754,
+          "y": 0.2891,
+          "level": "ground"
+        },
+        {
+          "t": 5.61,
+          "x": 0.7744,
+          "y": 0.29,
+          "level": "ground"
+        },
+        {
+          "t": 6.0,
+          "x": 0.74,
+          "y": 0.285,
+          "heading": -145
+        },
+        {
+          "t": 8.36,
+          "x": 0.6865,
+          "y": 0.2334,
+          "level": "ground"
+        },
+        {
+          "t": 9.0,
+          "x": 0.6787,
+          "y": 0.2148,
+          "heading": -155
+        },
+        {
+          "t": 10.13,
+          "x": 0.6787,
+          "y": 0.1787,
+          "level": "ground"
+        },
+        {
+          "t": 14.0,
+          "x": 0.56,
+          "y": 0.145,
+          "heading": 180
+        },
+        {
+          "t": 18.0,
+          "x": 0.4399,
+          "y": 0.1772,
+          "heading": 150
+        },
+        {
+          "t": 18.05,
+          "x": 0.4385,
+          "y": 0.1772,
+          "level": "ground"
+        },
+        {
+          "t": 18.1,
+          "x": 0.4365,
+          "y": 0.1772,
+          "level": "ground"
+        },
+        {
+          "t": 18.14,
+          "x": 0.4346,
+          "y": 0.1772,
+          "level": "ground"
+        },
+        {
+          "t": 18.19,
+          "x": 0.4326,
+          "y": 0.1772,
+          "level": "ground"
+        },
+        {
+          "t": 18.24,
+          "x": 0.4307,
+          "y": 0.1772,
+          "level": "ground"
+        },
+        {
+          "t": 18.28,
+          "x": 0.4287,
+          "y": 0.1772,
+          "level": "ground"
+        },
+        {
+          "t": 18.33,
+          "x": 0.4268,
+          "y": 0.1772,
+          "level": "ground"
+        },
+        {
+          "t": 18.38,
+          "x": 0.4248,
+          "y": 0.1772,
+          "level": "ground"
+        },
+        {
+          "t": 18.42,
+          "x": 0.4229,
+          "y": 0.1772,
+          "level": "ground"
+        },
+        {
+          "t": 18.47,
+          "x": 0.4209,
+          "y": 0.1772,
+          "level": "ground"
+        },
+        {
+          "t": 18.52,
+          "x": 0.4189,
+          "y": 0.1772,
+          "level": "ground"
+        },
+        {
+          "t": 18.56,
+          "x": 0.417,
+          "y": 0.1772,
+          "level": "ground"
+        },
+        {
+          "t": 18.61,
+          "x": 0.415,
+          "y": 0.1772,
+          "level": "ground"
+        },
+        {
+          "t": 18.66,
+          "x": 0.4131,
+          "y": 0.1772,
+          "level": "ground"
+        },
+        {
+          "t": 18.7,
+          "x": 0.4111,
+          "y": 0.1772,
+          "level": "ground"
+        },
+        {
+          "t": 18.75,
+          "x": 0.4092,
+          "y": 0.1772,
+          "level": "ground"
+        },
+        {
+          "t": 18.8,
+          "x": 0.4072,
+          "y": 0.1772,
+          "level": "ground"
+        },
+        {
+          "t": 18.84,
+          "x": 0.4053,
+          "y": 0.1772,
+          "level": "ground"
+        },
+        {
+          "t": 18.89,
+          "x": 0.4033,
+          "y": 0.1772,
+          "level": "ground"
+        },
+        {
+          "t": 18.94,
+          "x": 0.4014,
+          "y": 0.1772,
+          "level": "ground"
+        },
+        {
+          "t": 18.98,
+          "x": 0.3994,
+          "y": 0.1787,
+          "level": "ground"
+        },
+        {
+          "t": 20.2,
+          "x": 0.3643,
+          "y": 0.2158,
+          "level": "ground"
+        },
+        {
+          "t": 21.44,
+          "x": 0.3545,
+          "y": 0.2666,
+          "level": "ground"
+        },
+        {
+          "t": 22.0,
+          "x": 0.335,
+          "y": 0.28,
+          "heading": 170
+        },
+        {
+          "t": 26.19,
+          "x": 0.2236,
+          "y": 0.2979,
+          "level": "ground"
+        },
+        {
+          "t": 27.0,
+          "x": 0.21,
+          "y": 0.315,
+          "heading": 140
+        },
+        {
+          "t": 31.0,
+          "x": 0.18,
+          "y": 0.335,
+          "heading": 115
+        },
+        {
+          "t": 34.0,
+          "x": 0.16,
+          "y": 0.365,
+          "heading": 100
+        }
+      ]
+    },
+    {
+      "actor": "d3",
+      "player": "valyn",
+      "agent": "harbor",
+      "team": "defender",
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.355,
+          "y": 0.31,
+          "heading": 165
+        },
+        {
+          "t": 6.0,
+          "x": 0.31,
+          "y": 0.31,
+          "heading": 180
+        },
+        {
+          "t": 7.12,
+          "x": 0.2881,
+          "y": 0.2979,
+          "level": "ground"
+        },
+        {
+          "t": 10.02,
+          "x": 0.2236,
+          "y": 0.2979,
+          "level": "ground"
+        },
+        {
+          "t": 11.0,
+          "x": 0.2231,
+          "y": 0.3198,
+          "heading": 170
+        },
+        {
+          "t": 13.5,
+          "x": 0.185,
+          "y": 0.345,
+          "heading": 125
+        },
+        {
+          "t": 18.0,
+          "x": 0.195,
+          "y": 0.38,
+          "heading": 115
+        },
+        {
+          "t": 22.0,
+          "x": 0.175,
+          "y": 0.415,
+          "heading": 120
+        },
+        {
+          "t": 27.0,
+          "x": 0.155,
+          "y": 0.445,
+          "heading": 120
+        },
+        {
+          "t": 31.0,
+          "x": 0.148,
+          "y": 0.455,
+          "heading": 95
+        },
+        {
+          "t": 34.0,
+          "x": 0.14,
+          "y": 0.465,
+          "heading": 90
+        }
+      ]
+    },
+    {
+      "actor": "d4",
+      "player": "marteen",
+      "agent": "jett",
+      "team": "defender",
+      "featured": true,
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.049,
+          "y": 0.482,
+          "heading": 20
+        },
+        {
+          "t": 3.0,
+          "x": 0.055,
+          "y": 0.478,
+          "heading": 25
+        },
+        {
+          "t": 6.0,
+          "x": 0.07,
+          "y": 0.478,
+          "heading": 35
+        },
+        {
+          "t": 8.5,
+          "x": 0.088,
+          "y": 0.469,
+          "heading": 40
+        },
+        {
+          "t": 11.25,
+          "x": 0.074,
+          "y": 0.455,
+          "heading": 50
+        },
+        {
+          "t": 14.5,
+          "x": 0.146,
+          "y": 0.486,
+          "heading": 95
+        },
+        {
+          "t": 18.0,
+          "x": 0.1626,
+          "y": 0.48,
+          "heading": 115
+        },
+        {
+          "t": 18.69,
+          "x": 0.1631,
+          "y": 0.4678,
+          "level": "ground"
+        },
+        {
+          "t": 22.0,
+          "x": 0.197,
+          "y": 0.42,
+          "heading": 145
+        },
+        {
+          "t": 26.75,
+          "x": 0.168,
+          "y": 0.435,
+          "heading": 140
+        },
+        {
+          "t": 28.5,
+          "x": 0.152,
+          "y": 0.445,
+          "heading": 120
+        },
+        {
+          "t": 29.8,
+          "x": 0.143,
+          "y": 0.445,
+          "heading": 45,
+          "level": "rafters"
+        },
+        {
+          "t": 31.0,
+          "x": 0.131,
+          "y": 0.44,
+          "heading": -10,
+          "level": "rafters"
+        },
+        {
+          "t": 33.75,
+          "x": 0.144,
+          "y": 0.506,
+          "heading": 100,
+          "level": "ground"
+        },
+        {
+          "t": 35.5,
+          "x": 0.144,
+          "y": 0.506,
+          "heading": 100,
+          "level": "ground"
+        }
+      ]
+    },
+    {
+      "actor": "d5",
+      "player": "Minny",
+      "agent": "astra",
+      "team": "defender",
+      "keys": [
+        {
+          "t": 0.0,
+          "x": 0.109,
+          "y": 0.357,
+          "heading": 95
+        },
+        {
+          "t": 6.0,
+          "x": 0.109,
+          "y": 0.357,
+          "heading": 100
+        },
+        {
+          "t": 11.0,
+          "x": 0.115,
+          "y": 0.365,
+          "heading": 105
+        },
+        {
+          "t": 15.0,
+          "x": 0.155,
+          "y": 0.385,
+          "heading": 110
+        },
+        {
+          "t": 22.0,
+          "x": 0.185,
+          "y": 0.375,
+          "heading": 120
+        },
+        {
+          "t": 27.0,
+          "x": 0.195,
+          "y": 0.36,
+          "heading": 125
+        },
+        {
+          "t": 28.25,
+          "x": 0.195,
+          "y": 0.355,
+          "heading": 130
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "spike-carry-init",
+      "t": 0.0,
+      "kind": "spikeCarry",
+      "actor": "a2",
+      "x": 0.227,
+      "y": 0.68
+    },
+    {
+      "id": "b-main-cove-smoke",
+      "t": 3.0,
+      "endT": 9.5,
+      "kind": "smokeOn",
+      "actor": "d3",
+      "team": "defender",
+      "abilityIcon": "harbor_cove",
+      "x": 0.14,
+      "y": 0.56,
+      "radius": 0.036,
+      "color": "#3dd9b6"
+    },
+    {
+      "id": "loud-cosmic-divide",
+      "t": 7.5,
+      "endT": 27.0,
+      "kind": "wallOn",
+      "actor": "a3",
+      "team": "attacker",
+      "abilityIcon": "astra_cosmic_divide",
+      "x": 0.215,
+      "y": 0.355,
+      "x2": 0.235,
+      "y2": 0.555,
+      "color": "#a855f7"
+    },
+    {
+      "id": "k1-tkzin",
+      "t": 11.25,
+      "kind": "kill",
+      "actor": "d4",
+      "victim": "a4",
+      "weapon": "vandal",
+      "headshot": true,
+      "shots": 2,
+      "x": 0.115,
+      "y": 0.515
+    },
+    {
+      "id": "loud-astra-nebula-site",
+      "t": 12.5,
+      "endT": 27.0,
+      "kind": "smokeOn",
+      "actor": "a3",
+      "team": "attacker",
+      "abilityIcon": "astra_nebula",
+      "x": 0.125,
+      "y": 0.46,
+      "radius": 0.042,
+      "color": "#a855f7"
+    },
+    {
+      "id": "fnc-harbor-high-tide",
+      "t": 13.5,
+      "endT": 21.5,
+      "kind": "wallOn",
+      "actor": "d3",
+      "team": "defender",
+      "abilityIcon": "harbor_high_tide",
+      "x": 0.265,
+      "y": 0.44,
+      "x2": 0.04,
+      "y2": 0.495,
+      "color": "#3dd9b6"
+    },
+    {
+      "id": "k2-davih",
+      "t": 14.5,
+      "kind": "kill",
+      "actor": "d4",
+      "victim": "a5",
+      "weapon": "vandal",
+      "headshot": true,
+      "shots": 2,
+      "x": 0.138,
+      "y": 0.535
+    },
+    {
+      "id": "loud-harbor-cove-plant",
+      "t": 22.0,
+      "endT": 27.5,
+      "kind": "smokeOn",
+      "actor": "a2",
+      "team": "attacker",
+      "abilityIcon": "harbor_cove",
+      "x": 0.095,
+      "y": 0.485,
+      "radius": 0.036,
+      "color": "#ef5350"
+    },
+    {
+      "id": "b-site-skirmish-fire",
+      "t": 24.5,
+      "kind": "gunfire",
+      "actor": "d4",
+      "targetActor": "a2",
+      "weapon": "vandal",
+      "shots": 3,
+      "x": 0.115,
+      "y": 0.495
+    },
+    {
+      "id": "k3-basic-carrier",
+      "t": 26.75,
+      "kind": "kill",
+      "actor": "d4",
+      "victim": "a2",
+      "weapon": "vandal",
+      "headshot": true,
+      "shots": 2,
+      "x": 0.115,
+      "y": 0.495
+    },
+    {
+      "id": "spike-drop-basic",
+      "t": 26.75,
+      "kind": "spikeDrop",
+      "actor": "a2",
+      "x": 0.115,
+      "y": 0.495
+    },
+    {
+      "id": "artzin-kills-minny",
+      "t": 28.25,
+      "kind": "kill",
+      "actor": "a3",
+      "victim": "d5",
+      "weapon": "vandal",
+      "headshot": true,
+      "shots": 2,
+      "x": 0.195,
+      "y": 0.355
+    },
+    {
+      "id": "marteen-bladestorm-fire",
+      "t": 29.8,
+      "kind": "gunfire",
+      "actor": "d4",
+      "targetActor": "a1",
+      "weapon": "vandal",
+      "shots": 2,
+      "x": 0.195,
+      "y": 0.42
+    },
+    {
+      "id": "k4-cortezia-aerial",
+      "t": 31.0,
+      "kind": "kill",
+      "actor": "d4",
+      "victim": "a1",
+      "weapon": "vandal",
+      "headshot": true,
+      "shots": 2,
+      "x": 0.195,
+      "y": 0.42
+    },
+    {
+      "id": "k5-artzin-ace",
+      "t": 33.75,
+      "kind": "kill",
+      "actor": "d4",
+      "victim": "a3",
+      "weapon": "vandal",
+      "headshot": true,
+      "shots": 2,
+      "x": 0.115,
+      "y": 0.585
+    }
+  ]
+}

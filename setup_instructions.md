@@ -8,9 +8,10 @@ This manual tells an AI agent **everything from zero**—how to install every to
 
 Follow these five rules on **every** video you create:
 
-1. **30s Animated Explainer + ~30s Attached Ending Clip (~60s Total Short):**
-   - **Section 1 (`0.00s` to `<= 30.00s`):** Top-down animated minimap + Blueprint tactical explanation with **short 1.5–2.5s `inlineClips` inserts** whenever the voiceover describes a **3D / vertical / aerial moment** (e.g., an agent updrafting onto Generator and getting snapped mid-air) or a crucial POV skill moment while Hype captions keep running. **Strictly cap the animation section at `<= 30.0s`.**
-   - **Section 2 (`~28–30s` to `~55–60s`):** Attach the full `~25–30s` round clip cleanly right after the animation completes (`clipCutaway`), bringing the whole YouTube Short / Reel to **~60 seconds**. Gameplay renders with a moody darkish filter and **no text above or below**, while music ramps up cleanly to normal full volume!
+1. **3-Part Viral Retention Format (~55–65s Total Short):**
+   - **Part 1 (`0.00s` to `~3.8–4.8s` — Viral Hook via `hookClip`):** Run `tools/find-viral-hooks.py` to pull the highest-tension multi-kill / 1vX clutch / ability highlight straight from the clip (**cut open-loop BEFORE the final kill/outcome**). Renders centered `16:9` over a blurred ambient backdrop using **the clip's own audio** (+ rising beat intro), bold centered hook text **above** the clip (e.g. `"WHY THIS PLAY WAS *CRAZY ASF"`), and **`"EXPLANATION INCOMING..."` below** — ending with a rewind/whoosh flash into Part 2.
+   - **Part 2 (`~4.0s` to `~32–34s` — Tactical Minimap Explainer):** Rewinds to round start (`timeRemap` starts right after `hookClip.endT + 0.12`). Static top-down minimap + Blueprint tactical explanation with **short 1.4–2.4s `inlineClips` inserts** for 3D/vertical moments while your voiceover (`<= 30s`) + PeakCut Hype captions keep rolling. *(Note: if the user gives a full `~60s` narration covering the whole round with no Part 3 cutaway, pass `--allow-long-vo` to `mix-user-reel.py`.)*
+   - **Part 3 (`~32–34s` to `~60s` — Full Climax Clip Showcase via `clipCutaway`):** Beat-drop impact flash into the full round clip with a moody darkish filter and **no text above or below**, while music ramps up to normal full volume (`~0.80`)!
 2. **Whole-Round Video Clip with STATIC/FIXED Minimap Is Mandatory Input:**
    The user **MUST provide a video clip (or VOD URL + timestamps) covering the entire round** with a **static / fixed-orientation minimap** (Observer HUD / non-rotating top-left minimap).
    - **STATIC MINIMAPS ONLY — NO rotating minimaps:** If the clip uses a rotating (`1P`) player minimap (where the minimap spins with the player's camera), **STOP and reject the clip**. Ask the user for a broadcast/Observer clip or a recording with **Minimap Rotate = Fixed / Off** so player coordinates can be extracted without orientation ambiguity.
@@ -116,7 +117,9 @@ Expected `npm run calibrate` output: `All maps registered and verified: PASS` (a
 │   │   ├── registration.ts            # 3-landmark 2x3 affine observer-to-map solver
 │   │   └── timeline.ts                # timeRemap, keyframe interpolation, whip-snap camera, trauma shakes
 │   ├── components/
-│   │   ├── MinimapReel.tsx            # Master Remotion composition
+│   │   ├── MinimapReel.tsx            # Master 3-part Remotion composition (Part 1 Hook -> Part 2 Minimap -> Part 3 Clip)
+│   │   ├── HookClipLayer.tsx          # Part 1 blurred-bg centered hook clip + above/below Hype typography
+│   │   ├── ReelThumbnail.tsx          # Reusable 1080x1920 <Still> high-CTR Reel/Shorts cover generator
 │   │   ├── BaseMapLayer.tsx           # Renders public/assets/maps/<mapId>/minimap.png + site badges
 │   │   ├── BlueprintLayer.tsx         # Tactical blueprint + sequential mintLine / blueCurve / redArrow
 │   │   ├── UtilityLayer.tsx           # Smokes, Viper/Harbor walls, Sage barriers, mollies, recon, turrets
@@ -131,9 +134,10 @@ Expected `npm run calibrate` output: `All maps registered and verified: PASS` (a
     ├── fetch-assets.py                # Refreshes cached /v1/agents portraits & abilities
     ├── build-all-maps.py              # Builds all Valorant minimaps/blueprints from riot /v1/maps
     ├── calibrate-landmarks.py         # Verifies 3-landmark registration across all 13 maps
-    ├── track-from-minimap.py          # CV observer minimap extractor (FFT wall align, ZNCC icons, Death X + --write-round)
+    ├── track-from-minimap.py          # Static CV minimap extractor (FFT wall align, ZNCC icons, Death X + --write-round)
+    ├── find-viral-hooks.py            # Scores & surfaces top 3 open-loop Part-1 viral hook candidates + preview strip
     ├── snap-and-route-tracks.py       # Snaps waypoints to walkable pixels & A*-routes around walls (0 OOB!)
-    ├── mix-user-reel.py               # Mixes user VO + trending no-lyric music + Vandal/Phantom SFX + captions
+    ├── mix-user-reel.py               # Mixes Part 1 clip audio + Part 2 VO/SFX/captions + Part 3 beat-drop audio
     └── qa-sheet.py                    # Builds timestamped phone-size contact_sheet.jpg via FFmpeg
 ```
 
@@ -174,34 +178,51 @@ Always inspect `public/assets/maps/<mapId>/manifest.json` before placing waypoin
    ```powershell
    .\.venv\Scripts\python.exe tools/track-from-minimap.py --video "<whole_round_clip.mp4>" --map <mapId> --round data/rounds/<roundId>.json --write-round --out scratch/cv_track
    ```
-4. Ensure all 10 agents exist in `public/assets/agents/` (run `python tools/fetch-assets.py` if Riot adds a brand-new agent).
-5. **MANDATORY — Prevent players from walking outside the map:**
+4. Ensure all 10 agents exist in `public/assets/agents/` (run `.\.venv\Scripts\python.exe tools/fetch-assets.py` if Riot adds a new agent like `hush` or `miks`).
+5. **Tip for exact coordinates on noisy minimaps:** If `verify_detections.png` has red/utility clutter, overlay a `0.05`/`0.1` coordinate grid onto cropped `verify_align` minimap frames at key kill timestamps so you can confirm exact `[x, y]` positions directly against `public/assets/maps/<mapId>/manifest.json`.
+6. **MANDATORY — Prepare lightweight seek-safe clip for Remotion (`-g 15 -bf 0`):** Always run `track-from-minimap.py` on the original high-res source video, then transcode a `1280×720 @ 30fps` copy with short keyframes (`-g 15 -bf 0`) into `public/video/<roundId>-clip.mp4`:
+   ```powershell
+   ffmpeg -y -i "<whole_round_clip.mp4>" -vf "scale=1280:720,fps=30" -c:v libx264 -preset fast -crf 22 -g 15 -bf 0 -c:a aac -b:a 128k -movflags +faststart public/video/<roundId>-clip.mp4
+   ```
+   *(Short `-g 15` keyframe spacing guarantees Remotion `<OffthreadVideo>` never hits sparse-GOP seek errors at `hookClip.clipOffsetS` or `inlineClips`!)*
+7. **MANDATORY — Prevent players from walking outside the map:**
    ```powershell
    .\.venv\Scripts\python.exe tools/snap-and-route-tracks.py data/rounds/<roundId>.json
    ```
    Wait until it reports snapped waypoints & routed wall-crossing segments, guaranteeing 100% of player movement stays strictly inside walkable floor.
 
-### Step 3: Draft Script & Ask the User for Voiceover (NO Local TTS)
-1. Write a punchy, high-stakes narration script synced to the round's key tactical beats (include PeakCut `*gold` emphasis markers on key numbers/names/terms, e.g. `"Down *12–11, *f0rsakeN lurks *behind the push!"`).
-2. **Send the exact script + estimated target pacing to the user and ask them to record and supply their voiceover file** (`.wav`, `.mp3`, `.m4a`).
-   - Save your segment caption list as a JSON file, e.g. `scratch/<roundId>_script.json`:
-     ```json
-     [
-       { "caption": "Down *12–11, PRX call an *illegal Omen lurk." },
-       { "caption": "Nobody clears the corner — *f0rsakeN creeps behind them all!" }
-     ]
-     ```
+### Step 2B: Surface the Best Part-1 Viral Hook (`tools/find-viral-hooks.py`)
+1. Run the multi-signal hook detector to score kill bursts, 1vX / trigger-discipline proximity, audio firearm transients, 3D VFX bursts, and anti-spoiler open-loop windows:
+   ```powershell
+   .\.venv\Scripts\python.exe tools/find-viral-hooks.py `
+     --video public/video/<roundId>-clip.mp4 `
+     --tracks scratch/cv_track/tracks_detected.json `
+     --round data/rounds/<roundId>.json `
+     --hook-dur 4.2 `
+     --out scratch/hooks
+   ```
+2. Open `scratch/hooks/hook_candidates.jpg` and inspect the Top 3 candidate strips visually:
+   - Pick the most explosive or curiosity-inducing `3.8s–4.8s` window that **cuts BEFORE the final kill/defuse outcome** (*open loop*).
+   - Write a scroll-stopping `topText` (rendered above the blurred-backdrop centered clip, e.g. `"WHY THIS PLAY WAS *CRAZY ASF"` or `"0 SHOTS FIRED IN *1v3?!"`) and set `bottomText` to `"EXPLANATION INCOMING..."`.
 
-### Step 4: Author `data/reels/<roundId>-reel.json` & Mix User VO + Trending No-Lyric Music
+### Step 3: Draft Script & Ask the User for Voiceover (NO Local TTS)
+1. Write a punchy `<= 30s` narration script **starting at Part 2** (since Part 1 plays the hook clip's own audio!) synced to the round's key tactical beats (include PeakCut `*gold` emphasis markers on key numbers/names/terms, e.g. `"Down *12–11, *f0rsakeN lurks *behind the push!"`).
+2. **Send the exact script + estimated target pacing to the user and ask them to record and supply their voiceover file** (`.wav`, `.mp3`, `.m4a`). When you receive the voiceover, detect real acoustic silence gaps (`>= 0.24s`) to emit explicit `{ "startT", "endT", "caption" }` entries in `scratch/<roundId>_script.json`:
+   ```json
+   [
+     { "startT": 0.10, "endT": 2.40, "caption": "Down *12–11, PRX call an *illegal Omen lurk." },
+     { "startT": 2.65, "endT": 5.90, "caption": "Nobody clears the corner — *f0rsakeN creeps behind them all!" }
+   ]
+   ```
+
+### Step 4: Author `data/reels/<roundId>-reel.json` & Mix 3-Part Audio
 1. Build `data/reels/<roundId>-reel.json` following `ReelEditData` in [schema.ts](src/types/schema.ts):
-   - Keep the **animation section strictly `<= 30.0 seconds`**, handing off to `clipCutaway` (`~25–30s` clip) at the end so the complete Short totals **~55–60 seconds**.
-   - **Inline 3D/Action Clip Inserts (`inlineClips`):** Whenever the script explains a vertical/3D event (e.g. a Jett updraft aerial kill, Raze satchel flight, Omen TP blind) or critical mechanical moment, add a tight `1.4–2.4s` `{ id, startT, endT, src, clipOffsetS }` entry in `inlineClips`. It snaps directly to that exact moment inside the animation while **PeakCut Hype captions continue smoothly underneath**, then cuts back to the minimap/blueprint!
-   - Fast **whip-snap camera keyframes** (`transitionDuration: 0.11–0.14`, `easing: "whip"` / `"expo"`).
-   - **Trauma screen shakes** (`shakes`) locked onto kills, utility slams, and Spike plants.
-   - **Tactical Blueprint Mode** (`visualModes: [{ mode: "blueprint", ... }]`) + sequential `mintLine` / `blueCurve` / `redArrow` + `zonePulse` diagrams explaining the High-IQ read.
-   - **Spotlights & Callouts** isolating the star player / clutch angle.
-2. **Always find a real hype-up beat instrumental online — NEVER generate or synthesize music locally.** Search & download a trending, hard-hitting **NO-LYRIC** hype beat track on your own (zero vocals/lyrics, NO phonk, NO calm chimes) using `yt-dlp` (e.g. `yt-dlp "ytsearch5:hype trap beat instrumental no vocals" --print "%(id)s | %(duration)s | %(title)s"` then `yt-dlp -f bestaudio -x --audio-format wav` into a scratch path, and verify by listening/inspecting that the chosen drop window has no vocals or producer tags).
-3. Mix everything cleanly with `tools/mix-user-reel.py` (uses PyAV + NumPy/SciPy — zero TTS, zero `meson.exe`):
+   - **`hookClip` (Part 1, `0.0s – ~4.2s`):** `{ startT: 0.0, endT: 4.2, src, clipOffsetS, topText, bottomText: "EXPLANATION INCOMING..." }`.
+   - **Part 2 Timeline Offset (`hookEnd + 0.12s`, e.g. `4.32s`):** Start `timeRemap`, `camera`, `shakes`, `visualModes`, `inlineClips`, `spotlights`, and `blueprintOverlays` right at `hookClip.endT + 0.12`, capping Part 2 duration at `<= 30.0s` before `clipCutaway.startT`! *(Note: `mix-user-reel.py` automatically shifts `vo_0s` and `captions`/`wordCaptions` onto `hookClip.endT + 0.12` so you write `script.json` from `0.0s` relative to the VO!)*
+   - **Inline 3D/Action Clip Inserts (`inlineClips`):** Add tight `1.4–2.4s` `{ id, startT, endT, src, clipOffsetS }` cuts whenever Part 2 VO describes a vertical/3D event while **PeakCut Hype captions continue smoothly underneath**.
+   - **Fast whip-snap `camera`** (`transitionDuration: 0.11–0.14`, `easing: "whip"` / `"expo"`), **trauma `shakes`**, **Blueprint Mode** (`mintLine` / `blueCurve` / `redArrow` / `zonePulse`), and **`spotlights`**.
+2. **Always find a real hype-up beat instrumental online — NEVER generate or synthesize music locally.** Search & download a trending, hard-hitting **NO-LYRIC** hype beat track on your own (zero vocals/lyrics, NO phonk, NO calm chimes) using `yt-dlp`, and inspect the drop window to verify zero vocals.
+3. Mix all 3 parts cleanly with `tools/mix-user-reel.py` (uses PyAV + NumPy/SciPy — zero TTS, zero `meson.exe`):
    ```powershell
    .\.venv\Scripts\python.exe tools/mix-user-reel.py `
      --round data/rounds/<roundId>.json `
@@ -212,7 +233,7 @@ Always inspect `public/assets/maps/<mapId>/manifest.json` before placing waypoin
      --clip-audio public/video/<clip>.mp4 `
      --music-offset 0.0
    ```
-   This aligns PeakCut **Hype** `wordCaptions` (`Anton`, max 2 words, red active pop + gold `*key` highlight, no black box) to the user's actual spoken timing inside the `<= 30s` animation window, keeps the instrumental music lowered under narration (`~0.18–0.36`) and ramps it to full normal volume (`~0.80`) when the attached ending clip starts, and layers Standard Vandal/Phantom gunfire + headshot crunches + whip-zooms into `public/audio/<reelId>.wav`.
+   *(Pass `--allow-long-vo` if the user deliberately supplies a full-round `~60s` VO with interleaved `inlineClips` and no Part 3 cutaway; pass `--vo-includes-hook` if their VO already starts talking over Part 1 at `0.0s`.)*
 
 ### Step 5: Register, Render, & Visually + Aurally QA
 1. Register `<Composition id="..." ... />` in [src/Root.tsx](src/Root.tsx) and add a `"render:<name>"` script to [package.json](package.json).

@@ -260,6 +260,23 @@ export interface InlineClipInsert {
   clipOffsetS: number;
 }
 
+export interface HookClipConfig {
+  /** Edit timeline start (seconds, typically 0.0) */
+  startT: number;
+  /** Edit timeline end (seconds, typically 3.5 - 5.0) where Part 1 cuts to Part 2 animation */
+  endT: number;
+  /** Video asset path under public/, e.g. video/t1-yfp-haven-clip.mp4 */
+  src: string;
+  /** Start offset inside source clip (seconds) for the viral moment */
+  clipOffsetS: number;
+  /** Bold hook text rendered ABOVE centered clip; wrap key words in * for highlight */
+  topText: string;
+  /** Teaser text rendered BELOW centered clip (defaults to "EXPLANATION INCOMING...") */
+  bottomText?: string;
+  /** Optional playback speed multiplier for Part 1 hook */
+  playbackRate?: number;
+}
+
 export interface ClipCutaway {
   /** Edit timeline start where the <=30s animation hands off to the attached full round clip */
   startT: number;
@@ -282,6 +299,8 @@ export interface ReelEditData {
   durationSeconds: number;
   audioSrc?: string;
   hidePortraitsInBlueprint?: boolean;
+  /** Optional Part 1 viral gameplay hook before Part 2 minimap explanation */
+  hookClip?: HookClipConfig;
   timeRemap: TimeRemapKeyframe[];
   camera: CameraKeyframe[];
   shakes?: ShakeCue[];

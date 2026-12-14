@@ -5,60 +5,60 @@
   "fps": 30,
   "width": 1080,
   "height": 1920,
-  "durationSeconds": 60.66,
+  "durationSeconds": 64.98,
   "hidePortraitsInBlueprint": true,
   "timeRemap": [
     {
-      "editT": 0.0,
+      "editT": 4.32,
       "roundT": 0.0
     },
     {
-      "editT": 4.05,
+      "editT": 8.37,
       "roundT": 2.1
     },
     {
-      "editT": 7.45,
+      "editT": 11.77,
       "roundT": 5.2
     },
     {
-      "editT": 11.55,
+      "editT": 15.87,
       "roundT": 10.6
     },
     {
-      "editT": 12.85,
+      "editT": 17.17,
       "roundT": 12.7
     },
     {
-      "editT": 16.05,
+      "editT": 20.37,
       "roundT": 16.3
     },
     {
-      "editT": 20.2,
+      "editT": 24.52,
       "roundT": 20.1
     },
     {
-      "editT": 23.7,
+      "editT": 28.02,
       "roundT": 24.8
     },
     {
-      "editT": 29.6,
+      "editT": 33.92,
       "roundT": 29.2
     },
     {
-      "editT": 30.0,
+      "editT": 34.32,
       "roundT": 29.2
     }
   ],
   "camera": [
     {
-      "editT": 0.0,
+      "editT": 4.32,
       "x": 0.87,
       "y": 0.46,
       "zoom": 2.1,
       "transitionDuration": 0
     },
     {
-      "editT": 4.1,
+      "editT": 8.42,
       "x": 0.905,
       "y": 0.445,
       "zoom": 2.55,
@@ -66,7 +66,7 @@
       "easing": "whip"
     },
     {
-      "editT": 7.55,
+      "editT": 11.87,
       "x": 0.86,
       "y": 0.43,
       "zoom": 2.25,
@@ -74,7 +74,7 @@
       "easing": "expo"
     },
     {
-      "editT": 11.65,
+      "editT": 15.97,
       "x": 0.855,
       "y": 0.445,
       "zoom": 2.35,
@@ -82,7 +82,7 @@
       "easing": "whip"
     },
     {
-      "editT": 16.15,
+      "editT": 20.47,
       "x": 0.865,
       "y": 0.44,
       "zoom": 2.65,
@@ -90,7 +90,7 @@
       "easing": "whip"
     },
     {
-      "editT": 23.75,
+      "editT": 28.07,
       "x": 0.855,
       "y": 0.505,
       "zoom": 1.85,
@@ -98,7 +98,7 @@
       "easing": "whip"
     },
     {
-      "editT": 27.6,
+      "editT": 31.92,
       "x": 0.855,
       "y": 0.51,
       "zoom": 1.82,
@@ -109,7 +109,7 @@
   "shakes": [
     {
       "id": "sh-k1-jinggg",
-      "editT": 6.45,
+      "editT": 10.77,
       "duration": 0.22,
       "intensityPx": 20,
       "rotationDeg": 0.9,
@@ -117,7 +117,7 @@
     },
     {
       "id": "sh-k2-d4v41",
-      "editT": 10.9,
+      "editT": 15.22,
       "duration": 0.24,
       "intensityPx": 22,
       "rotationDeg": 1.0,
@@ -125,7 +125,7 @@
     },
     {
       "id": "sh-nobody-falls",
-      "editT": 12.8,
+      "editT": 17.12,
       "duration": 0.2,
       "intensityPx": 16,
       "rotationDeg": 0.7,
@@ -133,7 +133,7 @@
     },
     {
       "id": "sh-k3-neon",
-      "editT": 17.2,
+      "editT": 21.52,
       "duration": 0.22,
       "intensityPx": 22,
       "rotationDeg": 0.9,
@@ -141,7 +141,7 @@
     },
     {
       "id": "sh-k4-sova",
-      "editT": 19.2,
+      "editT": 23.52,
       "duration": 0.24,
       "intensityPx": 24,
       "rotationDeg": 1.0,
@@ -149,7 +149,7 @@
     },
     {
       "id": "sh-k5-ace",
-      "editT": 28.8,
+      "editT": 33.12,
       "duration": 0.34,
       "intensityPx": 30,
       "rotationDeg": 1.2,
@@ -157,7 +157,7 @@
     },
     {
       "id": "sh-clip-handoff",
-      "editT": 30.0,
+      "editT": 34.32,
       "duration": 0.3,
       "intensityPx": 24,
       "rotationDeg": 1.0,
@@ -166,8 +166,8 @@
   ],
   "visualModes": [
     {
-      "startT": 7.5,
-      "endT": 11.5,
+      "startT": 11.82,
+      "endT": 15.82,
       "mode": "blueprint",
       "dissolveIn": 0.12,
       "dissolveOut": 0.12
@@ -176,8 +176,8 @@
   "spotlights": [
     {
       "id": "spot-kk-1v3",
-      "startT": 13.1,
-      "endT": 15.9,
+      "startT": 17.42,
+      "endT": 20.22,
       "fadeIn": 0.1,
       "fadeOut": 0.1,
       "dimLuma": 0.16,
@@ -187,34 +187,34 @@
   ],
   "subjectCallouts": [
     {
-      "startT": 0.2,
-      "endT": 3.9,
+      "startT": 4.52,
+      "endT": 8.22,
       "actor": "a1",
       "label": "BLINDED"
     },
     {
-      "startT": 13.1,
-      "endT": 15.9,
+      "startT": 17.42,
+      "endT": 20.22,
       "actor": "a1",
       "label": "1v3 CLUTCH"
     },
     {
-      "startT": 17.5,
-      "endT": 20.1,
+      "startT": 21.82,
+      "endT": 24.42,
       "actor": "a1",
       "label": "TAILWIND DASH"
     },
     {
-      "startT": 27.6,
-      "endT": 29.8,
+      "startT": 31.92,
+      "endT": 34.12,
       "actor": "a1",
       "label": "INSANE ACE!"
     }
   ],
   "countBadges": [
     {
-      "startT": 13.1,
-      "endT": 15.9,
+      "startT": 17.42,
+      "endT": 20.22,
       "badges": [
         {
           "x": 0.945,
@@ -233,8 +233,8 @@
     {
       "id": "wallbang-shot",
       "kind": "redArrow",
-      "startT": 7.9,
-      "endT": 11.4,
+      "startT": 12.22,
+      "endT": 15.72,
       "drawDuration": 0.25,
       "points": [
         [
@@ -251,8 +251,8 @@
     {
       "id": "d4v41-hit-pulse",
       "kind": "zonePulse",
-      "startT": 10.6,
-      "endT": 11.4,
+      "startT": 14.92,
+      "endT": 15.72,
       "drawDuration": 0.2,
       "points": [
         [
@@ -266,578 +266,586 @@
   "inlineClips": [
     {
       "id": "inline-updraft-bladestorm",
-      "startT": 20.3,
-      "endT": 23.6,
+      "startT": 24.62,
+      "endT": 27.92,
       "src": "video/edg-prx-breeze-clip.mp4",
       "clipOffsetS": 21.1
     }
   ],
   "clipCutaway": {
-    "startT": 30.0,
+    "startT": 34.32,
     "src": "video/edg-prx-breeze-clip.mp4",
     "clipOffsetS": 0.0,
     "bpm": 130
   },
   "captions": [
     {
-      "startT": 0.0,
-      "endT": 3.95,
+      "startT": 4.32,
+      "endT": 8.27,
       "text": "Blinded at *Breeze's *A-site, *KangKang's *Jett is *surrounded by enemy utility."
     },
     {
-      "startT": 4.08,
-      "endT": 7.42,
+      "startT": 8.4,
+      "endT": 11.74,
       "text": "He deploys his *cloudburst and takes down *Jinggg's Omen with a *Sheriff *headshot."
     },
     {
-      "startT": 7.52,
-      "endT": 11.52,
+      "startT": 11.84,
+      "endT": 15.84,
       "text": "Picking up a *Vandal, he eliminates *d4v41 through *Viper's Toxic Screen."
     },
     {
-      "startT": 11.62,
-      "endT": 16.02,
+      "startT": 15.94,
+      "endT": 20.34,
       "text": "But *invy's Sova takes down his last teammate, leaving him in a *brutal *1v3."
     },
     {
-      "startT": 16.12,
-      "endT": 20.18,
+      "startT": 20.44,
+      "endT": 24.5,
       "text": "*KangKang eliminates *Neon, *dashes away using *Tailwind, and destroys *Sova."
     },
     {
-      "startT": 20.28,
-      "endT": 23.62,
+      "startT": 24.6,
+      "endT": 27.94,
       "text": "He activates *Blade *Storm, uses *Updraft, but *misses his knives."
     },
     {
-      "startT": 23.72,
-      "endT": 29.4,
+      "startT": 28.04,
+      "endT": 33.72,
       "text": "Switching back to the *Vandal, he lands the *final *headshot on *something's Jett \u2014 an absolutely *insane *ACE!"
     }
   ],
   "wordCaptions": [
     {
       "w": "Blinded",
-      "s": 0.0,
-      "e": 0.358,
+      "s": 4.32,
+      "e": 4.678,
       "key": false
     },
     {
       "w": "at",
-      "s": 0.358,
-      "e": 0.532,
+      "s": 4.678,
+      "e": 4.852,
       "key": false
     },
     {
       "w": "Breeze's",
-      "s": 0.532,
-      "e": 0.89,
+      "s": 4.852,
+      "e": 5.21,
       "key": true
     },
     {
       "w": "A-site,",
-      "s": 0.89,
-      "e": 1.401,
+      "s": 5.21,
+      "e": 5.721,
       "key": true
     },
     {
       "w": "KangKang's",
-      "s": 1.401,
-      "e": 1.797,
+      "s": 5.721,
+      "e": 6.117,
       "key": true
     },
     {
       "w": "Jett",
-      "s": 1.797,
-      "e": 2.007,
+      "s": 6.117,
+      "e": 6.327,
       "key": true
     },
     {
       "w": "is",
-      "s": 2.007,
-      "e": 2.181,
+      "s": 6.327,
+      "e": 6.501,
       "key": false
     },
     {
       "w": "surrounded",
-      "s": 2.181,
-      "e": 2.687,
+      "s": 6.501,
+      "e": 7.007,
       "key": true
     },
     {
       "w": "by",
-      "s": 2.687,
-      "e": 2.861,
+      "s": 7.007,
+      "e": 7.181,
       "key": false
     },
     {
       "w": "enemy",
-      "s": 2.861,
-      "e": 3.274,
+      "s": 7.181,
+      "e": 7.594,
       "key": false
     },
     {
       "w": "utility.",
-      "s": 3.274,
-      "e": 3.95,
+      "s": 7.594,
+      "e": 8.27,
       "key": false
     },
     {
       "w": "He",
-      "s": 4.08,
-      "e": 4.238,
+      "s": 8.4,
+      "e": 8.558,
       "key": false
     },
     {
       "w": "deploys",
-      "s": 4.238,
-      "e": 4.565,
+      "s": 8.558,
+      "e": 8.885,
       "key": false
     },
     {
       "w": "his",
-      "s": 4.565,
-      "e": 4.74,
+      "s": 8.885,
+      "e": 9.06,
       "key": false
     },
     {
       "w": "cloudburst",
-      "s": 4.74,
-      "e": 5.117,
+      "s": 9.06,
+      "e": 9.437,
       "key": true
     },
     {
       "w": "and",
-      "s": 5.117,
-      "e": 5.292,
+      "s": 9.437,
+      "e": 9.612,
       "key": false
     },
     {
       "w": "takes",
-      "s": 5.292,
-      "e": 5.585,
+      "s": 9.612,
+      "e": 9.905,
       "key": false
     },
     {
       "w": "down",
-      "s": 5.585,
-      "e": 5.777,
+      "s": 9.905,
+      "e": 10.097,
       "key": false
     },
     {
       "w": "Jinggg's",
-      "s": 5.777,
-      "e": 6.02,
+      "s": 10.097,
+      "e": 10.34,
       "key": true
     },
     {
       "w": "Omen",
-      "s": 6.02,
-      "e": 6.296,
+      "s": 10.34,
+      "e": 10.616,
       "key": false
     },
     {
       "w": "with",
-      "s": 6.296,
-      "e": 6.488,
+      "s": 10.616,
+      "e": 10.808,
       "key": false
     },
     {
       "w": "a",
-      "s": 6.488,
-      "e": 6.629,
+      "s": 10.808,
+      "e": 10.949,
       "key": false
     },
     {
       "w": "Sheriff",
-      "s": 6.629,
-      "e": 6.956,
+      "s": 10.949,
+      "e": 11.276,
       "key": true
     },
     {
       "w": "headshot.",
-      "s": 6.956,
-      "e": 7.42,
+      "s": 11.276,
+      "e": 11.74,
       "key": true
     },
     {
       "w": "Picking",
-      "s": 7.52,
-      "e": 7.895,
+      "s": 11.84,
+      "e": 12.215,
       "key": false
     },
     {
       "w": "up",
-      "s": 7.895,
-      "e": 8.076,
+      "s": 12.215,
+      "e": 12.396,
       "key": false
     },
     {
       "w": "a",
-      "s": 8.076,
-      "e": 8.239,
+      "s": 12.396,
+      "e": 12.559,
       "key": false
     },
     {
       "w": "Vandal,",
-      "s": 8.239,
-      "e": 8.695,
+      "s": 12.559,
+      "e": 13.015,
       "key": true
     },
     {
       "w": "he",
-      "s": 8.695,
-      "e": 8.877,
+      "s": 13.015,
+      "e": 13.197,
       "key": false
     },
     {
       "w": "eliminates",
-      "s": 8.877,
-      "e": 9.6,
+      "s": 13.197,
+      "e": 13.92,
       "key": false
     },
     {
       "w": "d4v41",
-      "s": 9.6,
-      "e": 10.153,
+      "s": 13.92,
+      "e": 14.473,
       "key": true
     },
     {
       "w": "through",
-      "s": 10.153,
-      "e": 10.431,
+      "s": 14.473,
+      "e": 14.751,
       "key": false
     },
     {
       "w": "Viper's",
-      "s": 10.431,
-      "e": 10.787,
+      "s": 14.751,
+      "e": 15.107,
       "key": true
     },
     {
       "w": "Toxic",
-      "s": 10.787,
-      "e": 11.123,
+      "s": 15.107,
+      "e": 15.443,
       "key": false
     },
     {
       "w": "Screen.",
-      "s": 11.123,
-      "e": 11.52,
+      "s": 15.443,
+      "e": 15.84,
       "key": false
     },
     {
       "w": "But",
-      "s": 11.62,
-      "e": 11.839,
+      "s": 15.94,
+      "e": 16.159,
       "key": false
     },
     {
       "w": "invy's",
-      "s": 11.839,
-      "e": 12.206,
+      "s": 16.159,
+      "e": 16.526,
       "key": true
     },
     {
       "w": "Sova",
-      "s": 12.206,
-      "e": 12.552,
+      "s": 16.526,
+      "e": 16.872,
       "key": false
     },
     {
       "w": "takes",
-      "s": 12.552,
-      "e": 12.919,
+      "s": 16.872,
+      "e": 17.239,
       "key": false
     },
     {
       "w": "down",
-      "s": 12.919,
-      "e": 13.16,
+      "s": 17.239,
+      "e": 17.48,
       "key": false
     },
     {
       "w": "his",
-      "s": 13.16,
-      "e": 13.379,
+      "s": 17.48,
+      "e": 17.699,
       "key": false
     },
     {
       "w": "last",
-      "s": 13.379,
-      "e": 13.619,
+      "s": 17.699,
+      "e": 17.939,
       "key": false
     },
     {
       "w": "teammate,",
-      "s": 13.619,
-      "e": 14.266,
+      "s": 17.939,
+      "e": 18.586,
       "key": false
     },
     {
       "w": "leaving",
-      "s": 14.266,
-      "e": 14.675,
+      "s": 18.586,
+      "e": 18.995,
       "key": false
     },
     {
       "w": "him",
-      "s": 14.675,
-      "e": 14.895,
+      "s": 18.995,
+      "e": 19.215,
       "key": false
     },
     {
       "w": "in",
-      "s": 14.895,
-      "e": 15.093,
+      "s": 19.215,
+      "e": 19.413,
       "key": false
     },
     {
       "w": "a",
-      "s": 15.093,
-      "e": 15.27,
+      "s": 19.413,
+      "e": 19.59,
       "key": false
     },
     {
       "w": "brutal",
-      "s": 15.27,
-      "e": 15.658,
+      "s": 19.59,
+      "e": 19.978,
       "key": true
     },
     {
       "w": "1v3.",
-      "s": 15.658,
-      "e": 16.02,
+      "s": 19.978,
+      "e": 20.34,
       "key": true
     },
     {
       "w": "KangKang",
-      "s": 16.12,
-      "e": 16.521,
+      "s": 20.44,
+      "e": 20.841,
       "key": true
     },
     {
       "w": "eliminates",
-      "s": 16.521,
-      "e": 17.256,
+      "s": 20.841,
+      "e": 21.576,
       "key": false
     },
     {
       "w": "Neon,",
-      "s": 17.256,
-      "e": 17.583,
+      "s": 21.576,
+      "e": 21.903,
       "key": true
     },
     {
       "w": "dashes",
-      "s": 17.583,
-      "e": 17.944,
+      "s": 21.903,
+      "e": 22.264,
       "key": true
     },
     {
       "w": "away",
-      "s": 17.944,
-      "e": 18.267,
+      "s": 22.264,
+      "e": 22.587,
       "key": false
     },
     {
       "w": "using",
-      "s": 18.267,
-      "e": 18.608,
+      "s": 22.587,
+      "e": 22.928,
       "key": false
     },
     {
       "w": "Tailwind,",
-      "s": 18.608,
-      "e": 19.112,
+      "s": 22.928,
+      "e": 23.432,
       "key": true
     },
     {
       "w": "and",
-      "s": 19.112,
-      "e": 19.316,
+      "s": 23.432,
+      "e": 23.636,
       "key": false
     },
     {
       "w": "destroys",
-      "s": 19.316,
-      "e": 19.717,
+      "s": 23.636,
+      "e": 24.037,
       "key": false
     },
     {
       "w": "Sova.",
-      "s": 19.717,
-      "e": 20.18,
+      "s": 24.037,
+      "e": 24.5,
       "key": true
     },
     {
       "w": "He",
-      "s": 20.28,
-      "e": 20.453,
+      "s": 24.6,
+      "e": 24.773,
       "key": false
     },
     {
       "w": "activates",
-      "s": 20.453,
-      "e": 21.03,
+      "s": 24.773,
+      "e": 25.35,
       "key": false
     },
     {
       "w": "Blade",
-      "s": 21.03,
-      "e": 21.35,
+      "s": 25.35,
+      "e": 25.67,
       "key": true
     },
     {
       "w": "Storm,",
-      "s": 21.35,
-      "e": 21.675,
+      "s": 25.67,
+      "e": 25.995,
       "key": true
     },
     {
       "w": "uses",
-      "s": 21.675,
-      "e": 21.976,
+      "s": 25.995,
+      "e": 26.296,
       "key": false
     },
     {
       "w": "Updraft,",
-      "s": 21.976,
-      "e": 22.43,
+      "s": 26.296,
+      "e": 26.75,
       "key": true
     },
     {
       "w": "but",
-      "s": 22.43,
-      "e": 22.621,
+      "s": 26.75,
+      "e": 26.941,
       "key": false
     },
     {
       "w": "misses",
-      "s": 22.621,
-      "e": 22.959,
+      "s": 26.941,
+      "e": 27.279,
       "key": true
     },
     {
       "w": "his",
-      "s": 22.959,
-      "e": 23.15,
+      "s": 27.279,
+      "e": 27.47,
       "key": false
     },
     {
       "w": "knives.",
-      "s": 23.15,
-      "e": 23.62,
+      "s": 27.47,
+      "e": 27.94,
       "key": false
     },
     {
       "w": "Switching",
-      "s": 23.72,
-      "e": 24.126,
+      "s": 28.04,
+      "e": 28.446,
       "key": false
     },
     {
       "w": "back",
-      "s": 24.126,
-      "e": 24.341,
+      "s": 28.446,
+      "e": 28.661,
       "key": false
     },
     {
       "w": "to",
-      "s": 24.341,
-      "e": 24.519,
+      "s": 28.661,
+      "e": 28.839,
       "key": false
     },
     {
       "w": "the",
-      "s": 24.519,
-      "e": 24.716,
+      "s": 28.839,
+      "e": 29.036,
       "key": false
     },
     {
       "w": "Vandal,",
-      "s": 24.716,
-      "e": 25.164,
+      "s": 29.036,
+      "e": 29.484,
       "key": true
     },
     {
       "w": "he",
-      "s": 25.164,
-      "e": 25.342,
+      "s": 29.484,
+      "e": 29.662,
       "key": false
     },
     {
       "w": "lands",
-      "s": 25.342,
-      "e": 25.577,
+      "s": 29.662,
+      "e": 29.897,
       "key": false
     },
     {
       "w": "the",
-      "s": 25.577,
-      "e": 25.774,
+      "s": 29.897,
+      "e": 30.094,
       "key": false
     },
     {
       "w": "final",
-      "s": 25.774,
-      "e": 26.103,
+      "s": 30.094,
+      "e": 30.423,
       "key": true
     },
     {
       "w": "headshot",
-      "s": 26.103,
-      "e": 26.49,
+      "s": 30.423,
+      "e": 30.81,
       "key": true
     },
     {
       "w": "on",
-      "s": 26.49,
-      "e": 26.668,
+      "s": 30.81,
+      "e": 30.988,
       "key": false
     },
     {
       "w": "something's",
-      "s": 26.668,
-      "e": 27.187,
+      "s": 30.988,
+      "e": 31.507,
       "key": true
     },
     {
       "w": "Jett",
-      "s": 27.187,
-      "e": 27.403,
+      "s": 31.507,
+      "e": 31.723,
       "key": false
     },
     {
       "w": "\u2014",
-      "s": 27.403,
-      "e": 27.642,
+      "s": 31.723,
+      "e": 31.962,
       "key": false
     },
     {
       "w": "an",
-      "s": 27.642,
-      "e": 27.82,
+      "s": 31.962,
+      "e": 32.14,
       "key": false
     },
     {
       "w": "absolutely",
-      "s": 27.82,
-      "e": 28.529,
+      "s": 32.14,
+      "e": 32.849,
       "key": false
     },
     {
       "w": "insane",
-      "s": 28.529,
-      "e": 28.973,
+      "s": 32.849,
+      "e": 33.293,
       "key": true
     },
     {
       "w": "ACE!",
-      "s": 28.973,
-      "e": 29.4,
+      "s": 33.293,
+      "e": 33.72,
       "key": true
     }
   ],
-  "audioSrc": "audio/edg-prx-breeze-r6.wav"
+  "audioSrc": "audio/edg-prx-breeze-r6.wav",
+  "hookClip": {
+    "startT": 0.0,
+    "endT": 4.2,
+    "src": "video/edg-prx-breeze-clip.mp4",
+    "clipOffsetS": 17.0,
+    "topText": "HOW DID KANGKANG *SURVIVE THIS?!",
+    "bottomText": "EXPLANATION INCOMING..."
+  }
 }
